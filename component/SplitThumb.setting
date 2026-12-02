@@ -1,0 +1,542 @@
+{
+	Tools = ordered() {
+		SplitThumb = GroupOperator {
+			CtrlWZoom = false,
+			NameSet = true,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "ST_LeftBGM",
+					Source = "Foreground",
+					Name = "Left BG",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "ST_RightBGM",
+					Source = "Foreground",
+					Name = "Right BG",
+				},
+				MainInput3 = InstanceInput {
+					SourceOp = "ST_LeftCharM",
+					Source = "Foreground",
+					Name = "Left Character",
+				},
+				MainInput4 = InstanceInput {
+					SourceOp = "ST_RightCharM",
+					Source = "Foreground",
+					Name = "Right Character",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ST_Title",
+					Source = "StyledText",
+					Name = "Title",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ST_Title",
+					Source = "Font",
+					Name = "Title Font",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "ST_Title",
+					Source = "Style",
+					Name = "Title Style",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "ST_Title",
+					Source = "Size",
+					Name = "Title Size",
+					Default = 0.14,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "ST_TitlePlace",
+					Source = "Center",
+					Name = "Title Position",
+				},
+				Input6 = InstanceInput {
+					SourceOp = "ST_TitlePlace",
+					Source = "Angle",
+					Name = "Title Angle",
+					Default = -3,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "ST_TitleStroke",
+					Source = "XAmount",
+					Name = "Title Stroke Width",
+					Default = 0.012,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "ST_SplitMask",
+					Source = "SplitX",
+					Name = "Split X",
+					Default = 0.5,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "ST_SplitMask",
+					Source = "Tilt",
+					Name = "Split Tilt (deg)",
+					Default = -10,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "ST_SplitMask",
+					Source = "LineWidth",
+					Name = "Split Line Width",
+					Default = 0.008,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "ST_LeftBGM",
+					Source = "Center",
+					Name = "Left BG Position",
+				},
+				Input12 = InstanceInput {
+					SourceOp = "ST_LeftBGM",
+					Source = "Size",
+					Name = "Left BG Size",
+					Default = 0.8,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "ST_RightBGM",
+					Source = "Center",
+					Name = "Right BG Position",
+				},
+				Input14 = InstanceInput {
+					SourceOp = "ST_RightBGM",
+					Source = "Size",
+					Name = "Right BG Size",
+					Default = 0.8,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "ST_LeftCharM",
+					Source = "Center",
+					Name = "Left Character Position",
+				},
+				Input16 = InstanceInput {
+					SourceOp = "ST_LeftCharM",
+					Source = "Size",
+					Name = "Left Character Size",
+					Default = 0.67,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "ST_LeftCharM",
+					Source = "FlipHoriz",
+					Name = "Left Character Flip",
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "ST_RightCharM",
+					Source = "Center",
+					Name = "Right Character Position",
+				},
+				Input19 = InstanceInput {
+					SourceOp = "ST_RightCharM",
+					Source = "Size",
+					Name = "Right Character Size",
+					Default = 0.6,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "ST_RightCharM",
+					Source = "FlipHoriz",
+					Name = "Right Character Flip",
+					Default = 0,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "ST_Out",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 0, 0 },
+				Flags = { AllowPan = false, ConnectedSnap = true, AutoSnap = true, RemoveRouters = true },
+				Size = { 1430, 271, 715, 24 },
+				Direction = "Horizontal",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				ST_SplitMask = RectangleMask {
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1280, },
+						MaskHeight = Input { Value = 720, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input { Value = { -0.5, 0.5 }, Expression = "Point(SplitX-cos((Tilt*pi/180)), 0.5-1.777778*sin((Tilt*pi/180)))", },
+						Width = Input { Value = 2, },
+						Height = Input { Value = 3, },
+						Angle = Input { Value = -10, Expression = "Tilt", },
+						SplitX = Input { Value = 0.5, },
+						Tilt = Input { Value = -10, },
+						LineWidth = Input { Value = 0.008, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, -264 } },
+					UserControls = ordered() {
+						SplitX = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = false, INP_Default = 0.5, INP_MinScale = 0, INP_MaxScale = 1, ICS_ControlPage = "Controls", LINKS_Name = "Split X" },
+						Tilt = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = false, INP_Default = -10, INP_MinScale = -45, INP_MaxScale = 45, ICS_ControlPage = "Controls", LINKS_Name = "Split Tilt (deg)" },
+						LineWidth = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Integer = false, INP_Default = 0.008, INP_MinScale = 0, INP_MaxScale = 0.05, ICS_ControlPage = "Controls", LINKS_Name = "Line Width" }
+					},
+				},
+				ST_RightMask = RectangleMask {
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1280, },
+						MaskHeight = Input { Value = 720, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input { Value = { -0.5, 0.5 }, Expression = "ST_SplitMask.Center", },
+						Width = Input { Value = 2, },
+						Height = Input { Value = 3, },
+						Angle = Input { Value = -10, Expression = "ST_SplitMask.Angle", },
+						Invert = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, -264 } },
+				},
+				ST_LineMask = RectangleMask {
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1280, },
+						MaskHeight = Input { Value = 720, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "Point(ST_SplitMask.SplitX, 0.5)", },
+						Width = Input { Value = 0.008, Expression = "ST_SplitMask.LineWidth", },
+						Height = Input { Value = 3, },
+						Angle = Input { Value = -10, Expression = "ST_SplitMask.Tilt", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, -297 } },
+				},
+				ST_Canvas = Background {
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0, },
+						TopLeftGreen = Input { Value = 0, },
+						TopLeftBlue = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, -231 } },
+				},
+				ST_RightBGM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_Canvas", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_RBGBlur", Source = "Output", },
+						Size = Input { Value = 0.8, },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, -231 } },
+				},
+				ST_LeftBGM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_RightBGM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_LBGBlur", Source = "Output", },
+						Size = Input { Value = 0.8, },
+						EffectMask = Input { SourceOp = "ST_SplitMask", Source = "Mask", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, -231 } },
+				},
+				ST_RightCharM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_LeftBGM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_LoadRight", Source = "Output", },
+						Center = Input { Value = { 0.75, 0.47 }, },
+						Size = Input { Value = 0.6, },
+						EffectMask = Input { SourceOp = "ST_RightMask", Source = "Mask", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, -231 } },
+				},
+				ST_LeftCharM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_RightCharM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_LoadLeft", Source = "Output", },
+						Center = Input { Value = { 0.25, 0.47 }, },
+						Size = Input { Value = 0.67, },
+						EffectMask = Input { SourceOp = "ST_SplitMask", Source = "Mask", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 439, -231 } },
+				},
+				ST_Line = Background {
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						EffectMask = Input { SourceOp = "ST_LineMask", Source = "Mask", },
+						TopLeftRed = Input { Value = 1, },
+						TopLeftGreen = Input { Value = 1, },
+						TopLeftBlue = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, -264 } },
+				},
+				ST_LineM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_LeftCharM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_Line", Source = "Output", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, -231 } },
+				},
+				ST_Title = TextPlus {
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						StyledText = Input { Value = "TITLE", },
+						Font = Input { Value = "Open Sans Sukhumvit", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.14, },
+						Center = Input { Value = { 0.5, 0.5 }, },
+						Red1 = Input { Value = 1, },
+						Green1 = Input { Value = 1, },
+						Blue1 = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 660, -396 } },
+				},
+				ST_TitleStroke = ErodeDilate {
+					NameSet = true,
+					Inputs = {
+						Input = Input { SourceOp = "ST_Title", Source = "Output", },
+						XAmount = Input { Value = 0.012, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, -396 } },
+				},
+				ST_StrokeColor = Background {
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						EffectMask = Input { SourceOp = "ST_TitleStroke", Source = "Output", },
+						TopLeftRed = Input { Value = 0, },
+						TopLeftGreen = Input { Value = 0, },
+						TopLeftBlue = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 880, -396 } },
+				},
+				ST_ShadowBlur = Blur {
+					NameSet = true,
+					Inputs = {
+						Input = Input { SourceOp = "ST_StrokeColor", Source = "Output", },
+						XBlurSize = Input { Value = 12, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 990, -396 } },
+				},
+				ST_ShadowMove = Transform {
+					NameSet = true,
+					Inputs = {
+						Input = Input { SourceOp = "ST_ShadowBlur", Source = "Output", },
+						Center = Input { Value = { 0.506, 0.488 }, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1100, -396 } },
+				},
+				ST_TCanvas = Background {
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftAlpha = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -429 } },
+				},
+				ST_ShadowM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_TCanvas", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_ShadowMove", Source = "Output", },
+						Blend = Input { Value = 0.7, },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -396 } },
+				},
+				ST_StrokeM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_ShadowM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_StrokeColor", Source = "Output", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -363 } },
+				},
+				ST_TextM = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_StrokeM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_Title", Source = "Output", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -330 } },
+				},
+				ST_TitlePlace = Transform {
+					NameSet = true,
+					Inputs = {
+						Input = Input { SourceOp = "ST_TextM", Source = "Output", },
+						Center = Input { Value = { 0.5, 0.2 }, },
+						Angle = Input { Value = -3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -297 } },
+				},
+				ST_Out = Merge {
+					NameSet = true,
+					Inputs = {
+						Background = Input { SourceOp = "ST_LineM", Source = "Output", },
+						Foreground = Input { SourceOp = "ST_TitlePlace", Source = "Output", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, -231 } },
+				},
+			},
+		},
+		ST_LoadLeft = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\Character\\Thumbnail\\Pearl4.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 0
+				}
+			},
+			Inputs = {
+				Loop = Input { Value = 1, },
+				GlobalIn = Input { Value = 0, },
+				GlobalOut = Input { Value = 0, },
+				PostMultiplyByAlpha = Input { Value = 1, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -330, 0 } },
+		},
+		ST_LoadRight = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\Character\\Thumbnail\\Nihilux3.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 0
+				}
+			},
+			Inputs = {
+				Loop = Input { Value = 1, },
+				GlobalIn = Input { Value = 0, },
+				GlobalOut = Input { Value = 0, },
+				PostMultiplyByAlpha = Input { Value = 1, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -330, 33 } },
+		},
+		ST_LoadLBG = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\BG\\ChatGPT Image Oct 29, 2026, 07_08_12 AM.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 0
+				}
+			},
+			Inputs = {
+				Loop = Input { Value = 1, },
+				GlobalIn = Input { Value = 0, },
+				GlobalOut = Input { Value = 0, },
+				PostMultiplyByAlpha = Input { Value = 1, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -330, -99 } },
+		},
+		ST_LoadRBG = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\BG\\ChatGPT Image Oct 29, 2026, 08_02_07 AM.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 0
+				}
+			},
+			Inputs = {
+				Loop = Input { Value = 1, },
+				GlobalIn = Input { Value = 0, },
+				GlobalOut = Input { Value = 0, },
+				PostMultiplyByAlpha = Input { Value = 1, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -330, -66 } },
+		},
+		ST_LBGBlur = Blur {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "ST_LoadLBG", Source = "Output", },
+				XBlurSize = Input { Value = 6, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -220, -99 } },
+		},
+		ST_RBGBlur = Blur {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "ST_LoadRBG", Source = "Output", },
+				XBlurSize = Input { Value = 6, },
+			},
+			ViewInfo = OperatorInfo { Pos = { -220, -66 } },
+		},
+	},
+}

@@ -1,0 +1,65 @@
+{
+ "adj_start": 12170,
+ "prefix": "PB3",
+ "round_in": 202.83,
+ "round_out": 246.85,
+ "title": "Dan Heng IL » ดาเมจมาจากไหน",
+ "title_at": 203.1,
+ "pies": [
+  {
+   "caption": "ก่อน Extra Eidolon",
+   "at": 203.4,
+   "x": 0.27,
+   "slices": [
+    [
+     "ตีเสริม",
+     76
+    ],
+    [
+     "Ult",
+     24
+    ]
+   ],
+   "height": 0.11,
+   "line1": 0.095,
+   "line2": 0.085
+  },
+  {
+   "caption": "หลัง Extra Eidolon",
+   "at": 212.76,
+   "x": 0.73,
+   "slices": [
+    [
+     "ตีเสริม",
+     46
+    ],
+    [
+     "FuA",
+     40
+    ],
+    [
+     "Ult",
+     14
+    ]
+   ],
+   "height": 0.11,
+   "line1": 0.095,
+   "line2": 0.085
+  }
+ ],
+ "badges": [
+  {
+   "text": "Basic ×2.2 · Ult ×2 · รวม ×3.5",
+   "at": 227.4,
+   "x": 0.815,
+   "size": 0.03,
+   "w": 0.28
+  },
+  {
+   "text": "ดาเมจ Dan Heng IL +235–265%",
+   "at": 242.0,
+   "x": 0.25,
+   "size": 0.036
+  }
+ ]
+}

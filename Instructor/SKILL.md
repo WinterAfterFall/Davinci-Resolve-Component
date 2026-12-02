@@ -75,8 +75,13 @@ and deletes the old set only after it works.
    Rename the nodes whose new names are already free right away. Rename the ones that collide
    with old nodes after the user deletes those. Fusion updates expression references on rename
    automatically, but still check afterwards that no stale names remain.
-8. Tidy the layout with `FlowView:SetPos`, which is position only and safe. Put the merges in one
-   vertical spine from top to bottom, with each part entering from the left on its own row.
+8. Tidy the layout with `FlowView:SetPos`, which is position only and safe, following the user's
+   node-layout rule in `fusion-setting-workflow.md` ("การจัดวาง node"): one straight horizontal main
+   merge line at the bottom; each component sits above the merge that collects it, the spacing of
+   main-line merges stretching to each component's width; inside a component the merges stack top
+   to bottom in one column and each layer enters from the left on its merge's row (mask → source →
+   merge); every link runs left→right or top→bottom (check with
+   `component\layout_comp.py --check`). Don't re-lay out a comp the user already arranged without asking.
    Check whether other tools overlap the block, such as the image's MediaIn, and move them into place.
 9. Update `<Name>.md` to match what is actually in the comp: final node names (comp ↔ file), which
    controls the user adjusts and on which node, what not to touch, and which expressions outside
@@ -92,6 +97,8 @@ junction points here). Always write new `.setting` files into `component\`, then
 |---|---|---|
 | NoteBox: right-side note panel with image (85% width), Title, Info, and a Switch to slide it out | `NoteBox.md` (file: `component\NoteBox.setting`, uses `NB_*` names) | **in use** in Compare Bar Graph: ungrouped, renamed `Note*`, old set deleted. Controls are on `NoteArea` (Controls tab) |
 | InfoBox: navy/gold caption box (skill `resolve-info-box`) — approved layout: width 0.272, 34 px right gap, body 0.0335 / title 0.036, wrap lines > 28 chars | `InfoBox.md` | **house standard** since 2026-10-02 (Pearl guide) |
+| ClipCallback: old-clip callback — footage blur, cover + gold line + title reveal, slide left, navy panel with 5 line-by-line wipe-ons, timed by expressions from `CC_Ctrl.T0` | `ClipCallback.md` (file: `component\ClipCallback.setting`, `CC_*` names, regenerate with `component\gen_clipcallback.py`) | written 2026-10-22, untested |
+| Popup Text Box With Title: centred navy/gold box + title box, content via Insert. **Rule: short content swaps fade the inner content with its Blend (Merge2_1 BlendClone) 30 f out + 30 f in, not Visible** | `PopupTextBoxWithTitle.md` (macro in Fusion Macros folder) | in use (pie chart header); guide written 2026-10-22 |
 | V_BarGraph: vertical bar column (grows up from a baseline, 1 image under it, value label above the bar) | `V_BarGraph.md` (file: `component\V_BarGraph.setting`, uses `Bar_*` names, renamed from `VB_*`) | written 2026-10-01, in testing |
 
 ## Related skills

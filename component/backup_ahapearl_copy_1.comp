@@ -1,0 +1,1250 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 119 },
+	GlobalRange = { 0, 119 },
+	CurrentID = 982,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.0.2.0004",
+	SavedOutputs = 1,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Fusion Generator", dbg = "ok ImgStroke" },
+	Tools = {
+		TCLeft_Rect = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Width = Input { Value = 0.566, },
+				Height = Input { Value = 0.2, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1075.71, -125.742 } },
+		},
+		GaussianBlur1 = ofx.com.blackmagicdesign.resolvefx.GaussianBlur {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				Source = Input {
+					SourceOp = "Merge3",
+					Source = "Output",
+				},
+				isSplitHV = Input { Value = 0, },
+				HStrength = Input { Value = 0.661, },
+				VStrength = Input { Value = 0.400000005960464, },
+				relativeHGroup = Input { Value = 0, },
+				relativeHR = Input { Value = 1, },
+				relativeHG = Input { Value = 1, },
+				relativeHB = Input { Value = 1, },
+				relativeHA = Input { Value = 1, },
+				relativeVGroup = Input { Value = 0, },
+				relativeVR = Input { Value = 1, },
+				relativeVG = Input { Value = 1, },
+				relativeVB = Input { Value = 1, },
+				relativeVA = Input { Value = 1, },
+				advancedControlsGroup = Input { Value = 0, },
+				BorderType = Input { Value = FuID { "BORDER_TYPE_REFLECT" }, },
+				isBlurAlpha = Input { Value = 1, },
+				BlendAmount = Input { Value = 0, },
+				Gang = Input { Value = 1, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 1, },
+				dstProcessingAlphaMode = Input { Value = 1, },
+				resolvefxVersion = Input { Value = "3.1", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1211.91, 150.134 } },
+		},
+		RB_RightMask_1 = PolylineMask {
+			DrawMode = "ModifyOnly",
+			DrawMode2 = "InsertAndModify",
+			Inputs = {
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Polyline = Input {
+					Value = Polyline {
+						Closed = true,
+						Points = {
+							{ Linear = true, X = 0.0833333, Y = -0.3083333, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.178125, Y = -0.2694444, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.1927083, Y = -0.3333333, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.171875, Y = -0.3777778, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.0989583, Y = -0.4037037, LX = 0, LY = 0, RX = 0, RY = 0 }
+						}
+					},
+				},
+				Polyline2 = Input {
+					Value = Polyline {
+					},
+					Disabled = true,
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { -2436.23, -25.2925 } },
+		},
+		Merge1_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge2",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "DropShadow1_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1576.42, 156.306 } },
+		},
+		RB_Right_1 = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "RB_RightMask_1",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.22, },
+				TopLeftGreen = Input { Value = 0.15, },
+				TopLeftBlue = Input { Value = 0.44, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -2326.23, -25.2925 } },
+		},
+		RB_Left_1 = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "RB_LeftMask_1",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.14, },
+				TopLeftGreen = Input { Value = 0.1, },
+				TopLeftBlue = Input { Value = 0.35, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -2326.23, -58.2925 } },
+		},
+		RB_LeftMask_1 = PolylineMask {
+			DrawMode = "ModifyOnly",
+			DrawMode2 = "InsertAndModify",
+			Inputs = {
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Polyline = Input {
+					Value = Polyline {
+						Closed = true,
+						Points = {
+							{ Linear = true, X = -0.2005208, Y = -0.2824074, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.0572917, Y = -0.3222222, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.0807292, Y = -0.4101852, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.2072917, Y = -0.3694444, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.1848958, Y = -0.3305556, LX = 0, LY = 0, RX = 0, RY = 0 }
+						}
+					},
+				},
+				Polyline2 = Input {
+					Value = Polyline {
+					},
+					Disabled = true,
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { -2436.23, -58.2925 } },
+		},
+		Background2 = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 888.665, 144.919 } },
+		},
+		Merge2 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Background3",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1465.95, 155.877 } },
+		},
+		Transform2 = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.333703910614525, 0.370198675496689 }, },
+				Size = Input { Value = 1.201, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1116.95, 65.8759 } },
+		},
+		DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				Source = Input {
+					SourceOp = "Merge1_2",
+					Source = "Output",
+				},
+				shadowStrength = Input { Value = 1, },
+				shadowAngle = Input { Value = 47.2, },
+				ShadowDistance = Input { Value = 0.0064, },
+				shadowBlur = Input { Value = 0, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1591.19, 87.0154 } },
+		},
+		RB_Left = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "RB_LeftMask",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				TopLeftRed = Input { Value = 0.14, },
+				TopLeftGreen = Input { Value = 0.1, },
+				TopLeftBlue = Input { Value = 0.35, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -1020.65, 98.7701 } },
+		},
+		Merge8_2 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge8_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "DropShadow1_2_1_2",
+					Source = "Output",
+				},
+				Center = Input {
+					Value = { 0.75537510142461, 0.317391867391867 },
+					Expression = "Point(Main.Center.X+Main.Xvalue, Main.Center.Y-Main.Yvalue)",
+				},
+				Size = Input { Value = 0.62, },
+				Angle = Input { Value = 3, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2134.32, 168.803 } },
+		},
+		DropShadow1_2_1_3 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				shadowStrength = Input { Value = 1, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.0103, },
+				shadowBlur = Input { Value = 0, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2258.74, 128.055 } },
+		},
+		RB_MLeft = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RB_BackCanvas",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RB_Left",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -910.652, 98.7701 } },
+		},
+		DropShadow1_1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				Source = Input {
+					SourceOp = "DropShadow1",
+					Source = "Output",
+				},
+				shadowStrength = Input { Value = 1, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.005, },
+				shadowBlur = Input { Value = 0, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1594.33, 126.008 } },
+		},
+		RB_LeftMask = PolylineMask {
+			DrawMode = "ModifyOnly",
+			DrawMode2 = "InsertAndModify",
+			Inputs = {
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Polyline = Input {
+					Value = Polyline {
+						Closed = true,
+						Points = {
+							{ Linear = true, X = -0.2005208, Y = -0.2824074, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.0572917, Y = -0.3222222, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.0807292, Y = -0.4101852, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.2072917, Y = -0.3694444, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = -0.1848958, Y = -0.3305556, LX = 0, LY = 0, RX = 0, RY = 0 }
+						}
+					},
+				},
+				Polyline2 = Input {
+					Value = Polyline {
+					},
+					Disabled = true,
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { -1130.65, 98.7701 } },
+		},
+		TCLeft_Shadow = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				Source = Input {
+					SourceOp = "TCLeft_Fill",
+					Source = "Output",
+				},
+				shadowStrength = Input { Value = 0.75, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.0246, },
+				shadowBlur = Input { Value = 0.285, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1523.77, -124.266 } },
+		},
+		Merge8_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge5",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "DropShadow1_2_1_1",
+					Source = "Output",
+				},
+				Center = Input {
+					Value = { 0.598427678123974, 0.298938098938098 },
+					Expression = "Point(Main.Center.X+Main.Xvalue*2, Main.Center.Y-Main.Yvalue*2)",
+				},
+				Size = Input { Value = 0.62, },
+				Angle = Input { Value = 3, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2023.38, 168.803 } },
+		},
+		TCLeft_CutR = TriangleMask {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_CutL",
+					Source = "Mask",
+				},
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				PaintMode = Input { Value = FuID { "Subtract" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Point1 = Input { Value = { 0.79, 0.61 }, },
+				Point2 = Input { Value = { 0.743, 0.5 }, },
+				Point3 = Input { Value = { 0.79, 0.39 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1295.71, -125.742 } },
+		},
+		RB_RightMask = PolylineMask {
+			DrawMode = "ModifyOnly",
+			DrawMode2 = "InsertAndModify",
+			Inputs = {
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Polyline = Input {
+					Value = Polyline {
+						Closed = true,
+						Points = {
+							{ Linear = true, X = 0.0833333, Y = -0.3083333, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.178125, Y = -0.2694444, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.1927083, Y = -0.3333333, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.171875, Y = -0.3777778, LX = 0, LY = 0, RX = 0, RY = 0 },
+							{ Linear = true, X = 0.0989583, Y = -0.4037037, LX = 0, LY = 0, RX = 0, RY = 0 }
+						}
+					},
+				},
+				Polyline2 = Input {
+					Value = Polyline {
+					},
+					Disabled = true,
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { -1130.65, 131.77 } },
+		},
+		RF_Canvas = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1853.77, -157.292 } },
+		},
+		Rectangle2 = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				SoftEdge = Input { Value = 1, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Center = Input { Value = { 1.001, 0.5 }, },
+				Width = Input { Value = 1, },
+				Height = Input { Value = 2, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1480.92, 64.5922 } },
+		},
+		RB_MLeft_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RB_BackCanvas_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RB_Left_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -2216.23, -58.2925 } },
+		},
+		RB_BackCanvas = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -910.652, 65.7701 } },
+		},
+		MediaOut1 = Saver {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Main",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2809.48, 166.317 } },
+		},
+		Main = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge8_2",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "DropShadow1_2_1_3",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.0841998349705304, 0.295429 }, },
+				Size = Input { Value = 0.62, },
+				Angle = Input { Value = 3, },
+				PerformDepthMerge = Input { Value = 0, },
+				Xvalue = Input { Value = 0.135, },
+				Yvalue = Input { Value = 0.017, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2258.06, 167.946 } },
+			UserControls = ordered() { Xvalue = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Xvalue", }, Yvalue = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Yvalue", } }
+		},
+		TCLeft_CutL = TriangleMask {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_Rect",
+					Source = "Mask",
+				},
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				PaintMode = Input { Value = FuID { "Subtract" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Point1 = Input { Value = { 0.217, 0.6 }, },
+				Point2 = Input { Value = { 0.255, 0.4 }, },
+				Point3 = Input { Value = { 0.217, 0.4 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1185.71, -125.742 } },
+		},
+		RB_BackFinish_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RB_MLeft_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RB_Right_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -2217.17, -25.2925 } },
+		},
+		OuterStroke = GroupOperator {
+			CustomData = { SxSFilename = "D:\\Program\\Davinci\\Fusion\\Templates\\Templates.drfx\\Edit\\Effects\\Outer Stroke.setting", Path = { Map = { ["Setting:"] = "Templates:\\Templates.drfx\\Edit\\Effects\\" } } },
+			Inputs = ordered() {
+				Border = InstanceInput {
+					SourceOp = "ErodeDilate1",
+					Source = "Border",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ErodeDilate1",
+					Source = "XAmount",
+					Name = "Border Width",
+					MinScale = 0,
+					Default = 0.0051,
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ErodeDilate1",
+					Source = "Filter",
+					Name = "Border Edge",
+					Default = 0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Background1_1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Background1_1",
+					Source = "TopLeftGreen",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Background1_1",
+					Source = "TopLeftBlue",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Colour = InstanceInput {
+					SourceOp = "Background1_1",
+					Source = "Colour",
+					Page = "Controls",
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Shadow1",
+					Source = "ShadowOffset",
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Shadow1",
+					Source = "Softness",
+					Default = 0.02441,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Shadow1",
+					Source = "LightDistance",
+					Default = 0.946,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Shadow1",
+					Source = "Blend",
+					Default = 0.75,
+				},
+				MainInput1 = InstanceInput {
+					SourceOp = "PipeRouter1",
+					Source = "Input",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Merge1_2",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 1595.42, 48.1137 } },
+			Tools = ordered() {
+				ErodeDilate1 = ErodeDilate {
+					CtrlWShown = false,
+					Inputs = {
+						Filter = Input { Value = 3, },
+						XAmount = Input { Value = 0.00986, },
+						Input = Input {
+							SourceOp = "Background1_1",
+							Source = "Output",
+						},
+						Border = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 8.42807 } },
+					UserControls = ordered() { Border = { INP_Integer = false, LBLC_DropDownButton = true, LINKID_DataType = "Number", LBLC_NumInputs = 5, INP_External = false, INPID_InputControl = "LabelControl", LINKS_Name = "Border", } }
+				},
+				Background1_1 = Background {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "PipeRouter1",
+							Source = "Output",
+						},
+						GlobalOut = Input { Value = 119, },
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.956862745098039, },
+						TopLeftGreen = Input { Value = 0.43921568627451, },
+						TopLeftBlue = Input { Value = 0.43921568627451, },
+						Colour = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -14.38, 8.42807 } },
+					UserControls = ordered() { Colour = { INP_Integer = false, LBLC_DropDownButton = true, LINKID_DataType = "Number", LBLC_NumInputs = 4, INP_External = false, INPID_InputControl = "LabelControl", LINKS_Name = "Shadow", } }
+				},
+				Shadow1 = Shadow {
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Value = 0, },
+						LightPosition = Input { Value = { 0.223, 1 }, },
+						LightDistance = Input { Value = 0, },
+						Input = Input {
+							SourceOp = "ErodeDilate1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 58.5071 } },
+				},
+				Merge1_2 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "Shadow1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "PipeRouter1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 115.087 } },
+				},
+				PipeRouter1 = PipeRouter {
+					CtrlWShown = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "Text1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = PipeRouterInfo { Pos = { -105.43, 115.087 } },
+				}
+			},
+		},
+		RB_BackCanvas_1 = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -2216.23, -91.2925 } },
+		},
+		Transform1 = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.658693, 0.528283 }, },
+				Size = Input { Value = 0.856, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1320.42, 111.306 } },
+		},
+		RB_BackFinish = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RB_MLeft",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RB_Right",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -911.592, 131.77 } },
+		},
+		DropShadow1_2_1_1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				shadowStrength = Input { Value = 1, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.0103, },
+				shadowBlur = Input { Value = 0, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2050.99, 113.999 } },
+		},
+		Merge5 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Merge1_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TC_Move",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1853.56, 169.162 } },
+		},
+		RF_Label = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				Center = Input { Value = { 0.145, 0.106 }, },
+				LayoutRotation = Input { Value = 1, },
+				AngleZ = Input { Value = -5.7, },
+				CharacterSpacing = Input { Value = 1.022, },
+				Enabled2 = Input { Value = 1, },
+				StyledText = Input { Value = "    Theory Crafting", },
+				Font = Input { Value = "Open Sans MiSans Thai", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.068, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, },
+				ElementShape2 = Input { Value = 0, },
+				Red2 = Input { Value = 0, },
+				Softness2 = Input { Value = 1, },
+				Offset2 = Input { Value = { 0.06, -0.06 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1743.77, -25.2925 } },
+		},
+		ImgStroke = GroupOperator {
+			CtrlWZoom = false,
+			CustomData = { SxSFilename = "D:\\Program\\Davinci\\Fusion\\Templates\\Templates.drfx\\Edit\\Effects\\Outer Stroke.setting", Path = { Map = { ["Setting:"] = "Templates:\\Templates.drfx\\Edit\\Effects\\" } } },
+			Inputs = ordered() {
+				Border = InstanceInput {
+					SourceOp = "ErodeDilate1_2",
+					Source = "Border",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ErodeDilate1_2",
+					Source = "XAmount",
+					Name = "Border Width",
+					MinScale = 0,
+					Default = 0.0051,
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ErodeDilate1_2",
+					Source = "Filter",
+					Name = "Border Edge",
+					Default = 0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Background1_1_2",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Background1_1_2",
+					Source = "TopLeftGreen",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Background1_1_2",
+					Source = "TopLeftBlue",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Colour = InstanceInput {
+					SourceOp = "Background1_1_2",
+					Source = "Colour",
+					Page = "Controls",
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Shadow1_2",
+					Source = "ShadowOffset",
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Shadow1_2",
+					Source = "Softness",
+					Default = 0.02441,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Shadow1_2",
+					Source = "LightDistance",
+					Default = 0.946,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Shadow1_2",
+					Source = "Blend",
+					Default = 0.75,
+				},
+				MainInput1 = InstanceInput {
+					SourceOp = "PipeRouter1_2",
+					Source = "Input",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Merge1_2_2",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 1320, 133.347 } },
+			Tools = ordered() {
+				ErodeDilate1_2 = ErodeDilate {
+					CtrlWShown = false,
+					Inputs = {
+						Filter = Input { Value = 3, },
+						XAmount = Input { Value = 0.00986, },
+						Input = Input {
+							SourceOp = "Background1_1_2",
+							Source = "Output",
+						},
+						Border = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 8.42807 } },
+					UserControls = ordered() { Border = { INP_Integer = false, INP_External = false, LINKID_DataType = "Number", LBLC_NumInputs = 5, INPID_InputControl = "LabelControl", LBLC_DropDownButton = true, LINKS_Name = "Border", } }
+				},
+				Background1_1_2 = Background {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "PipeRouter1_2",
+							Source = "Output",
+						},
+						GlobalOut = Input { Value = 119, },
+						Width = Input { Value = 1280, },
+						Height = Input { Value = 720, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.96078431372549, },
+						TopLeftGreen = Input { Value = 0.96078431372549, },
+						TopLeftBlue = Input { Value = 0.96078431372549, },
+						Colour = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -14.38, 8.42807 } },
+					UserControls = ordered() { Colour = { INP_Integer = false, INP_External = false, LINKID_DataType = "Number", LBLC_NumInputs = 4, INPID_InputControl = "LabelControl", LBLC_DropDownButton = true, LINKS_Name = "Shadow", } }
+				},
+				Shadow1_2 = Shadow {
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Value = 0, },
+						LightPosition = Input { Value = { 0.223, 1 }, },
+						LightDistance = Input { Value = 0, },
+						Input = Input {
+							SourceOp = "ErodeDilate1_2",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 58.5071 } },
+				},
+				Merge1_2_2 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "Shadow1_2",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "PipeRouter1_2",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 115.087 } },
+				},
+				PipeRouter1_2 = PipeRouter {
+					CtrlWShown = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "Transform1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = PipeRouterInfo { Pos = { -105.43, 115.087 } },
+				}
+			},
+		},
+		RF_Finish = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RF_MShadow",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RF_Label",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1853.77, -25.2925 } },
+		},
+		RF_MShadow = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RF_Canvas",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TCLeft_Place",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1853.77, -124.292 } },
+		},
+		TCLeft_Fill = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_CutR",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftRed = Input { Value = 0.6039215686, },
+				TopLeftGreen = Input { Value = 0.6549019608, },
+				TopLeftBlue = Input { Value = 0.9215686275, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1413.77, -124.266 } },
+		},
+		TC_Move = Transform {
+			NameSet = true,
+			Inputs = {
+				Input = Input {
+					SourceOp = "RF_Finish",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 1963.77, -124.292 } },
+		},
+		Merge3 = Merge {
+			Inputs = {
+				Blend = Input { Value = 0.48, },
+				Background = Input {
+					SourceOp = "Background2",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Merge4",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1094.7, 145.776 } },
+		},
+		TCLeft_Place = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.16, 0.095 }, },
+				Size = Input { Value = 0.75, },
+				Angle = Input { Value = -5.7, },
+				Input = Input {
+					SourceOp = "TCLeft_Shadow",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 1633.77, -124.266 } },
+		},
+		TC_MoveBack = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input { Expression = "TC_Move.Center", },
+				Size = Input { Expression = "TC_Move.Size", },
+				Angle = Input { Expression = "TC_Move.Angle", },
+				Input = Input {
+					SourceOp = "RB_BackFinish_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { -2106.23, -25.2925 } },
+		},
+		RB_Right = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "RB_RightMask",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				TopLeftRed = Input { Value = 0.22, },
+				TopLeftGreen = Input { Value = 0.15, },
+				TopLeftBlue = Input { Value = 0.44, }
+			},
+			ViewInfo = OperatorInfo { Pos = { -1020.65, 131.77 } },
+		},
+		Text1 = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				Wrap = Input { Value = 1, },
+				Center = Input { Value = { 0.296186, 0.617379 }, },
+				LayoutRotation = Input { Value = 1, },
+				AngleZ = Input { Value = -3, },
+				LineSpacing = Input { Value = 0.772, },
+				CharacterSpacing = Input { Value = 1.02, },
+				TransformRotation = Input { Value = 1, },
+				Type1 = Input { Value = 2, },
+				ShadingGradient1 = Input {
+					Value = Gradient {
+						Colors = {
+							[0] = { 0.909803921568627, 0.815686274509804, 1, 1 },
+							[0.447761194029851] = { 1, 1, 1, 1 }
+						}
+					},
+				},
+				Softness1 = Input { Value = 1, },
+				Font = Input { Value = "Open Sans MiSans Thai", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.2327, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1587.11, 6.14433 } },
+		},
+		Background3 = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "Rectangle2",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1466.42, 100.164 } },
+		},
+		Rectangle1 = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				SoftEdge = Input { Value = 0.2, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Center = Input { Value = { 0.946452, 0.496784565916399 }, },
+				Width = Input { Value = 1, },
+				Height = Input { Value = 1, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1316.65, 194.147 } },
+		},
+		Merge1 = Merge {
+			CtrlWZoom = false,
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "Rectangle1",
+					Source = "Mask",
+				},
+				Background = Input {
+					SourceOp = "GaussianBlur1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Merge1_2_2",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1325.37, 156.306 } },
+		},
+		DropShadow1_2_1_2 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				refreshTrigger = Input {
+					Value = Number {
+						Value = 1
+					},
+				},
+				shadowStrength = Input { Value = 1, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.0103, },
+				shadowBlur = Input { Value = 0, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2151.56, 131.14 } },
+		},
+		Merge4 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Transform2",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 1104.39, 101.874 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						ScaleMode = 1,
+						Layer = ":Default"
+					}
+				},
+				LeftView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeTitle = true,
+						SafeImage = true,
+						Center = true,
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "D:\\Video\\CacheClip\\ba7fbca6-db66-4c45-9f26-3435d4cf8db5\\a472feb6-c3d3-4a73-a4e1-fc2bbad5015c\\3004fc88-4e5d-4c0a-b7a2-7aad0af26859\\Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1280,
+				Height = 720,
+				Rate = 24,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 119
+			},
+		}
+	},
+}

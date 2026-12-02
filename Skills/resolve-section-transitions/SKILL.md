@@ -8,7 +8,7 @@ description: Put WAF's section transitions between the numbered recording clips 
 WAF's HSR guide videos are cut from numbered recordings `1.mp4`, `2.mp4`, … Every cut between two
 consecutive recordings gets a navy/gold transition that covers the cut and shows the next
 section's title. Each transition is an **Adjustment Clip on the top video track** whose Fusion comp
-holds one of two macros (from `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\`):
+holds one of two macros (from `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\Transition\`):
 
 | cut | macro | clip length | title tool |
 |---|---|---|---|

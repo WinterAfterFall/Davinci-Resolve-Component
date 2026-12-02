@@ -1,0 +1,4366 @@
+{
+	Tools = ordered() {
+		RS_Skill = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSSkill_Line",
+					Source = "Width",
+					Name = "RSSkill_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSSkill_Line",
+					Source = "Height",
+					Name = "RSSkill_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "Type",
+					Name = "RSSkill_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSSkill_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSSkill_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSSkill_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSSkill_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSSkill_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSSkill_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "Height",
+					Default = 0.530,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSSkill_Box",
+					Source = "EffectMask",
+					Name = "RSSkill_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSSkill_Box",
+					Source = "Mask",
+					Name = "RSSkill_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSSkill_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, -100 } },
+			Tools = ordered() {
+				RSSkill_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[670] = { 0, RH = { 676.667, 0 }, },
+						[690] = { 1, LH = { 683.333, 1 }, RH = { 700, 1 }, },
+						[2978] = { 1, LH = { 2968, 1 }, RH = { 2984.667, 1 }, },
+						[2998] = { 0, LH = { 2991.333, 0 }, }
+					}
+				},
+				RSSkill_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSSkill_Box.Center.X-RSSkill_Box.Width/2+RSSkill_Line.Width+0.012, RSSkill_Box.Center.Y+RSSkill_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "ตีปกติ\n• 50% ใส่ศัตรู 1 ตัว\n\nสกิลต่อสู้ (ใช้ 1 แต้มสกิล)\n• เลือกเพื่อน 1 คนเป็น Emanator\n   ระดับปิติสุข +20% ตลอดไฟต์\n• ยิง 50% ใส่ศัตรูทั้งหมด\n   + 20% เป็นธาตุของ Emanator\n• คืน 1 แต้มสกิล = ไม่เสียแต้มเลย", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSSkill_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSSkill_Box.Center.X-RSSkill_Box.Width/2+Width/2-RSSkill_Box.BorderWidth/2, RSSkill_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSSkill_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSSkill_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSSkill_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSSkill_Box.Center.X+(RSSkill_Line.Width-RSSkill_Box.BorderWidth)/2, RSSkill_Box.Center.Y+RSSkill_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "ตีปกติ & สกิลต่อสู้", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSSkill_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSSkill_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSSkill_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSSkill_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSSkill_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSSkill_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSSkill_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSSkill_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSSkill_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSSkill_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSSkill_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSSkill_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSSkill_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.530, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSSkill_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSSkill_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSSkill_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSSkill_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSSkill_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSSkill_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSSkill_Box.Width+RSSkill_Box.BorderWidth/2)*(1-min(1,max(RSSkill_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSSkill_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_Wish = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSWish_Line",
+					Source = "Width",
+					Name = "RSWish_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSWish_Line",
+					Source = "Height",
+					Name = "RSWish_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "Type",
+					Name = "RSWish_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSWish_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSWish_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSWish_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSWish_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSWish_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSWish_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "Height",
+					Default = 0.530,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSWish_Box",
+					Source = "EffectMask",
+					Name = "RSWish_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSWish_Box",
+					Source = "Mask",
+					Name = "RSWish_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSWish_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 165, -100 } },
+			Tools = ordered() {
+				RSWish_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[2998] = { 0, RH = { 3004.667, 0 }, },
+						[3018] = { 1, LH = { 3011.333, 1 }, RH = { 3028, 1 }, },
+						[6383] = { 1, LH = { 6373, 1 }, RH = { 6389.667, 1 }, },
+						[6403] = { 0, LH = { 6396.333, 0 }, }
+					}
+				},
+				RSWish_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSWish_Box.Center.X-RSWish_Box.Width/2+RSWish_Line.Width+0.012, RSWish_Box.Center.Y+RSWish_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "ไม่ใช้พลังงาน · ครบ 8 กดอัลติ · สูงสุด 10\n\nหาได้ 4 ทาง (ทางละ +1 แต้ม)\n1  กดตีปกติ / สกิลต่อสู้ / สกิลปิติสุข\n2  Emanator เริ่มเทิร์น\n3  จุดขำขันแตะ 40 ครั้งแรก\n    ทั้งทีม CRIT DMG +40% 3 เทิร์น\n4  ได้ฮีลหรือโล่จากเพื่อน\n    (1 ครั้งต่อการกดอัลติ 1 ครั้ง)", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSWish_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSWish_Box.Center.X-RSWish_Box.Width/2+Width/2-RSWish_Box.BorderWidth/2, RSWish_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSWish_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSWish_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSWish_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSWish_Box.Center.X+(RSWish_Line.Width-RSWish_Box.BorderWidth)/2, RSWish_Box.Center.Y+RSWish_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "Wishpower", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSWish_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSWish_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSWish_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSWish_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSWish_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSWish_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSWish_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSWish_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSWish_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSWish_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSWish_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSWish_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSWish_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.530, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSWish_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSWish_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSWish_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSWish_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSWish_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSWish_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSWish_Box.Width+RSWish_Box.BorderWidth/2)*(1-min(1,max(RSWish_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSWish_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_E1 = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSE1_Line",
+					Source = "Width",
+					Name = "RSE1_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSE1_Line",
+					Source = "Height",
+					Name = "RSE1_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "Type",
+					Name = "RSE1_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSE1_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSE1_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSE1_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSE1_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSE1_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSE1_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "Height",
+					Default = 0.272,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSE1_Box",
+					Source = "EffectMask",
+					Name = "RSE1_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSE1_Box",
+					Source = "Mask",
+					Name = "RSE1_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSE1_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 330, -100 } },
+			Tools = ordered() {
+				RSE1_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[6403] = { 0, RH = { 6409.667, 0 }, },
+						[6423] = { 1, LH = { 6416.333, 1 }, RH = { 6433, 1 }, },
+						[7040] = { 1, LH = { 7030, 1 }, RH = { 7046.667, 1 }, },
+						[7060] = { 0, LH = { 7053.333, 0 }, }
+					}
+				},
+				RSE1_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSE1_Box.Center.X-RSE1_Box.Width/2+RSE1_Line.Width+0.012, RSE1_Box.Center.Y+RSE1_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "• เข้าไฟต์ได้ Wishpower 5 แต้มทันที\n• ตอนอยู่ในสนาม ทั้งทีมได้\n   เสียงหัวเราะ (Merrymake) +15%", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSE1_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSE1_Box.Center.X-RSE1_Box.Width/2+Width/2-RSE1_Box.BorderWidth/2, RSE1_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSE1_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSE1_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSE1_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSE1_Box.Center.X+(RSE1_Line.Width-RSE1_Box.BorderWidth)/2, RSE1_Box.Center.Y+RSE1_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "Eidolon 1", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSE1_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSE1_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSE1_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSE1_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSE1_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSE1_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSE1_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSE1_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSE1_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSE1_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSE1_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSE1_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSE1_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.272, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSE1_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSE1_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSE1_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSE1_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSE1_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSE1_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSE1_Box.Width+RSE1_Box.BorderWidth/2)*(1-min(1,max(RSE1_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSE1_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_Elation = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSElation_Line",
+					Source = "Width",
+					Name = "RSElation_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSElation_Line",
+					Source = "Height",
+					Name = "RSElation_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "Type",
+					Name = "RSElation_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSElation_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSElation_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSElation_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSElation_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSElation_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSElation_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "Height",
+					Default = 0.530,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSElation_Box",
+					Source = "EffectMask",
+					Name = "RSElation_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSElation_Box",
+					Source = "Mask",
+					Name = "RSElation_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSElation_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 495, -100 } },
+			Tools = ordered() {
+				RSElation_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[21610] = { 0, RH = { 21616.667, 0 }, },
+						[21630] = { 1, LH = { 21623.333, 1 }, RH = { 21640, 1 }, },
+						[24345] = { 1, LH = { 24335, 1 }, RH = { 24351.667, 1 }, },
+						[24365] = { 0, LH = { 24358.333, 0 }, }
+					}
+				},
+				RSElation_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSElation_Box.Center.X-RSElation_Box.Width/2+RSElation_Line.Width+0.012, RSElation_Box.Center.Y+RSElation_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "• ออกเป็นคนสุดท้ายในช่วงเวลา Aha เสมอ\n• 60% ใส่ศัตรูทั้งหมด\n• + True DMG 20% ของดาเมจทั้งทีม\n   ในรอบนั้น แบ่งเท่ากันทุกตัว\n• ใช้แล้วได้ Wishpower +1\n\nE4\n• True DMG +25%\n• นับแต้มเจ๋งแจ๋วของเพื่อน +100%", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSElation_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSElation_Box.Center.X-RSElation_Box.Width/2+Width/2-RSElation_Box.BorderWidth/2, RSElation_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSElation_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSElation_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSElation_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSElation_Box.Center.X+(RSElation_Line.Width-RSElation_Box.BorderWidth)/2, RSElation_Box.Center.Y+RSElation_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "สกิลปิติสุข", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSElation_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSElation_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSElation_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSElation_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSElation_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSElation_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSElation_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSElation_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSElation_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSElation_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSElation_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSElation_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSElation_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.530, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSElation_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSElation_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSElation_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSElation_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSElation_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSElation_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSElation_Box.Width+RSElation_Box.BorderWidth/2)*(1-min(1,max(RSElation_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSElation_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_Free = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSFree_Line",
+					Source = "Width",
+					Name = "RSFree_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSFree_Line",
+					Source = "Height",
+					Name = "RSFree_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "Type",
+					Name = "RSFree_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSFree_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSFree_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSFree_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSFree_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSFree_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSFree_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "Height",
+					Default = 0.401,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSFree_Box",
+					Source = "EffectMask",
+					Name = "RSFree_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSFree_Box",
+					Source = "Mask",
+					Name = "RSFree_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSFree_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 660, -100 } },
+			Tools = ordered() {
+				RSFree_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[28095] = { 0, RH = { 28101.667, 0 }, },
+						[28115] = { 1, LH = { 28108.333, 1 }, RH = { 28125, 1 }, },
+						[29925] = { 1, LH = { 29915, 1 }, RH = { 29931.667, 1 }, },
+						[29945] = { 0, LH = { 29938.333, 0 }, }
+					}
+				},
+				RSFree_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSFree_Box.Center.X-RSFree_Box.Width/2+RSFree_Line.Width+0.012, RSFree_Box.Center.Y+RSFree_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "• Nihilux นำช่วงเวลา Aha แทน\n   กดข้ามแอนิเมชันได้\n• Speed ช่วงเวลา Aha  80 > 94\n• สปีด 125 / 150\n   ได้ระดับปิติสุข 120% / 150%\n• เข้าไฟต์ เร่งแอคชันตัวเอง 30%", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSFree_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSFree_Box.Center.X-RSFree_Box.Width/2+Width/2-RSFree_Box.BorderWidth/2, RSFree_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSFree_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSFree_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSFree_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSFree_Box.Center.X+(RSFree_Line.Width-RSFree_Box.BorderWidth)/2, RSFree_Box.Center.Y+RSFree_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "ได้ฟรีแค่มีในไอดี", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSFree_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSFree_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSFree_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSFree_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSFree_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSFree_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSFree_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSFree_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSFree_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSFree_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSFree_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSFree_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSFree_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.401, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSFree_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSFree_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSFree_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSFree_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSFree_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSFree_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSFree_Box.Width+RSFree_Box.BorderWidth/2)*(1-min(1,max(RSFree_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSFree_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_Tech = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "RSTech_Line",
+					Source = "Width",
+					Name = "RSTech_Line Width",
+					Default = 0.024,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "RSTech_Line",
+					Source = "Height",
+					Name = "RSTech_Line Height",
+					Default = 0.685,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "Type",
+					Name = "RSTech_Line Color Type",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopLeftRed",
+					Name = "RSTech_Line Color",
+					ControlGroup = 4,
+					Default = 0.8980392156863,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 4,
+					Default = 0.6941176470588,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 4,
+					Default = 0.2901960784314,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopLeftAlpha",
+					ControlGroup = 4,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopRightGreen",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopRightBlue",
+					ControlGroup = 5,
+					Default = 0,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "TopRightAlpha",
+					ControlGroup = 5,
+					Default = 1,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomLeftGreen",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomLeftBlue",
+					ControlGroup = 6,
+					Default = 0,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 6,
+					Default = 1,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomRightGreen",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomRightBlue",
+					ControlGroup = 7,
+					Default = 0,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "BottomRightAlpha",
+					ControlGroup = 7,
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "RSTech_LineColor",
+					Source = "GradientType",
+				},
+				Input21 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "StyledText",
+				},
+				Input22 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Font",
+					ControlGroup = 10,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Style",
+					ControlGroup = 10,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Red1Clone",
+					Name = "Color",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Green1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Blue1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input27 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Alpha1Clone",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input28 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "Size",
+					Default = 0.1043,
+				},
+				Input29 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "CharacterSpacingClone",
+					Name = "Tracking",
+					Default = 1,
+				},
+				Input30 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "LineSpacingClone",
+					Default = 1,
+				},
+				Input31 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "VerticalJustificationTop",
+					Name = "V Anchor",
+					ControlGroup = 15,
+				},
+				Input32 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "VerticalJustificationCenter",
+					ControlGroup = 15,
+				},
+				Input33 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "VerticalJustificationBottom",
+					ControlGroup = 15,
+				},
+				Input34 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "VerticalTopCenterBottom",
+					Default = -1,
+				},
+				Input35 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "CenterOnBaseOfFirstLine",
+					Default = 0,
+				},
+				Input36 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "VerticallyJustified",
+					Default = 0,
+				},
+				Input37 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "HorizontalJustificationLeft",
+					Name = "H Anchor",
+					ControlGroup = 19,
+				},
+				Input38 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "HorizontalJustificationCenter",
+					ControlGroup = 19,
+				},
+				Input39 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "HorizontalJustificationRight",
+					ControlGroup = 19,
+				},
+				Input40 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "HorizontalLeftCenterRight",
+					Default = 0,
+				},
+				Input41 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "HorizontallyJustified",
+					Default = 0,
+				},
+				Input42 = InstanceInput {
+					SourceOp = "RSTech_Text1",
+					Source = "TopSidePadding",
+					Name = "Title TopSidePadding",
+					Page = "Layout",
+					Default = 0.023,
+				},
+				Input43 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowStrength",
+					Default = 1,
+				},
+				Input44 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowAngle",
+					Default = 45,
+				},
+				Input45 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "ShadowDistance",
+					MaxScale = 0.2000000029802,
+					Default = 0.0126,
+				},
+				Input46 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowBlur",
+					Default = 0,
+				},
+				Input47 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input48 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowColorGreen",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input49 = InstanceInput {
+					SourceOp = "RSTech_DropShadow1",
+					Source = "shadowColorBlue",
+					Name = "Color",
+					ControlGroup = 27,
+					Default = 0,
+				},
+				Input50 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "Type",
+				},
+				Input51 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 29,
+					Default = 0.0705882352941,
+				},
+				Input52 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopLeftGreen",
+					ControlGroup = 29,
+					Default = 0.1294117647059,
+				},
+				Input53 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopLeftBlue",
+					ControlGroup = 29,
+					Default = 0.2705882352941,
+				},
+				Input54 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopLeftAlpha",
+					ControlGroup = 29,
+					Default = 1,
+				},
+				Input55 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopRightRed",
+					Name = "Top Right",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input56 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopRightGreen",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input57 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopRightBlue",
+					ControlGroup = 30,
+					Default = 0,
+				},
+				Input58 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "TopRightAlpha",
+					ControlGroup = 30,
+					Default = 1,
+				},
+				Input59 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomLeftRed",
+					Name = "Bottom Left",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input60 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomLeftGreen",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input61 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomLeftBlue",
+					ControlGroup = 31,
+					Default = 0,
+				},
+				Input62 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomLeftAlpha",
+					ControlGroup = 31,
+					Default = 1,
+				},
+				Input63 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomRightRed",
+					Name = "Bottom Right",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input64 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomRightGreen",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input65 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomRightBlue",
+					ControlGroup = 32,
+					Default = 0,
+				},
+				Input66 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "BottomRightAlpha",
+					ControlGroup = 32,
+					Default = 1,
+				},
+				Input67 = InstanceInput {
+					SourceOp = "RSTech_Background1",
+					Source = "GradientType",
+				},
+				Input68 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "Size",
+					Default = 1,
+				},
+				Input69 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "Angle",
+					Default = 0,
+				},
+				Input70 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "FlipHoriz",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input71 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "FlipVert",
+					ControlGroup = 36,
+					Default = 0,
+				},
+				Input72 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "Gain",
+					Default = 1,
+				},
+				Input73 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "BurnIn",
+					Default = 0,
+				},
+				Input74 = InstanceInput {
+					SourceOp = "RSTech_MrgTitle",
+					Source = "BlendClone",
+					Default = 1,
+				},
+				Input76 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "Width",
+					Default = 0.338,
+				},
+				Input77 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "Height",
+					Default = 0.358,
+				},
+				Input78 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "Xaxis",
+					Expression = "(1-Width/2)",
+					Page = "Controls",
+					Default = 0.831,
+				},
+				Input79 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "Yaxis",
+					Page = "Controls",
+					Default = 0.5,
+				},
+				Input80 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "Switch",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input75 = InstanceInput {
+					SourceOp = "RSTech_Box",
+					Source = "EffectMask",
+					Name = "RSTech_Box Effect Mask",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "RSTech_Box",
+					Source = "Mask",
+					Name = "RSTech_Box Mask",
+				},
+				MainOutput2 = InstanceOutput {
+					SourceOp = "RSTech_Transform1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 825, -100 } },
+			Tools = ordered() {
+				RSTech_SwitchSpline = BezierSpline {
+					SplineColor = { Red = 225, Green = 177, Blue = 74 },
+					NameSet = true,
+					KeyFrames = {
+						[29945] = { 0, RH = { 29951.667, 0 }, },
+						[29965] = { 1, LH = { 29958.333, 1 }, RH = { 29975, 1 }, },
+						[31007] = { 1, LH = { 30997, 1 }, RH = { 31013.667, 1 }, },
+						[31027] = { 0, LH = { 31020.333, 0 }, }
+					}
+				},
+				RSTech_Body = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Center = Input {
+							Value = { 0.7, 0.6 },
+							Expression = "Point(RSTech_Box.Center.X-RSTech_Box.Width/2+RSTech_Line.Width+0.012, RSTech_Box.Center.Y+RSTech_Box.Height/2-0.10300000000000001)",
+						},
+						StyledText = Input { Value = "• สร้างมิติรอบตัว 20 วินาที\n   มอนติด Misjudgment มองไม่เห็นเรา\n• เข้าไฟต์ ช่วงเวลา Aha ได้\n   Extra Turn ทันที (จุดขำขัน 20)\n• สรุป: ได้ Aha ฟรี 1 รอบตั้งแต่เปิดไฟต์", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.032, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553, -15 } },
+				},
+				RSTech_Line = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Minimum" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.664, 0.5 },
+							Expression = "Point(RSTech_Box.Center.X-RSTech_Box.Width/2+Width/2-RSTech_Box.BorderWidth/2, RSTech_Box.Center.Y)",
+						},
+						Width = Input { Value = 0.024, },
+						Height = Input { Value = 0.685, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 437.333, 19.803 } },
+				},
+				RSTech_LineColor = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSTech_Line",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 443.333, 50.7121 } },
+				},
+				RSTech_Text1 = TextPlus {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.833, 0.7045 },
+							Expression = "Point(RSTech_Box.Center.X+(RSTech_Line.Width-RSTech_Box.BorderWidth)/2, RSTech_Box.Center.Y+RSTech_Box.Height/2-TopSidePadding)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "เทคนิค", },
+						Font = Input { Value = "Sukhumvit Set", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalTopCenterBottom = Input { Value = -1, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TopSidePadding = Input { Value = 0.023, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 553.122, 18.188 } },
+					UserControls = ordered() { TopSidePadding = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Layout", INP_SplineType = "Default", LINKS_Name = "TopSidePadding" } }
+				},
+				RSTech_DropShadow1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "RSTech_Text1",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input { Value = 0.0126, },
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 554.651, 47.0135 } },
+				},
+				RSTech_Background1 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSTech_Box",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0705882352941, },
+						TopLeftGreen = Input { Value = 0.1294117647059, },
+						TopLeftBlue = Input { Value = 0.2705882352941, },
+						Blend = Input { Value = 0.9, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 297.942, 76.2493 } },
+				},
+				RSTech_Merge1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSTech_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSTech_Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSTech_LineColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 82.5 } },
+				},
+				RSTech_MrgTitle = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "RSTech_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSTech_Merge1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "RSTech_DropShadow1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 82.9759 } },
+				},
+				RSTech_Box = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						BorderWidth = Input { Value = 0.02, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.831, 0.5 },
+							Expression = "Point(Xaxis,(Yaxis < Height/2 and Height/2) or (Yaxis + Height/2 > 1 and 1 - Height/2) or Yaxis)",
+						},
+						Width = Input { Value = 0.338, },
+						Height = Input { Value = 0.358, },
+						Xaxis = Input {
+							Value = 0.831,
+							Expression = "(1-Width/2)",
+						},
+						Switch = Input { SourceOp = "RSTech_SwitchSpline", Source = "Value", }
+					},
+					ViewInfo = OperatorInfo { Pos = { 157.962, 85.9284 } },
+					UserControls = ordered() { Xaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Xaxis" }, Yaxis = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3, INP_Default = 0.5, INP_MinScale = -2, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Yaxis" }, Switch = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" } }
+				},
+				RSTech_MrgText = Merge {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Foreground = Input { SourceOp = "RSTech_Body", Source = "Output", },
+						EffectMask = Input {
+							SourceOp = "RSTech_Box",
+							Source = "Mask",
+						},
+						Background = Input {
+							SourceOp = "RSTech_MrgTitle",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 659.529, 81.2617 } },
+				},
+				RSTech_Transform1 = Transform {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Center = Input { Expression = "Point(0.5+ (RSTech_Box.Width+RSTech_Box.BorderWidth/2)*(1-min(1,max(RSTech_Box.Switch,0))), 0.5)", },
+						Input = Input {
+							SourceOp = "RSTech_MrgText",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 772, 81.2879 } },
+				}
+			},
+		},
+		RS_Mrg_Skill = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "RSSkill_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+		},
+		RS_Mrg_Wish = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "RS_Mrg_Skill", Source = "Output", },
+				Foreground = Input { SourceOp = "RSWish_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 165, 0 } },
+		},
+		RS_Mrg_E1 = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "RS_Mrg_Wish", Source = "Output", },
+				Foreground = Input { SourceOp = "RSE1_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+		},
+		RS_Mrg_Elation = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "RS_Mrg_E1", Source = "Output", },
+				Foreground = Input { SourceOp = "RSElation_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 495, 0 } },
+		},
+		RS_Mrg_Free = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "RS_Mrg_Elation", Source = "Output", },
+				Foreground = Input { SourceOp = "RSFree_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 660, 0 } },
+		},
+		RS_Mrg_Tech = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "RS_Mrg_Free", Source = "Output", },
+				Foreground = Input { SourceOp = "RSTech_Transform1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 825, 0 } },
+		}
+	},
+	ActiveTool = "RS_Skill"
+}

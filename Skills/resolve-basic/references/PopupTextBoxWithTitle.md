@@ -1,7 +1,7 @@
 # Popup Text Box With Title: วิธีใช้
 
 กล่องกรมท่าขอบทองกลางจอ มีกล่องหัวข้อเล็กซ้อนด้านบน และช่องให้เสียบเนื้อหาเข้าไปในกล่อง
-ไฟล์: `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\Popup Text Box With Title.setting`
+ไฟล์: `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\TextBox\Popup Text Box With Title.setting`
 (ชื่อ instance เมื่อวาง: `PopupTextBoxWithTitle1`) ใช้เป็นกรอบหัวเรื่องในฉากกราฟวงกลม (skill `resolve-pie-chart`)
 และใช้กับเนื้อหาอธิบายกลางจอ (เช่น หัวข้อ 1–5 ของคลิป 2 ไกด์ Pearl Ult)
 

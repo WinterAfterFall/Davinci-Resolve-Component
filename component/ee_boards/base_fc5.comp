@@ -1,0 +1,804 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 3117 },
+	GlobalRange = { 0, 3117 },
+	CurrentID = 266,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.0.2.0004",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	Tools = {
+		MediaIn1 = Loader {
+			ExtentSet = true,
+			CustomData = { MediaProps = {
+					MEDIA_AUDIO_TRACKS_DESC = {
+						{
+							MEDIA_AUDIO_BIT_DEPTH = 32,
+							MEDIA_AUDIO_FRAME_RATE = 60,
+							MEDIA_AUDIO_NUM_CHANNELS = 2,
+							MEDIA_AUDIO_SAMPLE_RATE = 48000,
+							MEDIA_AUDIO_START_TIME = 0,
+							MEDIA_AUDIO_TRACK_ID = "Timeline Audio",
+							MEDIA_AUDIO_TRACK_NAME = "Timeline Audio [Timeline 1]"
+						}
+					},
+					MEDIA_AUDIO_TRACKS_NUM = 1,
+					MEDIA_HAS_AUDIO = true,
+					MEDIA_HEIGHT = 1080,
+					MEDIA_ID = "",
+					MEDIA_IS_SOURCE_RES = false,
+					MEDIA_MARK_IN = 0,
+					MEDIA_MARK_OUT = 3117,
+					MEDIA_NAME = "Adjustment Clip",
+					MEDIA_NUM_FRAMES = 3118,
+					MEDIA_PAR = 1,
+					MEDIA_SRC_FRAME_RATE = 60,
+					MEDIA_START_FRAME = 0,
+					MEDIA_WIDTH = 1920,
+				}, },
+			Inputs = {
+				GlobalOut = Input { Value = 3117, },
+				AudioTrack = Input { Value = FuID { "Timeline Audio" }, },
+				Layer = Input { Value = "0", },
+				ClipTimeEnd = Input { Value = 3117, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				DeepOutputMode = Input {
+					Value = 0,
+					Disabled = true,
+				},
+				LeftAudio = Input {
+					SourceOp = "Left",
+					Source = "Data",
+				},
+				RightAudio = Input {
+					SourceOp = "Right",
+					Source = "Data",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 320.954, 140.706 } },
+			Version = 1,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Length = 3118,
+					LengthSetManually = true,
+					GlobalEnd = 3117,
+					TrimOut = 3117,
+				}
+			}
+		},
+		FrameMask = RectangleMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Width = Input {
+					Value = 0.3,
+					Expression = "rect.Width",
+				},
+				Height = Input {
+					Value = 0.149,
+					Expression = "rect.Height-HeadRect.Height/2-0.018",
+				},
+				Center = Input {
+					Value = { 0.82, 0.568374 },
+					Expression = "Point(rect.Center.X+(1-rect.Center.X+rect.Width/2+stroke.Input2)*(1-math.min(1,math.max(0,rect.Switch*2))), rect.Center.Y-HeadRect.Height/4-0.009)",
+				},
+				Switch = Input { Value = 0.607, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 730.596, 53.7728 } },
+			UserControls = ordered() { Center = { INP_DefaultX = 0.629999995231628, INPID_PreviewControl = "CrosshairControl", INP_DefaultY = 0.649999976158142, LINKID_DataType = "Point", ICS_ControlPage = "Controls", INPID_InputControl = "OffsetControl", CHC_Style = "NormalCross", LINKS_Name = "Center", }, Switch = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" }, TextSwitch = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 1, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "TextSwitch" } }
+		},
+		MediaOut1 = Saver {
+			CtrlWZoom = false,
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "Merge1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 870.954, 140.706 } },
+		},
+		Right = AudioDisplay {
+			CtrlWZoom = false,
+		},
+		Left = AudioDisplay {
+			CtrlWZoom = false,
+		},
+		Merge1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "MediaIn1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Merge6",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 619.611, 147.816 } },
+		},
+		Background1_2 = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 452.814, 122.551 } },
+		},
+		stroke = GroupOperator {
+			NameSet = true,
+			CustomData = { SxSFilename = "C:\\Program Files\\Blackmagic Design\\DaVinci Resolve\\Fusion\\Templates\\Templates.drfx\\Edit\\Effects\\Outer Stroke.setting", Path = { Map = { ["Setting:"] = "Templates:\\Templates.drfx\\Edit\\Effects\\" } } },
+			Inputs = ordered() {
+				Border = InstanceInput {
+					SourceOp = "ErodeDilate1_1",
+					Source = "Border",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ErodeDilate1_1",
+					Source = "XAmount",
+					Name = "Border Width",
+					MinScale = 0,
+					Default = 0.0051,
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ErodeDilate1_1",
+					Source = "Filter",
+					Name = "Border Edge",
+					Default = 0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Background1_1_1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Background1_1_1",
+					Source = "TopLeftGreen",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Background1_1_1",
+					Source = "TopLeftBlue",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Colour = InstanceInput {
+					SourceOp = "Background1_1_1",
+					Source = "Colour",
+					Page = "Controls",
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Shadow1_1",
+					Source = "ShadowOffset",
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Shadow1_1",
+					Source = "Softness",
+					Default = 0.02441,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Shadow1_1",
+					Source = "LightDistance",
+					Default = 0.946,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Shadow1_1",
+					Source = "Blend",
+					Default = 0.75,
+				},
+				MainInput1 = InstanceInput {
+					SourceOp = "PipeRouter1_1",
+					Source = "Input",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Merge1_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 505.611, 35.8117 } },
+			Tools = ordered() {
+				ErodeDilate1_1 = ErodeDilate {
+					CtrlWShown = false,
+					Inputs = {
+						XAmount = Input { Value = 0.004, },
+						Input = Input {
+							SourceOp = "Background1_1_1",
+							Source = "Output",
+						},
+						Border = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 8.42815 } },
+					UserControls = ordered() { Border = { INP_Integer = false, LBLC_DropDownButton = true, LINKID_DataType = "Number", LBLC_NumInputs = 5, INP_External = false, INPID_InputControl = "LabelControl", LINKS_Name = "Border", } }
+				},
+				Background1_1_1 = Background {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "PipeRouter1_1",
+							Source = "Output",
+						},
+						GlobalOut = Input { Value = 3117, },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, },
+						Colour = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -14.38, 8.42815 } },
+					UserControls = ordered() { Colour = { INP_Integer = false, LBLC_DropDownButton = true, LINKID_DataType = "Number", LBLC_NumInputs = 4, INP_External = false, INPID_InputControl = "LabelControl", LINKS_Name = "Shadow", } }
+				},
+				Shadow1_1 = Shadow {
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Value = 0.85, },
+						Softness = Input { Value = 0.02441, },
+						LightPosition = Input { Value = { 0.223, 1 }, },
+						Input = Input {
+							SourceOp = "ErodeDilate1_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 58.5071 } },
+				},
+				Merge1_1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "Shadow1_1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "PipeRouter1_1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 115.087 } },
+				},
+				PipeRouter1_1 = PipeRouter {
+					CtrlWShown = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "Color_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = PipeRouterInfo { Pos = { -105.43, 115.087 } },
+				}
+			},
+		},
+		rectHeight = BezierSpline {
+			SplineColor = { Red = 0, Green = 255, Blue = 255 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0.2045, RH = { 275.333333333333, 0.2045 } },
+				[826] = { 0.2045, LH = { 550.666666666667, 0.2045 }, RH = { 836, 0.2045 } },
+				[856] = { 0.2695, LH = { 846, 0.2695 } }
+			}
+		},
+		Text1 = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				Wrap = Input { Value = 1, },
+				Center = Input {
+					Value = { 0.37, 0.48125 },
+					Expression = "Point(0.52-rect.Width/2, 0.5-HeadRect.Height/4)",
+				},
+				LayoutRotation = Input { Value = 1, },
+				TransformRotation = Input { Value = 1, },
+				Softness1 = Input { Value = 1, },
+				StyledText = Input {
+					Value = "arrows: > < -> => : | * x X\nU2192 U27A4 U25B8 U00BB U2794 U2799\n→ ➤ ▸ » ➔ ➙ – × •",
+					Expression = "time < 857 and \"- Lightning-Lord สะสมได้ 30 stack (เดิม 10)\\n- stack เต็ม » ออก action ทันที\" or \"- ได้ตอนเริ่มสู้ / หลัง LL ตี (4 เทิร์น)\\n- DMG +240%\\n- stack จาก Skill +6 / Ult +12\"",
+				},
+				Font = Input { Value = "Quark", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.0335, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalLeftCenterRight = Input { Value = -1, },
+				HorizontalJustificationNew = Input { Value = 3, },
+				Start = Input {
+					SourceOp = "Text1WriteOnStart",
+					Source = "Value",
+				},
+				End = Input {
+					SourceOp = "Text1WriteOnEnd",
+					Source = "Value",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 620.511, 22.9675 } },
+		},
+		Text1WriteOnEnd = BezierSpline {
+			SplineColor = { Red = 218, Green = 249, Blue = 145 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 1, RH = { 285.333333333333, 1 } },
+				[856] = { 1, LH = { 570.666666666667, 1 }, RH = { 856.333333333333, 1 } },
+				[857] = { 0, LH = { 856.666666666667, 0 }, RH = { 857.333333333333, 0 } },
+				[858] = { 0, LH = { 857.666666666667, 0 }, RH = { 868, 0 } },
+				[888] = { 1, LH = { 878, 1 } }
+			}
+		},
+		Background1 = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 389.954, 64.6955 } },
+		},
+		BodyClip = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Center = Input {
+					Value = { 0.5, 0.365437 },
+					Expression = "Point(0.5, (rect.Center.Y+rect.Height/2)/2)",
+				},
+				Width = Input { Value = 1, },
+				Height = Input {
+					Value = 0.730874,
+					Expression = "(rect.Center.Y+rect.Height/2)",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 265.954, 91.2056 } },
+		},
+		Text1WriteOnStart = BezierSpline {
+			SplineColor = { Red = 249, Green = 211, Blue = 150 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 275.333333333333, 0 } },
+				[826] = { 0, LH = { 550.666666666667, 0 }, RH = { 836, 0 } },
+				[856] = { 1, LH = { 846, 1 }, RH = { 856.333333333333, 1 } },
+				[857] = { 0, LH = { 856.666666666667, 0 }, RH = { 867.333333333333, 0 } },
+				[888] = { 0, LH = { 877.666666666667, 0 } }
+			}
+		},
+		HeadText = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				Wrap = Input { Value = 1, },
+				LayoutRotation = Input { Value = 1, },
+				TransformRotation = Input { Value = 1, },
+				Softness1 = Input { Value = 1, },
+				StyledText = Input {
+					Value = "หัวข้อ",
+					Expression = "time < 857 and \"Jing Yuan » Extra Eidolon\" or \"Jing Yuan » LL Enhanced\"",
+				},
+				Font = Input { Value = "Quark", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.036, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 727.954, 87.6026 } },
+		},
+		rectWidth = BezierSpline {
+			SplineColor = { Red = 225, Green = 255, Blue = 0 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0.3 }
+			}
+		},
+		Merge5 = Merge {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "FrameMask",
+					Source = "Mask",
+				},
+				Blend = Input { Expression = "min(1,max(0,min(rect.Switch*2-1,rect.TextSwitch)))", },
+				Background = Input {
+					SourceOp = "HeadBoxMerge",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Text1",
+					Source = "Output",
+				},
+				Center = Input { Expression = "Point(rect.Center.X+(1-rect.Center.X+rect.Width/2+stroke.Input2)*(1-math.min(1,math.max(0,rect.Switch*2))), rect.Center.Y+(1-math.min(1,math.max(0,rect.Switch*2-1)))*(rect.Height+0.03))", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 609.954, 64.6955 } },
+		},
+		HeadRect = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Center = Input {
+					Value = { 0.82, 0.730874 },
+					Expression = "Point(rect.Center.X, rect.Center.Y+rect.Height/2)",
+				},
+				Width = Input {
+					Value = 0.3,
+					Expression = "rect.Width",
+				},
+				Height = Input { Value = 0.075, },
+				CornerRadius = Input { Value = 0.6, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 642.892, -42.5744 } },
+		},
+		HeadStroke = GroupOperator {
+			NameSet = true,
+			CustomData = { SxSFilename = "C:\\Program Files\\Blackmagic Design\\DaVinci Resolve\\Fusion\\Templates\\Templates.drfx\\Edit\\Effects\\Outer Stroke.setting", Path = { Map = { ["Setting:"] = "Templates:\\Templates.drfx\\Edit\\Effects\\" } } },
+			Inputs = ordered() {
+				Border = InstanceInput {
+					SourceOp = "ErodeDilate1_1_1",
+					Source = "Border",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ErodeDilate1_1_1",
+					Source = "XAmount",
+					Name = "Border Width",
+					MinScale = 0,
+					Default = 0.0051,
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ErodeDilate1_1_1",
+					Source = "Filter",
+					Name = "Border Edge",
+					Default = 0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Background1_1_1_1",
+					Source = "TopLeftRed",
+					Name = "Color",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Background1_1_1_1",
+					Source = "TopLeftGreen",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Background1_1_1_1",
+					Source = "TopLeftBlue",
+					ControlGroup = 3,
+					Default = 1,
+				},
+				Colour = InstanceInput {
+					SourceOp = "Background1_1_1_1",
+					Source = "Colour",
+					Page = "Controls",
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Shadow1_1_1",
+					Source = "ShadowOffset",
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Shadow1_1_1",
+					Source = "Softness",
+					Default = 0.02441,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Shadow1_1_1",
+					Source = "LightDistance",
+					Default = 0.946,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Shadow1_1_1",
+					Source = "Blend",
+					Default = 0.75,
+				},
+				MainInput1 = InstanceInput {
+					SourceOp = "PipeRouter1_1_1",
+					Source = "Input",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Merge1_1_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 386.954, -41.0974 } },
+			Tools = ordered() {
+				ErodeDilate1_1_1 = ErodeDilate {
+					CtrlWShown = false,
+					Inputs = {
+						XAmount = Input { Value = 0.004, },
+						Input = Input {
+							SourceOp = "Background1_1_1_1",
+							Source = "Output",
+						},
+						Border = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 8.42815 } },
+					UserControls = ordered() { Border = { INP_Integer = false, INP_External = false, INPID_InputControl = "LabelControl", LBLC_NumInputs = 5, LINKID_DataType = "Number", LBLC_DropDownButton = true, LINKS_Name = "Border", } }
+				},
+				Background1_1_1_1 = Background {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "PipeRouter1_1_1",
+							Source = "Output",
+						},
+						GlobalOut = Input { Value = 3117, },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.8980392156863, },
+						TopLeftGreen = Input { Value = 0.6941176470588, },
+						TopLeftBlue = Input { Value = 0.2901960784314, },
+						Colour = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -14.38, 8.42815 } },
+					UserControls = ordered() { Colour = { INP_Integer = false, INP_External = false, INPID_InputControl = "LabelControl", LBLC_NumInputs = 4, LINKID_DataType = "Number", LBLC_DropDownButton = true, LINKS_Name = "Shadow", } }
+				},
+				Shadow1_1_1 = Shadow {
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Value = 0.85, },
+						Softness = Input { Value = 0.02441, },
+						LightPosition = Input { Value = { 0.223, 1 }, },
+						Input = Input {
+							SourceOp = "ErodeDilate1_1_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 58.5071 } },
+				},
+				Merge1_1_1 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "Shadow1_1_1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "PipeRouter1_1_1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 105, 115.087 } },
+				},
+				PipeRouter1_1_1 = PipeRouter {
+					CtrlWShown = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "HeadColor",
+							Source = "Output",
+						}
+					},
+					ViewInfo = PipeRouterInfo { Pos = { -105.43, 115.087 } },
+				}
+			},
+		},
+		HeadColor = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "HeadRect",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftRed = Input { Value = 0.0509803921568627, },
+				TopLeftGreen = Input { Value = 0.156862745098039, },
+				TopLeftBlue = Input { Value = 0.313725490196078, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 496.954, -41.0974 } },
+		},
+		rect = RectangleMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Width = Input {
+					SourceOp = "rectWidth",
+					Source = "Value",
+				},
+				Height = Input {
+					SourceOp = "rectHeight",
+					Source = "Value",
+				},
+				CornerRadius = Input { Value = 0.15, },
+				Center = Input { Value = { 0.82, 0.596124 }, },
+				Switch = Input {
+					SourceOp = "rectSwitch",
+					Source = "Value",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 616.001, -14.7554 } },
+			UserControls = ordered() { Center = { INP_DefaultX = 0.629999995231628, INPID_PreviewControl = "CrosshairControl", INP_DefaultY = 0.649999976158142, LINKID_DataType = "Point", ICS_ControlPage = "Controls", INPID_InputControl = "OffsetControl", CHC_Style = "NormalCross", LINKS_Name = "Center", }, Switch = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Switch" }, TextSwitch = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 1, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "TextSwitch" } }
+		},
+		HeadBoxMerge = Merge {
+			Inputs = {
+				Blend = Input { Value = 0.9, },
+				Background = Input {
+					SourceOp = "Merge3",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Merge1_1_1",
+					Source = "Output",
+				},
+				Center = Input { Expression = "Point(0.5+(1-rect.Center.X+rect.Width/2+stroke.Input2)*(1-math.min(1,math.max(0,rect.Switch*2))), 0.5)", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 496.954, 87.6026 } },
+		},
+		rectSwitch = BezierSpline {
+			SplineColor = { Red = 242, Green = 111, Blue = 29 },
+			CtrlWZoom = false,
+			KeyFrames = {
+				[0] = { 0, RH = { 0.666666666666667, 0 } },
+				[2] = { 0, LH = { 1.33333333333333, 0 }, RH = { 12, 0 } },
+				[32] = { 1, LH = { 22, 1 }, RH = { 654.333333333333, 1 } },
+				[1899] = { 1, LH = { 1276.66666666667, 1 }, RH = { 1919, 1 } },
+				[1959] = { 0, LH = { 1939, 0 } }
+			}
+		},
+		HeadTextMerge = Merge {
+			CtrlWZoom = false,
+			Inputs = {
+				Blend = Input { Expression = "math.min(1,math.max(0,rect.Switch*4-1))", },
+				Background = Input {
+					SourceOp = "Merge5",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "HeadText",
+					Source = "Output",
+				},
+				Center = Input { Expression = "Point(rect.Center.X+(1-rect.Center.X+rect.Width/2+stroke.Input2)*(1-math.min(1,math.max(0,rect.Switch*2))), (rect.Center.Y+rect.Height/2))", },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 727.954, 114.003 } },
+		},
+		Merge3 = Merge {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "BodyClip",
+					Source = "Mask",
+				},
+				Blend = Input { Value = 0.9, },
+				Background = Input {
+					SourceOp = "Background1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "Merge1_1",
+					Source = "Output",
+				},
+				Center = Input { Expression = "Point(0.5+(1-rect.Center.X+rect.Width/2+stroke.Input2)*(1-math.min(1,math.max(0,rect.Switch*2))), 0.5+(1-math.min(1,math.max(0,rect.Switch*2-1)))*(rect.Height+0.03))", },
+				PerformDepthMerge = Input { Value = 0, },
+				ReferenceSize = Input { Value = 1, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 499.954, 64.6955 } },
+		},
+		Color_1 = Background {
+			NameSet = true,
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "rect",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 3117, },
+				Width = Input { Value = 1920, },
+				Height = Input { Value = 1080, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftRed = Input { Value = 0.0509803921568627, },
+				TopLeftGreen = Input { Value = 0.156862745098039, },
+				TopLeftBlue = Input { Value = 0.313725490196078, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 499.954, 1.59962 } },
+		},
+		Merge6 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "Background1_2",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "HeadTextMerge",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 609.954, 99.4097 } },
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeTitle = true,
+						SafeImage = true,
+						Center = true,
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "D:\\Video\\CacheClip\\99f69285-d26e-41ee-a414-ea95b072326d\\a0f165ef-e2d8-437c-97eb-55ed09bb5ea9\\10cbc822-624d-449c-8c64-58f2d66f1533\\Fusion",
+				},
+			},
+			FrameFormat = {
+				Rate = 60,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 3117
+			},
+		}
+	},
+}

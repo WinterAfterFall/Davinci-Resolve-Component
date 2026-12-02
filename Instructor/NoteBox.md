@@ -93,12 +93,25 @@ node เหล่านี้เลื่อนหลบไปทางซ้า
 ## เอาไปใช้คอมพ์อื่น
 1. copy ทั้งบล็อก ตั้งแต่ `NoteArea` ถึง `Note_Merge` รวม `MediaIn3` ด้วย (หรือวาง `NoteBox.setting` ซึ่งจะได้ชื่อ `NB_*`)
 2. ต่อ 3 จุด: `Note_Merge` ช่อง Background ← ภาพฉาก · `NoteImage` ช่อง Foreground ← รูป · output ของ `Note_Merge` → ปลายทาง
+
+**ช่องต่อสำเร็จรูป (Compare Bar Graph ของ Pearl, 2026-10-23):** ใส่ PipeRouter 3 ตัวเป็นจุดเข้า-ออกของบล็อก
+copy บล็อกพร้อม 3 ตัวนี้ แล้วต่อสายที่ตัวมันได้เลย (PipeRouter ส่งภาพผ่านเฉยๆ ไม่เปลี่ยนอะไร)
+| Node | ต่อกับอะไร |
+|---|---|
+| `NoteIn_Scene` | ภาพฉากเข้า » `Note_Merge.Background` (ในคอมพ์นี้มาจาก `Pic_Merge`) |
+| `NoteIn_Image` | รูปเข้า » `NoteImage.Foreground` (ในคอมพ์นี้มาจาก `NoteImgSwitch2`; ชุด `NoteImg1-3` + `NoteImgSwitch1-2` ไม่ต้อง copy ถ้าใช้รูปเดียว) |
+| `NoteOut` | output ของ `Note_Merge` » ปลายทาง (ในคอมพ์นี้ `Merge3.Foreground`) |
 3. ถ้าต้องการให้ส่วนอื่นเลื่อนหลบ ให้ใส่ expression แบบในตารางข้างบนที่ node นั้น
 
 ## ข้อจำกัด
 1. **ต้องเสียบรูปไว้เสมอ** ถ้าไม่มีรูป ตำแหน่งของ Title และ Info จะคำนวณไม่ได้
 2. Info ไม่ตัดบรรทัดให้เอง ต้องกด Enter เอง ส่วนที่เกินพื้นที่ดำจะถูก mask ตัดทิ้ง
 3. **ใช้ได้ชุดเดียวต่อคอมพ์** เพราะชื่อ node ถูกอ้างตรงๆ ใน expression ถ้าวางซ้ำ ชุดที่สองจะกลายเป็น `NoteArea1` แต่ expression ข้างในยังอ้างตัวแรก
+5. **ห้ามลบแอนิเมชันของ `NoteArea.Switch` ทิ้งตรงๆ** (เจอ 2026-10-23) ช่อง Switch จะค้างจนสูตรที่อ่าน `NoteArea.Switch`
+   (`Title_Merge`, `Merge5`, `Pic_Merge`, `Note_Merge` และ `GC_3.RightMargin` ในกรุ๊ป `Bnew` ที่บาร์อื่นตามผ่าน `Bnew.Input2`)
+   คืนค่าไม่ได้ Console ขึ้น "cannot get Parameter for …" แล้วพังต่อเป็นลูกโซ่ถึง MediaOut1
+   วิธีแก้: ใส่ keyframe ให้ Switch ใหม่ แล้วให้ Fusion อ่านสูตรใหม่ทุกตัว ถ้ากด Enter สูตรเดิมแล้วยังไม่หาย
+   ให้ใส่สูตรอื่นชั่วคราว (เช่นตัด `*NoteArea.Switch` ออก) แล้วค่อยใส่สูตรเดิมกลับ ถ้าไม่ต้องการแอนิเมชันให้แก้ค่าที่ keyframe แทน
 4. Title ต้องเป็นบรรทัดเดียว ถ้า Title มี 2 บรรทัด Info จะทับบรรทัดที่สอง แก้ได้ด้วยการเพิ่ม Title Line Height
 
 ## บันทึกการนำไปแทนของเก่า (2026-10-01)

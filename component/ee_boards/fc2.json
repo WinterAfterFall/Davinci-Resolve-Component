@@ -1,0 +1,105 @@
+{
+ "adj_start": 7845,
+ "clip_len": 2769,
+ "prefix": "CB2",
+ "round_in": 130.8,
+ "round_out": 175.98,
+ "team_at": 133.24,
+ "upgrade_at": 156.3,
+ "team_title": "Acheron » ทีมแนะนำ",
+ "up_title": "Acheron » ลำดับอัปเกรด",
+ "team": [
+  {
+   "img": "Character/Emote/Nihility/Archeron.png",
+   "px": 256,
+   "name": "Acheron"
+  },
+  {
+   "img": "Character/Emote/Nihility/Blade Mortenax.png",
+   "px": 256,
+   "name": "Mortenax Blade"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo"
+  }
+ ],
+ "team_notes": [
+  {
+   "text": "ไม่ใช่ทีมที่แรงสุดตอน E0 แต่อัปเกรดต่อได้คุ้มที่สุด",
+   "at": 140.28,
+   "y": 0.27,
+   "orange": true
+  }
+ ],
+ "steps": [
+  {
+   "img": "Character/Emote/Nihility/Archeron.png",
+   "px": 256,
+   "name": "Acheron E2",
+   "gold": "ทอง 1–2",
+   "at": 157.76,
+   "gain": "+54%"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E2",
+   "gold": "ทอง 3–4",
+   "at": 159.76,
+   "gain": "+98%"
+  },
+  {
+   "img": "Character/Emote/Nihility/Blade Mortenax.png",
+   "px": 256,
+   "name": "Blade E2",
+   "gold": "ทอง 5–6",
+   "at": 162.4,
+   "gain": "+38%"
+  },
+  {
+   "img": "LC/Mini/Nihility/Archeron.png",
+   "px": 256,
+   "name": "LC Acheron",
+   "gold": "ทอง 7",
+   "at": 163.4,
+   "gain": "+10%"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo E1",
+   "gold": "ทอง 8",
+   "at": 165.56,
+   "gain": "+9%"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E4",
+   "gold": "ทอง 9–10",
+   "at": 167.56,
+   "gain": "+23%"
+  },
+  {
+   "img": "Character/Emote/Nihility/Blade Mortenax.png",
+   "px": 256,
+   "name": "Blade E4",
+   "gold": "ทอง 11–12",
+   "at": 169.32,
+   "gain": "+11%"
+  },
+  {
+   "name": "ตามใจชอบ",
+   "gold": "ทอง 13+",
+   "at": 171.68,
+   "mono": "★"
+  }
+ ]
+}

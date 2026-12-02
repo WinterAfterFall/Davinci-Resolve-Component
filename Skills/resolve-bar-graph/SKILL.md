@@ -14,7 +14,7 @@ description: >-
 
 One **group = one bar row**. A chart is several groups stacked with the same Rows/Max/Min and
 different `Position`s. The macro file is
-`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\H_BarGraph(Pic+Text).setting`.
+`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\BarGraph\H_BarGraph(Pic+Text).setting`.
 In a comp the groups are named after the row, for example `B1`–`B4` in Compare Bar Graph. Row 1 is the
 **master**, and the other rows read its shared inputs through expressions (`B1.Input1` … `B1.Input11`: margins,
 Rows, Padding, Max, Min, Visibility), so change the shared values on the master only. Side Padding

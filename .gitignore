@@ -1,2 +1,5 @@
 ﻿# local backups
 backup_*.json
+
+# python bytecode
+__pycache__/

@@ -176,8 +176,9 @@ Before doing anything:
 1. Write `<Name>.setting` with `NB_`-style prefixed internal names and published `InstanceInput`s.
 2. Check that braces balance and every `SourceOp` exists (commands in the workflow doc).
 3. Put it on the clipboard (`Get-Content f -Raw | Set-Clipboard`) so the user can Ctrl+V it in Nodes.
-   Also copy it to `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\`; it shows up
-   in Select Tool after Resolve restarts.
+   Once it is approved as a reusable macro, put it in the repo at `macros/<Group>/<Name>.setting` with a
+   usage guide `<Name>.md` beside it, then run `python tools/macros.py docs`, `sync` and `check`
+   (rules in the repo's `CLAUDE.md`). It shows up in Select Tool after Resolve restarts.
 4. Tell the user exactly which node each input and the output connect to, using real node names from
    their comp.
 5. Record the component as `references/<Name>.md`: spec, formulas, structure, wiring, untested
@@ -200,7 +201,8 @@ Before doing anything:
 ### Component catalogue
 
 `.setting` files live in the git repo `E:\Youtube\Workspace\WAF\DavinciResolveComponent\component\`.
-Always write new `.setting` files there, then copy them to the Fusion Macros folder. Specs are in
+Always write new `.setting` files there while building. Finished macros live in the repo's `macros/<Group>/`
+(mirrors the Fusion Macros sub-folders) with a Thai usage guide `<Name>.md` each; `tools/macros.py` syncs them. Specs are in
 `references/` of this skill. (The repo's `Instructor\` folder holds the pre-merge copy of these docs.)
 
 | Component | Spec | Status |

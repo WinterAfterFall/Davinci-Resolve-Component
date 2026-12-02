@@ -1,0 +1,1442 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 119 },
+	GlobalRange = { 0, 119 },
+	CurrentID = 982,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.0.2.0004",
+	SavedOutputs = 1,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	CustomData = { TEMPLATE_ID = "Fusion Generator", dbg = "ok ImgStroke" },
+	Tools = {
+		MediaOut1 = Saver {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "TS_BoardOver",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 3510, 0 } },
+		},
+		TS_Clear = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftAlpha = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 130, -380 } },
+		},
+		TS_Canvas = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 0.05, },
+				TopLeftGreen = Input { Value = 0.05, },
+				TopLeftBlue = Input { Value = 0.08, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+		},
+		TS_AchMask0 = PolylineMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				SoftEdge = Input { Value = 0.0008, },
+				Polyline = Input { Value = Polyline { Closed = true, Points = { { Linear = true, X = -0.60000, Y = -0.60000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.18448, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.13732, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.17800, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.15244, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.60000, Y = 0.60000, LX = 0, LY = 0, RX = 0, RY = 0 } } }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 260, -380 } },
+		},
+		TS_AchBG = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				Type = Input { Value = FuID { "Vertical" }, },
+				TopLeftRed = Input { Value = 0.55, },
+				TopLeftGreen = Input { Value = 0.16, },
+				TopLeftBlue = Input { Value = 0.3, },
+				BottomLeftRed = Input { Value = 0.1, },
+				BottomLeftGreen = Input { Value = 0.04, },
+				BottomLeftBlue = Input { Value = 0.16, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 260, -260 } },
+		},
+		TS_AchBGImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "C:\\Users\\ADMIN\\Downloads\\left.jpg",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 130, -320 } },
+		},
+		TS_AchBGBlur = Blur {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_AchBGImg", Source = "Output", },
+				XBlurSize = Input { Value = 4, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 130, -260 } },
+		},
+		TS_AchBGM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_AchBG", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_AchBGBlur", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 1.8390361445783134, },
+				Center = Input { Value = { 0.25, 0.5 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 260, -200 } },
+		},
+		TS_AchImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\Character\\Thumbnail\\Archeron.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -380 } },
+		},
+		TS_AchCut = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_Clear", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_AchImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.21904761904761902, },
+				Center = Input { Value = { 0.1039732142857143, 0.36714285714285716 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -320 } },
+		},
+		TS_AchRim = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 1, },
+				TopLeftGreen = Input { Value = 1, },
+				TopLeftBlue = Input { Value = 1, },
+				EffectMask = Input { SourceOp = "TS_AchCut", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -260 } },
+		},
+		TS_AchRimGrow = ErodeDilate {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_AchRim", Source = "Output", },
+				Filter = Input { Value = 3, },
+				XAmount = Input { Value = 0.004, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -200 } },
+		},
+		TS_AchRimM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_AchBGM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_AchRimGrow", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -140 } },
+		},
+		TS_AchChar = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_AchRimM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_AchImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.21904761904761902, },
+				Center = Input { Value = { 0.1039732142857143, 0.36714285714285716 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 390, -80 } },
+		},
+		TS_AchM = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_AchChar", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				EffectMask = Input { SourceOp = "TS_AchMask0", Source = "Mask", },
+				Background = Input { SourceOp = "TS_Canvas", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 520, 0 } },
+		},
+		TS_JYMask0 = PolylineMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				SoftEdge = Input { Value = 0.0008, },
+				Polyline = Input { Value = Polyline { Closed = true, Points = { { Linear = true, X = -0.18448, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.13732, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.17800, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.15244, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.16756, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.14200, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.18268, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.13552, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 } } }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 650, -380 } },
+		},
+		TS_JYBG = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				Type = Input { Value = FuID { "Vertical" }, },
+				TopLeftRed = Input { Value = 0.55, },
+				TopLeftGreen = Input { Value = 0.38, },
+				TopLeftBlue = Input { Value = 0.14, },
+				BottomLeftRed = Input { Value = 0.12, },
+				BottomLeftGreen = Input { Value = 0.07, },
+				BottomLeftBlue = Input { Value = 0.05, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 780, -260 } },
+		},
+		TS_JYBGImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "C:\\Users\\ADMIN\\Downloads\\middle.jpg",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 650, -320 } },
+		},
+		TS_JYBGBlur = Blur {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_JYBGImg", Source = "Output", },
+				XBlurSize = Input { Value = 4, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 650, -260 } },
+		},
+		TS_JYBGM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_JYBG", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_JYBGBlur", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 2.3555555555555556, },
+				Center = Input { Value = { 0.5, 0.5 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 780, -200 } },
+		},
+		TS_JYImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\Character\\Thumbnail\\JingYuan.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 780, -380 } },
+		},
+		TS_JYCut = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_Clear", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_JYImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.19591836734693877, },
+				Center = Input { Value = { 0.5202040816326531, 0.37755102040816335 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 780, -320 } },
+		},
+		TS_JYRim = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 1, },
+				TopLeftGreen = Input { Value = 1, },
+				TopLeftBlue = Input { Value = 1, },
+				EffectMask = Input { SourceOp = "TS_JYCut", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 910, -260 } },
+		},
+		TS_JYRimGrow = ErodeDilate {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_JYRim", Source = "Output", },
+				Filter = Input { Value = 3, },
+				XAmount = Input { Value = 0.004, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 910, -200 } },
+		},
+		TS_JYRimM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_JYBGM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_JYRimGrow", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 910, -140 } },
+		},
+		TS_JYChar = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_JYRimM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_JYImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.19591836734693877, },
+				Center = Input { Value = { 0.5202040816326531, 0.37755102040816335 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 910, -80 } },
+		},
+		TS_JYM = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_JYChar", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				EffectMask = Input { SourceOp = "TS_JYMask0", Source = "Mask", },
+				Background = Input { SourceOp = "TS_AchM", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1040, 0 } },
+		},
+		TS_DHMask0 = PolylineMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				SoftEdge = Input { Value = 0.0008, },
+				Polyline = Input { Value = Polyline { Closed = true, Points = { { Linear = true, X = 0.13552, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.18268, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.14200, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.16756, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.60000, Y = 0.60000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.60000, Y = -0.60000, LX = 0, LY = 0, RX = 0, RY = 0 } } }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1170, -380 } },
+		},
+		TS_DHBG = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				Type = Input { Value = FuID { "Vertical" }, },
+				TopLeftRed = Input { Value = 0.05, },
+				TopLeftGreen = Input { Value = 0.35, },
+				TopLeftBlue = Input { Value = 0.42, },
+				BottomLeftRed = Input { Value = 0.02, },
+				BottomLeftGreen = Input { Value = 0.08, },
+				BottomLeftBlue = Input { Value = 0.14, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1300, -260 } },
+		},
+		TS_DHBGImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "C:\\Users\\ADMIN\\Downloads\\right.jpg",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 1170, -320 } },
+		},
+		TS_DHBGBlur = Blur {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_DHBGImg", Source = "Output", },
+				XBlurSize = Input { Value = 4, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1170, -260 } },
+		},
+		TS_DHBGM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_DHBG", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_DHBGBlur", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 2.288026981450253, },
+				Center = Input { Value = { 0.75, 0.5 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1300, -200 } },
+		},
+		TS_DHImg = Loader {
+			NameSet = true,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Filename = "E:\\Youtube\\Image\\hsr\\Character\\Thumbnail\\DHIL.png",
+					FormatID = "PNGFormat",
+					StartFrame = -1,
+					LengthSetManually = true,
+					TrimIn = 0,
+					TrimOut = 0,
+					ExtendFirst = 0,
+					ExtendLast = 0,
+					Loop = 1,
+					AspectMode = 0,
+					Depth = 0,
+					TimeCode = 0,
+					GlobalStart = 0,
+					GlobalEnd = 120
+				}
+			},
+			Inputs = {
+
+			},
+			ViewInfo = OperatorInfo { Pos = { 1300, -380 } },
+		},
+		TS_DHCut = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_Clear", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_DHImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.36923076923076925, },
+				Center = Input { Value = { 0.8513461538461539, 0.1876923076923076 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1300, -320 } },
+		},
+		TS_DHRim = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 1, },
+				TopLeftGreen = Input { Value = 1, },
+				TopLeftBlue = Input { Value = 1, },
+				EffectMask = Input { SourceOp = "TS_DHCut", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1430, -260 } },
+		},
+		TS_DHRimGrow = ErodeDilate {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "TS_DHRim", Source = "Output", },
+				Filter = Input { Value = 3, },
+				XAmount = Input { Value = 0.004, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1430, -200 } },
+		},
+		TS_DHRimM = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_DHBGM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_DHRimGrow", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1430, -140 } },
+		},
+		TS_DHChar = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_DHRimM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_DHImg", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Size = Input { Value = 0.36923076923076925, },
+				Center = Input { Value = { 0.8513461538461539, 0.1876923076923076 }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1430, -80 } },
+		},
+		TS_DHM = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_DHChar", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				EffectMask = Input { SourceOp = "TS_DHMask0", Source = "Mask", },
+				Background = Input { SourceOp = "TS_JYM", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1560, 0 } },
+		},
+		TS_LineMask0 = PolylineMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				BorderWidth = Input { Value = 0.005, },
+				Solid = Input { Value = 0, },
+				SoftEdge = Input { Value = 0.0008, },
+				Polyline = Input { Value = Polyline { Closed = false, Points = { { Linear = true, X = -0.18448, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.13732, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.17800, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = -0.15244, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 } } }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1690, -140 } },
+		},
+		TS_Line0 = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 0.98, },
+				TopLeftGreen = Input { Value = 0.76, },
+				TopLeftBlue = Input { Value = 0.22, },
+				EffectMask = Input { SourceOp = "TS_LineMask0", Source = "Mask", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1690, -80 } },
+		},
+		TS_LineM0 = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_Line0", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Background = Input { SourceOp = "TS_DHM", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1820, 0 } },
+		},
+		TS_LineMask1 = PolylineMask {
+			NameSet = true,
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1920, },
+				MaskHeight = Input { Value = 1080, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				UseFrameFormatSettings = Input { Value = 1, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				BorderWidth = Input { Value = 0.005, },
+				Solid = Input { Value = 0, },
+				SoftEdge = Input { Value = 0.0008, },
+				Polyline = Input { Value = Polyline { Closed = false, Points = { { Linear = true, X = 0.13552, Y = -0.52000, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.18268, Y = 0.09400, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.14200, Y = 0.04700, LX = 0, LY = 0, RX = 0, RY = 0 }, { Linear = true, X = 0.16756, Y = 0.52000, LX = 0, LY = 0, RX = 0, RY = 0 } } }, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1950, -140 } },
+		},
+		TS_Line1 = Background {
+			NameSet = true,
+			Inputs = {
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				UseFrameFormatSettings = Input { Value = 0, },
+				TopLeftRed = Input { Value = 0.98, },
+				TopLeftGreen = Input { Value = 0.76, },
+				TopLeftBlue = Input { Value = 0.22, },
+				EffectMask = Input { SourceOp = "TS_LineMask1", Source = "Mask", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 1950, -80 } },
+		},
+		TS_LineM1 = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_Line1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Background = Input { SourceOp = "TS_LineM0", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 2080, 0 } },
+		},
+		TS_TitleM1 = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TT_Finish", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Background = Input { SourceOp = "TS_LineM1", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 2470, 0 } },
+		},
+		TS_TitleM2 = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TT_Finish_1", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Background = Input { SourceOp = "TS_TitleM1", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 2860, 0 } },
+		},
+		TS_RibbonXf = Transform {
+			NameSet = true,
+			Inputs = {
+				Input = Input { SourceOp = "RF_Finish", Source = "Output", },
+				Pivot = Input { Value = { 0.16, 0.11 }, },
+				Center = Input { Value = { 0.5, 1.25 }, },
+				Angle = Input { Value = 11, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 3120, -80 } },
+		},
+		TS_RibbonM = Merge {
+			NameSet = true,
+			Inputs = {
+				Foreground = Input { SourceOp = "TS_RibbonXf", Source = "Output", },
+				PerformDepthMerge = Input { Value = 0, },
+				Background = Input { SourceOp = "TS_TitleM2", Source = "Output", },
+			},
+			ViewInfo = OperatorInfo { Pos = { 3250, 0 } },
+		},
+		TS_BoardOver = Merge {
+			NameSet = true,
+			Inputs = {
+				Background = Input { SourceOp = "TS_RibbonM", Source = "Output", },
+				Foreground = Input { SourceOp = "TS_Canvas", Source = "Output", },
+				Blend = Input { Value = 0, },
+				PerformDepthMerge = Input { Value = 0, },
+			},
+			ViewInfo = OperatorInfo { Pos = { 3380, 0 } },
+		},
+			TCLeft_Rect = RectangleMask {
+			Inputs = {
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Width = Input { Value = 0.566, },
+				Height = Input { Value = 0.2, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 4392.81, 111.649 } },
+		},
+		TT_ArcWrapLUTIn4 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TT_Place = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.484375, 0.296296296296296 }, },
+				Input = Input {
+					SourceOp = "TT_Perspective",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -680 } },
+		},
+		TT_Finish = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_MStroke",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_Place",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -80 } },
+		},
+		TT_Depth5 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Canvas",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.505208333333333, 0.497222222222222 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -440 } },
+		},
+		TT_Depth4_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth5_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor_1",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.504166666666667, 0.497777777777778 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -380 } },
+		},
+		TT_ArcCanvas_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Canvas_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_White_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -860 } },
+		},
+		TT_ArcWrap = Custom {
+			Inputs = {
+				LUTIn1 = Input {
+					SourceOp = "TT_ArcWrapLUTIn1",
+					Source = "Value",
+				},
+				LUTIn2 = Input {
+					SourceOp = "TT_ArcWrapLUTIn2",
+					Source = "Value",
+				},
+				LUTIn3 = Input {
+					SourceOp = "TT_ArcWrapLUTIn3",
+					Source = "Value",
+				},
+				LUTIn4 = Input {
+					SourceOp = "TT_ArcWrapLUTIn4",
+					Source = "Value",
+				},
+				Intermediate1 = Input { Value = "x", },
+				Intermediate2 = Input { Value = "y", },
+				RedExpression = Input { Value = "getr1b(i1,i2)", },
+				GreenExpression = Input { Value = "getg1b(i1,i2)", },
+				BlueExpression = Input { Value = "getb1b(i1,i2)", },
+				AlphaExpression = Input { Value = "geta1b(i1,i2)", },
+				Image1 = Input {
+					SourceOp = "TT_ArcCanvas",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -800 } },
+		},
+		TT_Depth2_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth3_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor_1",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.502083333333333, 0.498888888888889 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -260 } },
+		},
+		TT_ArcWrap_1 = Custom {
+			Inputs = {
+				LUTIn1 = Input {
+					SourceOp = "TT_ArcWrap_1LUTIn1",
+					Source = "Value",
+				},
+				LUTIn2 = Input {
+					SourceOp = "TT_ArcWrap_1LUTIn2",
+					Source = "Value",
+				},
+				LUTIn3 = Input {
+					SourceOp = "TT_ArcWrap_1LUTIn3",
+					Source = "Value",
+				},
+				LUTIn4 = Input {
+					SourceOp = "TT_ArcWrap_1LUTIn4",
+					Source = "Value",
+				},
+				Intermediate1 = Input { Value = "x", },
+				Intermediate2 = Input { Value = "y", },
+				RedExpression = Input { Value = "getr1b(i1,i2)", },
+				GreenExpression = Input { Value = "getg1b(i1,i2)", },
+				BlueExpression = Input { Value = "getb1b(i1,i2)", },
+				AlphaExpression = Input { Value = "geta1b(i1,i2)", },
+				Image1 = Input {
+					SourceOp = "TT_ArcCanvas_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -800 } },
+		},
+		TT_Canvas = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2210, -920 } },
+		},
+		TT_MStroke_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth1_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_Stroke_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -140 } },
+		},
+		RF_Label = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				Center = Input { Value = { 0.145, 0.106 }, },
+				LayoutRotation = Input { Value = 1, },
+				AngleZ = Input { Value = -5.7, },
+				CharacterSpacing = Input { Value = 1.022, },
+				Enabled2 = Input { Value = 1, },
+				StyledText = Input { Value = "    Theory Crafting", },
+				Font = Input { Value = "Open Sans MiSans Thai", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.068, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, },
+				ElementShape2 = Input { Value = 0, },
+				Red2 = Input { Value = 0, },
+				Softness2 = Input { Value = 1, },
+				Offset2 = Input { Value = { 0.06, -0.06 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -200 } },
+		},
+		TT_ArcWrap_1LUTIn2 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TCLeft_Shadow = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+			Inputs = {
+				Source = Input {
+					SourceOp = "TCLeft_Fill",
+					Source = "Output",
+				},
+				shadowStrength = Input { Value = 0.75, },
+				shadowAngle = Input { Value = 30, },
+				ShadowDistance = Input { Value = 0.0246, },
+				shadowBlur = Input { Value = 0.285, },
+				shadowColorRed = Input { Value = 0, },
+				shadowColorGreen = Input { Value = 0, },
+				shadowColorBlue = Input { Value = 0, },
+				isLegacyComp = Input { Value = 0, },
+				blendGroup = Input { Value = 0, },
+				blendIn = Input { Value = 1, },
+				blend = Input { Value = 0, },
+				ignoreContentShape = Input { Value = 0, },
+				legacyIsProcessRGBOnly = Input { Value = 0, },
+				IsNoTemporalFramesReqd = Input { Value = 0, },
+				srcProcessingAlphaMode = Input { Value = 2, },
+				dstProcessingAlphaMode = Input { Value = 2, },
+				resolvefxVersion = Input { Value = "2.0", }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -320 } },
+		},
+		TT_MStroke = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_Stroke",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -140 } },
+		},
+		TT_ArcWrapLUTIn1 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		RF_Finish = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RF_MShadow",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "RF_Label",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 3120, -140 } },
+		},
+		RF_MShadow = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "RF_Canvas",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TCLeft_Place",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 3120, -200 } },
+		},
+		TT_Place_1 = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.424375, 0.296296296296296 }, },
+				Input = Input {
+					SourceOp = "TT_Perspective_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -680 } },
+		},
+		TT_Perspective_1 = CornerPositioner {
+			Inputs = {
+				TopLeft = Input { Value = { 0, 1 }, },
+				TopRight = Input { Value = { 1, 1 }, },
+				BottomLeft = Input { Value = { 0, 0 }, },
+				BottomRight = Input { Value = { 1, 0 }, },
+				Input = Input {
+					SourceOp = "TT_ArcWrap_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -740 } },
+		},
+		TCLeft_Place = Transform {
+			Inputs = {
+				Center = Input { Value = { 0.16, 0.095 }, },
+				Size = Input { Value = 0.75, },
+				Angle = Input { Value = -5.7, },
+				Input = Input {
+					SourceOp = "TCLeft_Shadow",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -260 } },
+		},
+		TCLeft_Fill = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_CutR",
+					Source = "Mask",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				TopLeftRed = Input { Value = 0.6039215686, },
+				TopLeftGreen = Input { Value = 0.6549019608, },
+				TopLeftBlue = Input { Value = 0.9215686275, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -380 } },
+		},
+		TT_ArcWrap_1LUTIn3 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TCLeft_CutR = TriangleMask {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_CutL",
+					Source = "Mask",
+				},
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				PaintMode = Input { Value = FuID { "Subtract" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Point1 = Input { Value = { 0.79, 0.61 }, },
+				Point2 = Input { Value = { 0.743, 0.5 }, },
+				Point3 = Input { Value = { 0.79, 0.39 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -440 } },
+		},
+		TT_Canvas_1 = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2600, -920 } },
+		},
+		TT_Depth5_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Canvas_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor_1",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.505208333333333, 0.497222222222222 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -440 } },
+		},
+		TT_Finish_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_MStroke_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_Place_1",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -80 } },
+		},
+		TT_Depth4 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth5",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.504166666666667, 0.497777777777778 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -380 } },
+		},
+		TT_Stroke_1 = ErodeDilate {
+			Inputs = {
+				Filter = Input { Value = 3, },
+				XAmount = Input { Value = 0.0065, },
+				Input = Input {
+					SourceOp = "TT_StrokeColor_1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -560 } },
+		},
+		TT_DepthColor_1 = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TT_Stroke_1",
+					Source = "Output",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.14, },
+				TopLeftGreen = Input { Value = 0.02, },
+				TopLeftBlue = Input { Value = 0.04, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -500 } },
+		},
+		TT_DepthColor = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TT_Stroke",
+					Source = "Output",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.035, },
+				TopLeftGreen = Input { Value = 0.025, },
+				TopLeftBlue = Input { Value = 0.1, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -500 } },
+		},
+		RF_Canvas = Background {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftAlpha = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 3120, -260 } },
+		},
+		TT_ArcWrap_1LUTIn4 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TT_Depth3_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth4_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor_1",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.503125, 0.498333333333333 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -320 } },
+		},
+		TT_ArcWrapLUTIn2 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TT_White_1 = TextPlus {
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				Center = Input { Value = { 0.649889, 0.416683 }, },
+				LayoutRotation = Input { Value = 1, },
+				AngleX = Input { Value = 10, },
+				LineSpacing = Input { Value = 0.75, },
+				CharacterSpacing = Input { Value = 1.02, },
+				StyledText = Input { Value = "กดให้ใครดี?", },
+				Font = Input { Value = "Open Sans MiSans Thai", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.21, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -920 } },
+		},
+		TCLeft_CutL = TriangleMask {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TCLeft_Rect",
+					Source = "Mask",
+				},
+				Filter = Input { Value = FuID { "Fast Gaussian" }, },
+				PaintMode = Input { Value = FuID { "Subtract" }, },
+				MaskWidth = Input { Value = 1280, },
+				MaskHeight = Input { Value = 720, },
+				PixelAspect = Input { Value = { 1, 1 }, },
+				ClippingMode = Input { Value = FuID { "None" }, },
+				Point1 = Input { Value = { 0.217, 0.6 }, },
+				Point2 = Input { Value = { 0.255, 0.4 }, },
+				Point3 = Input { Value = { 0.217, 0.4 }, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2990, -500 } },
+		},
+		TT_StrokeColor_1 = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TT_Place_1",
+					Source = "Output",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.96, },
+				TopLeftGreen = Input { Value = 0.34, },
+				TopLeftBlue = Input { Value = 0.38, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -620 } },
+		},
+		TT_ArcWrap_1LUTIn1 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TT_ArcCanvas = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Canvas",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_White",
+					Source = "Output",
+				},
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -860 } },
+		},
+		TT_Perspective = CornerPositioner {
+			Inputs = {
+				TopLeft = Input { Value = { 0, 1 }, },
+				TopRight = Input { Value = { 1, 1 }, },
+				BottomLeft = Input { Value = { 0, 0 }, },
+				BottomRight = Input { Value = { 1, 0 }, },
+				Input = Input {
+					SourceOp = "TT_ArcWrap",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -740 } },
+		},
+		TT_Stroke = ErodeDilate {
+			Inputs = {
+				Filter = Input { Value = 3, },
+				XAmount = Input { Value = 0.0065, },
+				Input = Input {
+					SourceOp = "TT_StrokeColor",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -560 } },
+		},
+		TT_ArcWrapLUTIn3 = LUTBezier {
+			KeyColorSplines = {
+				[0] = {
+					[0] = { 0, RH = { 0.333333333333333, 0.333333333333333 }, Flags = { Linear = true } },
+					[1] = { 1, LH = { 0.666666666666667, 0.666666666666667 }, Flags = { Linear = true } }
+				}
+			},
+			SplineColor = { Red = 0, Green = 0, Blue = 0 },
+			CtrlWZoom = false,
+		},
+		TT_White = TextPlus {
+			CtrlWZoom = false,
+			Inputs = {
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				Center = Input { Value = { 0.435111, 0.610455 }, },
+				LayoutRotation = Input { Value = 1, },
+				AngleX = Input { Value = 10, },
+				LineSpacing = Input { Value = 0.75, },
+				CharacterSpacing = Input { Value = 1.02, },
+				StyledText = Input { Value = "Extra Eidolon", },
+				Font = Input { Value = "Open Sans MiSans Thai", },
+				Style = Input { Value = "Bold", },
+				Size = Input { Value = 0.16, },
+				VerticalJustificationNew = Input { Value = 3, },
+				HorizontalJustificationNew = Input { Value = 3, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -920 } },
+		},
+		TT_Depth2 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth3",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.502083333333333, 0.498888888888889 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -260 } },
+		},
+		TT_Depth3 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth4",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.503125, 0.498333333333333 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -320 } },
+		},
+		TT_Depth1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth2",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.501041666666667, 0.499444444444444 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -200 } },
+		},
+		TT_StrokeColor = Background {
+			Inputs = {
+				EffectMask = Input {
+					SourceOp = "TT_Place",
+					Source = "Output",
+				},
+				GlobalOut = Input { Value = 119, },
+				Width = Input { Value = 1280, },
+				Height = Input { Value = 720, },
+				TopLeftRed = Input { Value = 0.25, },
+				TopLeftGreen = Input { Value = 0.48, },
+				TopLeftBlue = Input { Value = 0.9, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2340, -620 } },
+		},
+		TT_Depth1_1 = Merge {
+			Inputs = {
+				Background = Input {
+					SourceOp = "TT_Depth2_1",
+					Source = "Output",
+				},
+				Foreground = Input {
+					SourceOp = "TT_DepthColor_1",
+					Source = "Output",
+				},
+				Center = Input { Value = { 0.501041666666667, 0.499444444444444 }, },
+				PerformDepthMerge = Input { Value = 0, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 2730, -200 } },
+		},
+},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			Views = {
+				RightView = {
+					Viewer = {
+						ScaleMode = 1,
+						Layer = ":Default"
+					}
+				},
+				LeftView = {
+					Viewer = {
+						Layer = ":Default"
+					}
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeTitle = true,
+						SafeImage = true,
+						Center = true,
+					},
+				},
+			},
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "D:\\Video\\CacheClip\\b904b490-8974-4d40-8ef3-b91a2e7a9e98\\973009b5-3f66-445a-98e6-e8db71ceff51\\b40d3603-1997-4f01-9a17-7a63386913ed\\Fusion",
+				},
+			},
+			FrameFormat = {
+				Width = 1280,
+				Height = 720,
+				Rate = 24,
+				GuideRatio = 1.77777777777778,
+				DepthFull = 3,
+				DepthPreview = 3,
+				DepthInteractive = 3,
+			},
+			Unsorted = {
+				GlobalEnd = 119
+			},
+		}
+	},
+}

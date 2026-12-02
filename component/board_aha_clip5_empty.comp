@@ -1,0 +1,123 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 17199 },
+	GlobalRange = { 0, 17199 },
+	CurrentID = 3,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve Studio 21.0.2.0004",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	Tools = {
+		MediaIn1 = Loader {
+			ExtentSet = true,
+			CustomData = {
+				MediaProps = {
+					MEDIA_AUDIO_TRACKS_DESC = {
+						{
+							MEDIA_AUDIO_BIT_DEPTH = 32,
+							MEDIA_AUDIO_FRAME_RATE = 60,
+							MEDIA_AUDIO_NUM_CHANNELS = 2,
+							MEDIA_AUDIO_SAMPLE_RATE = 48000,
+							MEDIA_AUDIO_START_TIME = 0,
+							MEDIA_AUDIO_TRACK_ID = "Timeline Audio",
+							MEDIA_AUDIO_TRACK_NAME = "Timeline Audio [Timeline 1]"
+						}
+					},
+					MEDIA_AUDIO_TRACKS_NUM = 1,
+					MEDIA_HAS_AUDIO = true,
+					MEDIA_HEIGHT = 1080,
+					MEDIA_ID = "",
+					MEDIA_IS_SOURCE_RES = false,
+					MEDIA_MARK_IN = 0,
+					MEDIA_MARK_OUT = 17199,
+					MEDIA_NAME = "Adjustment Clip",
+					MEDIA_NUM_FRAMES = 17200,
+					MEDIA_PAR = 1,
+					MEDIA_SRC_FRAME_RATE = 60,
+					MEDIA_START_FRAME = 0,
+					MEDIA_WIDTH = 1920,
+				},
+			},
+			Inputs = {
+				GlobalOut = Input { Value = 17199, },
+				AudioTrack = Input { Value = FuID { "Timeline Audio" }, },
+				Layer = Input { Value = "0", },
+				ClipTimeEnd = Input { Value = 17199, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				DeepOutputMode = Input {
+					Value = 0,
+					Disabled = true,
+				},
+			},
+			Version = 1,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Length = 17200,
+					LengthSetManually = true,
+					GlobalEnd = 17199,
+					TrimOut = 17199,
+				}
+			}
+		},
+		MediaOut1 = Saver {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "MediaIn1",
+					Source = "Output",
+				}
+			},
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Paths = {
+				Map = {
+					["ResolveCaches:"] = "D:\\Video\\CacheClip\\1ee78b04-a6c8-4316-821d-852fefe9b961\\119bc50d-62ea-4aee-9884-095dc1aca9db\\039fdbe3-1c0a-40fb-9482-cdf10807691f\\Fusion",
+				},
+			},
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			FrameFormat = {
+				GuideRatio = 1.77777777777778,
+				DepthPreview = 3,
+				Rate = 60,
+				DepthFull = 3,
+				DepthInteractive = 3,
+			},
+			SpellCheck = {
+			},
+			Unsorted = {
+				GlobalEnd = 17199
+			},
+			Views = {
+				View1 = {
+				},
+				Defaults = {
+					Viewer = {
+						Layer = "",
+					},
+					Guides = {
+						SafeImage = true,
+						Center = true,
+						SafeTitle = true,
+					},
+				},
+			},
+		}
+	},
+}

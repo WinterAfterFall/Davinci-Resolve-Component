@@ -1,0 +1,99 @@
+{
+ "adj_start": 14870,
+ "clip_len": 3054,
+ "prefix": "CB4",
+ "round_in": 247.85,
+ "round_out": 297.82,
+ "team_at": 248.4,
+ "upgrade_at": 255.6,
+ "team_title": "Dan Heng IL » ทีมแนะนำ",
+ "up_title": "Dan Heng IL » ลำดับอัปเกรด",
+ "team": [
+  {
+   "img": "Character/Emote/Destruction/DHIL.png",
+   "px": 256,
+   "name": "Dan Heng IL"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer"
+  },
+  {
+   "img": "Character/Emote/Harmony/Hanabi.png",
+   "px": 256,
+   "name": "Hanabi"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo"
+  }
+ ],
+ "steps": [
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E2",
+   "gold": "ทอง 1–2",
+   "at": 258.04,
+   "gain": "+81%"
+  },
+  {
+   "img": "LC/Mini/Destuction/Phainon.png",
+   "px": 256,
+   "name": "LC Phainon",
+   "gold": "ทอง 3",
+   "at": 263.44,
+   "gain": "+30%"
+  },
+  {
+   "img": "Character/Emote/Destruction/DHIL.png",
+   "px": 256,
+   "name": "Dan Heng IL E2",
+   "gold": "ทอง 4–5",
+   "at": 272.28,
+   "gain": "+50%"
+  },
+  {
+   "img": "Character/Emote/Harmony/Hanabi.png",
+   "px": 256,
+   "name": "Hanabi E2",
+   "gold": "ทอง 6–7",
+   "at": 274.92,
+   "gain": "+41%"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E4",
+   "gold": "ทอง 8–9",
+   "at": 282.72,
+   "gain": "+9%"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo E1",
+   "gold": "ทอง 10",
+   "at": 285.0,
+   "gain": "+7%"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E6",
+   "gold": "ทอง 11–12",
+   "at": 289.48,
+   "gain": "+11%"
+  },
+  {
+   "img": "Character/Emote/Harmony/Hanabi.png",
+   "px": 256,
+   "name": "Hanabi E6",
+   "gold": "ทอง 13–16",
+   "at": 292.04,
+   "gain": "+8–14%"
+  }
+ ]
+}

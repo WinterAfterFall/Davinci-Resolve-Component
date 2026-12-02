@@ -1,0 +1,94 @@
+{
+ "adj_start": 22919,
+ "clip_len": 2609,
+ "prefix": "CB6",
+ "round_in": 382.05,
+ "round_out": 424.5,
+ "team_at": 382.3,
+ "upgrade_at": 401.0,
+ "team_title": "Jing Yuan » ทีมแนะนำ",
+ "up_title": "Jing Yuan » ลำดับอัปเกรด",
+ "team": [
+  {
+   "img": "Character/Emote/Erudition/Jingyuan.png",
+   "px": 256,
+   "name": "Jing Yuan"
+  },
+  {
+   "name": "Ashveil",
+   "img": "Character/Emote/Hunt/Ashveil.png",
+   "px": 0
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo"
+  }
+ ],
+ "team_notes": [
+  {
+   "text": "Ashveil: ลด DEF ศัตรู 40% + CRIT DMG ของ FuA",
+   "at": 390.6,
+   "y": 0.27,
+   "orange": true
+  }
+ ],
+ "steps": [
+  {
+   "img": "LC/Mini/Erudition/Anaxa.png",
+   "px": 255,
+   "name": "LC Anaxa",
+   "gold": "ทอง 1",
+   "at": 403.64,
+   "gain": "+39%"
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E2",
+   "gold": "ทอง 2–3",
+   "at": 408.2,
+   "gain": "+68%"
+  },
+  {
+   "img": "Character/Emote/Abudance/HuoHuo.png",
+   "px": 390,
+   "name": "Huohuo E1",
+   "gold": "ทอง 4",
+   "at": 412.32,
+   "gain": "+30%"
+  },
+  {
+   "name": "Ashveil E1 S1",
+   "gold": "ทอง 5–6",
+   "at": 414.84,
+   "img": "Character/Emote/Hunt/Ashveil.png",
+   "px": 0
+  },
+  {
+   "img": "Character/Emote/Erudition/Jingyuan.png",
+   "px": 256,
+   "name": "Jing Yuan E1",
+   "gold": "ทอง 7–12",
+   "at": 417.08
+  },
+  {
+   "img": "Character/Emote/Remembrance/Robin Summer.png",
+   "px": 400,
+   "name": "Robin Summer E4",
+   "gold": "ทอง 7–12",
+   "at": 419.0
+  },
+  {
+   "name": "ตามใจชอบ",
+   "gold": "ทอง 13+",
+   "at": 420.76,
+   "mono": "★"
+  }
+ ]
+}
