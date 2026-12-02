@@ -6,7 +6,7 @@ description: >-
   lengths (Max/Min), the % label, the 4 subject image slots, and the Visibility reveal timing
   (TitleTime / GraphTime). Use this whenever the user gives a list of things with numbers to show
   as bars ("ทำ bar graph", "กราฟแท่ง", "เทียบดาเมจ", "เทียบค่า", "Teammate Score", "118.1%"),
-  mentions H_BarGraph / BarGraphV2 / GC / LeftText / Label / FullValue / Visibility, or wants an
+  mentions H_BarGraph / BarGraph v1.0 / GC / LeftText / Label / FullValue / Visibility, or wants an
   existing bar's value, order, images or animation changed, even if they don't say "bar graph".
 ---
 
@@ -14,7 +14,9 @@ description: >-
 
 One **group = one bar row**. A chart is several groups stacked with the same Rows/Max/Min and
 different `Position`s. The macro file is
-`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\BarGraph\H_BarGraph(Pic+Text).setting`.
+`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\BarGraph\H_BarGraph(Pic+Text).setting`
+(repo copy `macros/BarGraph/`, usage guide `Instructor/BarGraph/H_BarGraph(Pic+Text).md`).
+`BarGraph v1.0` in the same folder is an older, over-featured version kept for reference only.
 In a comp the groups are named after the row, for example `B1`–`B4` in Compare Bar Graph. Row 1 is the
 **master**, and the other rows read its shared inputs through expressions (`B1.Input1` … `B1.Input11`: margins,
 Rows, Padding, Max, Min, Visibility), so change the shared values on the master only. Side Padding
@@ -62,7 +64,7 @@ example a team, so there are 4 slots. Slot 1 sits closest to the bar, and slots 
 left. Tick `Use Image N` for every slot you plug in. **Connect a Loader straight to the group's
 `MainInput1..4`.** Don't add any Merge or Transform: the group already sizes and positions the images
 (the user confirmed this 2026-10-01).
-**Image 1 position** matches BarGraphV2, where the image sits at the Title's centre. Since the
+**Image 1 position** matches the old BarGraphV2 (deleted), where the image sits at the Title's centre. Since the
 2026-10-01 edit, `Popup_3 › Transform1_1_3.Center` =
 `Point(GC.LeftMargin, 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)`.
 That puts Image 1's centre at the bar's start, at the row's vertical centre. It used to be

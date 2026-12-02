@@ -1,0 +1,1021 @@
+{
+	Tools = ordered() {
+		H_BarGraphPicText = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Input1 = InstanceInput { SourceOp = "GC", Source = "LeftMargin", Name = "Left Margin", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input2 = InstanceInput { SourceOp = "GC", Source = "RightMargin", Name = "Right Margin", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input3 = InstanceInput { SourceOp = "GC", Source = "TopMargin", Name = "Top Margin", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input4 = InstanceInput { SourceOp = "GC", Source = "BottomMargin", Name = "Bottom Margin", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input5 = InstanceInput { SourceOp = "GC", Source = "Rows", Name = "Rows", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input6 = InstanceInput { SourceOp = "GC", Source = "Position", Name = "Position", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input7 = InstanceInput { SourceOp = "GC", Source = "Padding", Name = "Padding", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input8 = InstanceInput { SourceOp = "GC", Source = "Max", Name = "Max", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input9 = InstanceInput { SourceOp = "GC", Source = "Min", Name = "Min", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input10 = InstanceInput { SourceOp = "GC", Source = "Value", Name = "Value", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input11 = InstanceInput { SourceOp = "GC", Source = "Visibility", Name = "Visibility", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input12 = InstanceInput { SourceOp = "GC", Source = "FullValue", Name = "FullValue", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input13 = InstanceInput { SourceOp = "GC", Source = "TitleTime", Name = "TitleTime", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input14 = InstanceInput { SourceOp = "GC", Source = "GraphTime", Name = "GraphTime", Page = "Controls", ICS_ControlPage = "Controls",  },
+				Input25 = InstanceInput { SourceOp = "Label", Source = "ManualText", Name = "Text", Page = "Label", ICS_ControlPage = "Label",  },
+				Input26 = InstanceInput { SourceOp = "Label", Source = "AutoValue", Name = "Auto Value", Page = "Label", ICS_ControlPage = "Label",  },
+				Input27 = InstanceInput { SourceOp = "Label", Source = "Font", Name = "Font", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 27, },
+				Input28 = InstanceInput { SourceOp = "Label", Source = "Style", Name = "Style", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 27, },
+				Input29 = InstanceInput { SourceOp = "Label", Source = "Red1", Name = "Color", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 29, },
+				Input30 = InstanceInput { SourceOp = "Label", Source = "Green1", Name = "Green", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 29, },
+				Input31 = InstanceInput { SourceOp = "Label", Source = "Blue1", Name = "Blue", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 29, },
+				Input32 = InstanceInput { SourceOp = "Label", Source = "Alpha1", Name = "Alpha", Page = "Label", ICS_ControlPage = "Label", ControlGroup = 29, },
+				Input33 = InstanceInput { SourceOp = "Label", Source = "TextPadding", Name = "Text Padding", Page = "Label", ICS_ControlPage = "Label",  },
+				Input34 = InstanceInput { SourceOp = "Label", Source = "SidePadding", Name = "Side Padding", Page = "Label", ICS_ControlPage = "Label",  },
+				Input35 = InstanceInput { SourceOp = "StrokeV1_3", Source = "TextThickness", Name = "Thickness", Page = "Label", ICS_ControlPage = "Label",  },
+				Input15 = InstanceInput { SourceOp = "LeftText", Source = "StyledText", Name = "Text", Page = "Left text", ICS_ControlPage = "Left text",  },
+				Input16 = InstanceInput { SourceOp = "LeftText", Source = "Font", Name = "Font", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 16, },
+				Input17 = InstanceInput { SourceOp = "LeftText", Source = "Style", Name = "Style", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 16, },
+				Input18 = InstanceInput { SourceOp = "LeftText", Source = "Red1", Name = "Color", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 18, },
+				Input19 = InstanceInput { SourceOp = "LeftText", Source = "Green1", Name = "Green", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 18, },
+				Input20 = InstanceInput { SourceOp = "LeftText", Source = "Blue1", Name = "Blue", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 18, },
+				Input21 = InstanceInput { SourceOp = "LeftText", Source = "Alpha1", Name = "Alpha", Page = "Left text", ICS_ControlPage = "Left text", ControlGroup = 18, },
+				Input22 = InstanceInput { SourceOp = "LeftText", Source = "TextPadding", Name = "Text Padding", Page = "Left text", ICS_ControlPage = "Left text",  },
+				Input23 = InstanceInput { SourceOp = "LeftText", Source = "SidePadding", Name = "Side Padding", Page = "Left text", ICS_ControlPage = "Left text",  },
+				Input24 = InstanceInput { SourceOp = "StrokeV1_1", Source = "TextThickness", Name = "Thickness", Page = "Left text", ICS_ControlPage = "Left text",  },
+				MainInput1 = InstanceInput { SourceOp = "ConnectedImage", Source = "MainInput1", Name = "Image 1", Page = "Image", ICS_ControlPage = "Image",  },
+				MainInput2 = InstanceInput { SourceOp = "ConnectedImage", Source = "MainInput2", Name = "Image 2", Page = "Image", ICS_ControlPage = "Image",  },
+				MainInput3 = InstanceInput { SourceOp = "ConnectedImage", Source = "MainInput3", Name = "Image 3", Page = "Image", ICS_ControlPage = "Image",  },
+				MainInput4 = InstanceInput { SourceOp = "ConnectedImage", Source = "MainInput4", Name = "Image 4", Page = "Image", ICS_ControlPage = "Image",  },
+				Input36 = InstanceInput { SourceOp = "ConnectedImage", Source = "ImageSize", Name = "Image Size", Page = "Image", ICS_ControlPage = "Image",  },
+				Input37 = InstanceInput { SourceOp = "ConnectedImage", Source = "UseImage1", Name = "Use Image 1", Page = "Image", ICS_ControlPage = "Image", Default = 0, },
+				Input38 = InstanceInput { SourceOp = "ConnectedImage", Source = "UseImage2", Name = "Use Image 2", Page = "Image", ICS_ControlPage = "Image", Default = 0, },
+				Input39 = InstanceInput { SourceOp = "ConnectedImage", Source = "UseImage3", Name = "Use Image 3", Page = "Image", ICS_ControlPage = "Image", Default = 0, },
+				Input40 = InstanceInput { SourceOp = "ConnectedImage", Source = "UseImage4", Name = "Use Image 4", Page = "Image", ICS_ControlPage = "Image", Default = 0, },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Merge8_3",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				Merge8_3 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "Merge2",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "Transform1_1_3",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 639.832, 152.584 } },
+				},
+				Popup_3 = MacroOperator {
+					CtrlWShown = false,
+					CustomData = { SxSFilename = "C:\\Program Files\\Blackmagic Design\\DaVinci Resolve\\Fusion\\Templates\\Pop up.setting", Path = { Map = { ["Setting:"] = "Templates:\\" } }, },
+					Inputs = ordered() {
+						MainInput1 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Input",
+						},
+						Input1 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Center",
+							Expression = "Point(GC.LeftMargin, 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)",
+						},
+						Input2 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Pivot",
+						},
+						Input3 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Aspect",
+							Default = 1,
+						},
+						Input4 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Angle",
+							Default = 0,
+						},
+						Input5 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "FlipHoriz",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input6 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "FlipVert",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input7 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Edges",
+							Default = 0,
+						},
+						Input8 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "FilterMethod",
+							Default = 2,
+						},
+						Input9 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "InvertTransform",
+						},
+						Input10 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "FlattenTransform",
+						},
+						Input11 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Width",
+							Default = 1,
+						},
+						Input12 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Height",
+							Default = 1,
+						},
+						Input13 = InstanceInput {
+							SourceOp = "Transform1_1_3",
+							Source = "Pop",
+							Expression = "min(1,GC.Visibility*GC.TotalTime/GC.TitleTime)",
+							Page = "Controls",
+							Default = 1,
+						}
+					},
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "Transform1_1_3",
+							Source = "Output",
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 636.834, 105.014 } },
+					Tools = ordered() {
+						Transform1_1_3 = Transform {
+							CtrlWZoom = false,
+							CtrlWShown = false,
+							Inputs = {
+								Center = Input {
+									Value = { 0.34, 0.572566666666667 },
+									Expression = "Point(GC.LeftMargin, 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)",
+								},
+								Size = Input { Expression = "Pop < 0 and 0\nor Pop <= 0.5 and (Pop / 0.5) * 1.2\nor Pop <= 0.75 and 1.2 - ((Pop - 0.5) / 0.25) * 0.3\nor Pop <= 1 and 0.9 + ((Pop - 0.75) / 0.25) * 0.1\nor 1", },
+								Input = Input {
+									SourceOp = "DropShadow2_1",
+									Source = "Output",
+								},
+								Pop = Input {
+									Value = 1,
+									Expression = "min(1,GC.Visibility*GC.TotalTime/GC.TitleTime)",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { 0, 8.75758 } },
+							UserControls = ordered() { Pop = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Pop" } }
+						}
+					},
+				},
+				ConnectedImage = GroupOperator {
+					CtrlWShown = false,
+					NameSet = true,
+					CustomData = { SxSFilename = "C:\\Users\\ADMIN\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\ConnectedImage.setting", Path = { Map = { ["Setting:"] = "Macros:\\" } }, },
+					Inputs = ordered() {
+                        UseImage1 = InstanceInput { SourceOp = "ImageSlot1", Source = "UseImage", Name = "Use Image 1", Default = 0, },
+                        UseImage2 = InstanceInput { SourceOp = "ImageSlot2", Source = "UseImage", Name = "Use Image 2", Default = 0, },
+                        UseImage3 = InstanceInput { SourceOp = "ImageSlot3", Source = "UseImage", Name = "Use Image 3", Default = 0, },
+                        UseImage4 = InstanceInput { SourceOp = "ImageSlot4", Source = "UseImage", Name = "Use Image 4", Default = 0, },
+
+						MainInput1 = InstanceInput {
+							SourceOp = "ImageSlot1",
+							Source = "Foreground",
+							Name = "Input1",
+						},
+						MainInput2 = InstanceInput {
+							SourceOp = "ImageSlot2",
+							Source = "Foreground",
+							Name = "Input2",
+						},
+						MainInput3 = InstanceInput {
+							SourceOp = "ImageSlot3",
+							Source = "Foreground",
+							Name = "Input3",
+						},
+						Input1 = InstanceInput {
+							SourceOp = "CT_1",
+							Source = "Size",
+							Expression = "GC.Height*comp:GetPrefs(\"Comp.FrameFormat.Height\")*ImageSize",
+							Page = "Color",
+							Default = 425,
+						},
+						MainInput4 = InstanceInput {
+							SourceOp = "ImageSlot4",
+							Source = "Foreground",
+							Name = "Input4",
+						}
+					},
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "DropShadow2_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 651.29, 64.0784 } },
+					Tools = ordered() {
+						ImageSlot1 = Dissolve {
+                            CtrlWShown = false,
+                            NameSet = true,
+                            Inputs = {
+                                Operation = Input { Value = FuID { "DFTDissolve" }, },
+                                Mix = Input { Value = 0, Expression = "UseImage", },
+                                UseImage = Input { Value = 0, },
+                                Background = Input { SourceOp = "EmptyImage1", Source = "Output", },
+                            },
+                            UserControls = ordered() { UseImage = { LINKS_Name = "Use Image 1", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_Integer = true, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", } },
+                            ViewInfo = OperatorInfo { Pos = { -168.409, 8.68714  } },
+                        },
+                        EmptyImage1 = Background {
+                            CtrlWShown = false,
+                            Inputs = {
+                                Width = Input { Value = 64, },
+                                Height = Input { Value = 64, },
+                                UseFrameFormatSettings = Input { Value = 0, },
+                                TopLeftAlpha = Input { Value = 0, },
+                            },
+                            ViewInfo = OperatorInfo { Pos = { -320, -100 } },
+                        },
+						TF_1 = Transform {
+							CtrlWShown = false,
+							NameSet = true,
+							Inputs = {
+								Size = Input { Expression = "CT_1.Size/ImageSlot1.Output.Height", },
+								Input = Input {
+									SourceOp = "ImageSlot1",
+									Source = "Output",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { -166.954, 72.9991 } },
+						},
+						ImageSlot2 = Dissolve {
+                            CtrlWShown = false,
+                            NameSet = true,
+                            Inputs = {
+                                Operation = Input { Value = FuID { "DFTDissolve" }, },
+                                Mix = Input { Value = 0, Expression = "UseImage", },
+                                UseImage = Input { Value = 0, },
+                                Background = Input { SourceOp = "EmptyImage2", Source = "Output", },
+                            },
+                            UserControls = ordered() { UseImage = { LINKS_Name = "Use Image 2", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_Integer = true, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", } },
+                            ViewInfo = OperatorInfo { Pos = { -55.289, 19.4001  } },
+                        },
+                        EmptyImage2 = Background {
+                            CtrlWShown = false,
+                            Inputs = {
+                                Width = Input { Value = 64, },
+                                Height = Input { Value = 64, },
+                                UseFrameFormatSettings = Input { Value = 0, },
+                                TopLeftAlpha = Input { Value = 0, },
+                            },
+                            ViewInfo = OperatorInfo { Pos = { -240, -100 } },
+                        },
+						TF2_2 = Transform {
+							CtrlWShown = false,
+							NameSet = true,
+							Inputs = {
+								Center = Input { Expression = "Point(TF_1.Center.X-CT_1.Size/ImageSlot2.Output.Height, 0.5)", },
+								Size = Input { Expression = "CT_1.Size/ImageSlot2.Output.Height", },
+								Input = Input {
+									SourceOp = "ImageSlot2",
+									Source = "Output",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { -53.29, 52.8281 } },
+						},
+						TF2_1_1 = Transform {
+							CtrlWShown = false,
+							NameSet = true,
+							Inputs = {
+								Center = Input { Expression = "Point(TF_1.Center.X-2*CT_1.Size/ImageSlot3.Output.Height, 0.5)", },
+								Size = Input { Expression = "CT_1.Size/ImageSlot3.Output.Height", },
+								Input = Input {
+									SourceOp = "ImageSlot3",
+									Source = "Output",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { 84.334, 58.0051 } },
+						},
+						ImageSlot3 = Dissolve {
+                            CtrlWShown = false,
+                            NameSet = true,
+                            Inputs = {
+                                Operation = Input { Value = FuID { "DFTDissolve" }, },
+                                Mix = Input { Value = 0, Expression = "UseImage", },
+                                UseImage = Input { Value = 0, },
+                                Background = Input { SourceOp = "EmptyImage3", Source = "Output", },
+                            },
+                            UserControls = ordered() { UseImage = { LINKS_Name = "Use Image 3", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_Integer = true, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", } },
+                            ViewInfo = OperatorInfo { Pos = { 83.174, 21.6711  } },
+                        },
+                        EmptyImage3 = Background {
+                            CtrlWShown = false,
+                            Inputs = {
+                                Width = Input { Value = 64, },
+                                Height = Input { Value = 64, },
+                                UseFrameFormatSettings = Input { Value = 0, },
+                                TopLeftAlpha = Input { Value = 0, },
+                            },
+                            ViewInfo = OperatorInfo { Pos = { -160, -100 } },
+                        },
+						Merge6_1 = Merge {
+							CtrlWShown = false,
+							Inputs = {
+								Background = Input {
+									SourceOp = "Merge9_1_1",
+									Source = "Output",
+								},
+								Foreground = Input {
+									SourceOp = "TF2_1_1",
+									Source = "Output",
+								},
+								PerformDepthMerge = Input { Value = 0, }
+							},
+							ViewInfo = OperatorInfo { Pos = { 90.135, 114.14 } },
+						},
+						CT_1 = Background {
+							CtrlWShown = false,
+							NameSet = true,
+							CustomData = { MEDIA_ID = "14a64b14-7d51-429c-a97d-094a2f441be5", MediaProps = { MEDIA_NUM_LAYERS = 0, MEDIA_FORMAT_TYPE = "PNG", MEDIA_PATH = "C:\\Users\\ADMIN\\Pictures\\hsr\\Character\\CharProfile\\Bronya.png", MEDIA_LAYER_DESC = {
+									}, MEDIA_NAME = "Bronya.png", MEDIA_HEIGHT = 205, MEDIA_START_FRAME = 0, MEDIA_IS_SOURCE_RES = true, MEDIA_SRC_FRAME_RATE = 60, MEDIA_MARK_OUT = 0, MEDIA_WIDTH = 205, MEDIA_NUM_FRAMES = 1, MEDIA_MARK_IN = 0, MEDIA_PAR = 1 }, },
+							Inputs = {
+								Width = Input { Value = 1920, },
+								Height = Input { Value = 1080, },
+								UseFrameFormatSettings = Input { Value = 1, },
+								["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+								TopLeftAlpha = Input { Value = 0, },
+								Size = Input {
+									Value = 302.766545454545,
+									Expression = "GC.Height*comp:GetPrefs(\"Comp.FrameFormat.Height\")*ImageSize",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { -315.193, 118.2 } },
+							UserControls = ordered() { Size = { INP_MaxAllowed = 10000000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3840, INP_Default = 425, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Color", INP_SplineType = "Default", LINKS_Name = "Size" } }
+						},
+						Merge9_2 = Merge {
+							CtrlWShown = false,
+							Inputs = {
+								Background = Input {
+									SourceOp = "CT_1",
+									Source = "Output",
+								},
+								Foreground = Input {
+									SourceOp = "TF_1",
+									Source = "Output",
+								},
+								PerformDepthMerge = Input { Value = 0, }
+							},
+							ViewInfo = OperatorInfo { Pos = { -169.84, 115.426 } },
+						},
+						Merge9_1_1 = Merge {
+							CtrlWShown = false,
+							Inputs = {
+								Background = Input {
+									SourceOp = "Merge9_2",
+									Source = "Output",
+								},
+								Foreground = Input {
+									SourceOp = "TF2_2",
+									Source = "Output",
+								},
+								PerformDepthMerge = Input { Value = 0, }
+							},
+							ViewInfo = OperatorInfo { Pos = { -47.129, 118.828 } },
+						},
+						Merge6_3 = Merge {
+							CtrlWShown = false,
+							Inputs = {
+								Background = Input {
+									SourceOp = "Merge6_1",
+									Source = "Output",
+								},
+								Foreground = Input {
+									SourceOp = "TF2_1_2",
+									Source = "Output",
+								},
+								PerformDepthMerge = Input { Value = 0, }
+							},
+							ViewInfo = OperatorInfo { Pos = { 204.333, 114.78 } },
+						},
+						TF2_1_2 = Transform {
+							CtrlWShown = false,
+							NameSet = true,
+							Inputs = {
+								Center = Input { Expression = "Point(TF_1.Center.X-3*CT_1.Size/ImageSlot4.Output.Height, 0.5)", },
+								Size = Input { Expression = "CT_1.Size/ImageSlot4.Output.Height", },
+								Input = Input {
+									SourceOp = "ImageSlot4",
+									Source = "Output",
+								}
+							},
+							ViewInfo = OperatorInfo { Pos = { 199.911, 60.7121 } },
+						},
+						ImageSlot4 = Dissolve {
+                            CtrlWShown = false,
+                            NameSet = true,
+                            Inputs = {
+                                Operation = Input { Value = FuID { "DFTDissolve" }, },
+                                Mix = Input { Value = 0, Expression = "UseImage", },
+                                UseImage = Input { Value = 0, },
+                                Background = Input { SourceOp = "EmptyImage4", Source = "Output", },
+                            },
+                            UserControls = ordered() { UseImage = { LINKS_Name = "Use Image 4", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_Integer = true, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", } },
+                            ViewInfo = OperatorInfo { Pos = { 199.418, 23.7721  } },
+                        },
+                        EmptyImage4 = Background {
+                            CtrlWShown = false,
+                            Inputs = {
+                                Width = Input { Value = 64, },
+                                Height = Input { Value = 64, },
+                                UseFrameFormatSettings = Input { Value = 0, },
+                                TopLeftAlpha = Input { Value = 0, },
+                            },
+                            ViewInfo = OperatorInfo { Pos = { -80, -100 } },
+                        },
+						DropShadow2_1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+							CtrlWZoom = false,
+							CtrlWShown = false,
+							Inputs = {
+								refreshTrigger = Input {
+									Value = Number {
+										Value = 1
+									},
+								},
+								Source = Input {
+									SourceOp = "Merge6_3",
+									Source = "Output",
+								},
+								shadowStrength = Input { Value = 1, },
+								shadowAngle = Input { Value = 45, },
+								ShadowDistance = Input {
+									Value = 0.0168203636363636,
+									Expression = "CT_1.Size/comp:GetPrefs(\"Comp.FrameFormat.Height\")*0.06",
+								},
+								shadowBlur = Input { Value = 0, },
+								shadowColorRed = Input { Value = 0, },
+								shadowColorGreen = Input { Value = 0, },
+								shadowColorBlue = Input { Value = 0, },
+								isLegacyComp = Input { Value = 0, },
+								blendGroup = Input { Value = 0, },
+								blendIn = Input { Value = 1, },
+								blend = Input { Value = 0, },
+								ignoreContentShape = Input { Value = 0, },
+								legacyIsProcessRGBOnly = Input { Value = 0, },
+								IsNoTemporalFramesReqd = Input { Value = 0, },
+								srcProcessingAlphaMode = Input { Value = 2, },
+								dstProcessingAlphaMode = Input { Value = 2, },
+								resolvefxVersion = Input { Value = "2.0", }
+							},
+							ViewInfo = OperatorInfo { Pos = { 315, 115.936 } },
+						}
+					},
+					UserControls = ordered() { ImageSize = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 1, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Color", INP_SplineType = "Default", LINKS_Name = "ImageSize" } }
+				},
+				Background1_2 = Background {
+					CtrlWShown = false,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftAlpha = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 267.631, 141.243 } },
+				},
+				StrokeV1_3 = GroupOperator {
+					CtrlWShown = false,
+					NameSet = true,
+					CustomData = { SxSFilename = "C:\\Users\\ADMIN\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\StrokeV1.setting", Path = { Map = { ["Setting:"] = "Macros:\\" } }, },
+					Inputs = ordered() {
+						TextThickness = InstanceInput { SourceOp = "DropShadow2_2_1_1_3", Source = "FontValue", Name = "Thickness", },
+						MainInput1 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Source",
+						},
+						Input1 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowStrength",
+							Default = 1,
+						},
+						Input2 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowAngle",
+							Default = 20,
+						},
+						Input3 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "ShadowDistance",
+							Expression = "FontValue*Label.Size/0.1",
+							MaxScale = 0.2000000029802,
+							Default = 0.007,
+						},
+						Input4 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowBlur",
+							Default = 0,
+						},
+						Input5 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowColorRed",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input6 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowColorGreen",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input7 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "shadowColorBlue",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input8 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Const1",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input9 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Const2",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input10 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Const3",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input11 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "FontValue",
+							Page = "Controls",
+							MaxScale = 0.1,
+							Default = 0.007,
+						}
+					},
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Output",
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 157.115, 58.7071 } },
+					Tools = ordered() {
+						DropShadow2_2_1_1_3 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+							CtrlWZoom = false,
+							CtrlWShown = false,
+							Inputs = {
+								refreshTrigger = Input {
+									Value = Number {
+										Value = 1
+									},
+								},
+								Source = Input {
+									SourceOp = "Label",
+									Source = "Output",
+								},
+								shadowStrength = Input { Value = 1, },
+								shadowAngle = Input { Value = 20, },
+								ShadowDistance = Input {
+									Value = 0.0103164896969697,
+									Expression = "FontValue*Label.Size/0.1",
+								},
+								shadowBlur = Input { Value = 0, },
+								shadowColorRed = Input { Value = 0, },
+								shadowColorGreen = Input { Value = 0, },
+								shadowColorBlue = Input { Value = 0, },
+								isLegacyComp = Input { Value = 0, },
+								blendGroup = Input { Value = 0, },
+								blendIn = Input { Value = 1, },
+								blend = Input { Value = 0, },
+								ignoreContentShape = Input { Value = 0, },
+								legacyIsProcessRGBOnly = Input { Value = 0, },
+								IsNoTemporalFramesReqd = Input { Value = 0, },
+								srcProcessingAlphaMode = Input { Value = 2, },
+								dstProcessingAlphaMode = Input { Value = 2, },
+								resolvefxVersion = Input { Value = "2.0", },
+								FontValue = Input { Value = 0.008, }
+							},
+							ViewInfo = OperatorInfo { Pos = { 0, 8.75758 } },
+							UserControls = ordered() { Const1 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const1" }, Const2 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const2" }, Const3 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const3" }, FontValue = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "FontValue" } }
+						}
+					},
+				},
+				Merge5 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Expression = "(GC.Visibility<= (GC.TitleTime + GC.GraphTime/2)/GC.TotalTime) and 0 or (GC.Visibility>=1 - GC.GraphTime/GC.TotalTime/4) and 1 or\n(GC.Visibility - (GC.TitleTime + GC.GraphTime/2)/GC.TotalTime)/(GC.GraphTime/GC.TotalTime/4)", },
+						Background = Input {
+							SourceOp = "Merge3",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "DropShadow2_2_1_1_3",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 220.706, 100.426 } },
+				},
+				Merge2 = Merge {
+					CtrlWShown = false,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "DropShadow2_1_3",
+							Source = "Output",
+						},
+						Background = Input {
+							SourceOp = "Background1_2",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "Merge5",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 379.04, 141.243 } },
+				},
+				GC = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PaintMode = Input { Value = FuID { "Subtract" }, },
+						JoinStyle = Input { Value = 1, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.580577272727273, 0.582630303030303 },
+							Expression = "Point(LeftMargin + Width / 2, 1 - TopMargin - (1 - TopMargin - BottomMargin) / Rows*(Position - 1)-Height/2)",
+						},
+						Width = Input {
+							Value = 0.521154545454545,
+							Expression = "((1 - LeftMargin - RightMargin)/(Max - Min) * (Value - Min)-Height*9/16/2) * ((GC.Visibility<=GC.TitleTime/TotalTime) and 0 or (GC.Visibility>=1) and 1 or (GC.Visibility - GC.TitleTime/TotalTime)/(GC.GraphTime/TotalTime))",
+						},
+						Height = Input {
+							Value = 0.280339393939394,
+							Expression = "(1 - TopMargin - BottomMargin) / Rows*(1-Padding)",
+						},
+						LeftMargin = Input { Value = 0.32, },
+						RightMargin = Input { Value = 0.08, },
+						TopMargin = Input { Value = 0.2772, },
+						BottomMargin = Input { Value = 0.062, },
+						Rows = Input { Value = 1.65, },
+						Padding = Input { Value = 0.3, },
+						Max = Input { Value = 100, },
+						Visibility = Input { Value = 1, },
+						TotalTime = Input { Expression = "TitleTime+GraphTime", }
+					},
+					ViewInfo = OperatorInfo { Pos = { -102.896, -51.7699 } },
+					UserControls = ordered() { LeftMargin = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.100000001490116, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Left Margin", }, RightMargin = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.100000001490116, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Right Margin", }, TopMargin = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.100000001490116, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Top Margin", }, BottomMargin = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.100000001490116, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Bottom Margin", }, Rows = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 20, INP_Default = 10, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Rows", }, Position = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 20, INP_Default = 1, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Position", }, Padding = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.100000001490116, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Padding", }, Max = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1000, INP_Default = 200, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Max", }, Min = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1000, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Min", }, Value = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1000, INP_Default = 100, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Value", }, Visibility = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 1, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -10, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Visibility", }, FullValue = { INP_MaxAllowed = 100000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 100000, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "FullValue", }, TitleTime = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 1, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "TitleTime", }, GraphTime = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 4, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "GraphTime", }, TotalTime = { INP_MaxAllowed = 200, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 20, INP_Default = 5, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "TotalTime", } }
+				},
+				C = EllipseMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "GC",
+							Source = "Mask",
+						},
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { 0.841154545454545, 0.582630303030303 },
+							Expression = "Point(GC.LeftMargin + GC.Width, 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)",
+						},
+						Width = Input {
+							Value = 0.157690909090909,
+							Expression = "Height* ((GC.Visibility<=GC.TitleTime/GC.TotalTime) and 0 or (GC.Visibility>=(GC.TitleTime+GC.GraphTime/2)/GC.TotalTime) and 1 or (GC.Visibility - GC.TitleTime/GC.TotalTime)/(GC.GraphTime/2/GC.TotalTime))",
+						},
+						Height = Input {
+							Value = 0.157690909090909,
+							Expression = "GC.Height/comp:GetPrefs(\"Comp.FrameFormat.Width\")*comp:GetPrefs(\"Comp.FrameFormat.Height\")",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { -103.01, -20.0768 } },
+				},
+				YLine = RectangleMask {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "C",
+							Source = "Mask",
+						},
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						SoftEdge = Input { Value = 0.01, },
+						BorderWidth = Input { Value = 0.01, },
+						PaintMode = Input { Value = FuID { "Subtract" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							Value = { -0.17, 0.5 },
+							Expression = "Point(0.01+GC.LeftMargin-Width/2, 0.5)",
+						},
+						Width = Input { Value = 1, },
+						Height = Input { Value = 1, },
+						CornerRadius = Input { Value = 0.087, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -102.26, 12.0142 } },
+				},
+				Label = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						AutoValue = Input { Value = 1, },
+						ManualText = Input { Value = "Hello", },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.872692727272727, 0.582630303030303 },
+							Expression = "Point(C.Width/2+GC.LeftMargin + GC.Width  - GC.Height*SidePadding*comp:GetPrefs(\"Comp.FrameFormat.Height\")/comp:GetPrefs(\"Comp.FrameFormat.Width\"), 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Red1 = Input { Value = 0.8823529411765, },
+						Green1 = Input { Value = 0.8823529411765, },
+						Blue1 = Input { Value = 0.8823529411765, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "Hello", Expression = "(AutoValue == 1) and (string.format(\"%.1f%%\", GC.Value*((GC.Visibility<=GC.TitleTime/GC.TotalTime) and 0 or (GC.Visibility>=1) and 1 or (GC.Visibility - GC.TitleTime/GC.TotalTime)/(GC.GraphTime/GC.TotalTime)))) or ManualText", },
+						Font = Input { Value = "Open Sans", },
+						Style = Input { Value = "Bold", },
+						Size = Input {
+							Value = 0.128956121212121,
+							Expression = "GC.Height*( 1- TextPadding *2)",
+						},
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = 1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TextPadding = Input { Value = 0.27, },
+						SidePadding = Input { Value = 0.3, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 153.344, 17.1357 } },
+					UserControls = ordered() { AutoValue = { LINKS_Name = "Auto Value", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 1, }, ManualText = { LINKS_Name = "Text", LINKID_DataType = "Text", INPID_InputControl = "TextEditControl", INP_Default = "Hello", TEC_Lines = 3, }, TextPadding = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Text Padding", }, SidePadding = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 100, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Side Padding", } }
+				},
+				LeftText = TextPlus {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						Wrap = Input { Value = 1, },
+						Center = Input {
+							Value = { 0.422499090909091, 0.582630303030303 },
+							Expression = "Point(GC.LeftMargin + GC.Height*SidePadding*comp:GetPrefs(\"Comp.FrameFormat.Height\")/comp:GetPrefs(\"Comp.FrameFormat.Width\"), 1 - GC.TopMargin - (1 - GC.TopMargin - GC.BottomMargin) / GC.Rows*(GC.Position - 1)-GC.Height/2)",
+						},
+						LayoutRotation = Input { Value = 1, },
+						TransformRotation = Input { Value = 1, },
+						Red1 = Input { Value = 0.8823529411765, },
+						Green1 = Input { Value = 0.8823529411765, },
+						Blue1 = Input { Value = 0.8823529411765, },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "Title", },
+						Font = Input { Value = "Open Sans", },
+						Style = Input { Value = "Bold", },
+						Size = Input {
+							Value = 0.136861692121212,
+							Expression = "GC.Height*( 1- TextPadding *2)",
+						},
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TextPadding = Input { Value = 0.2559, },
+						SidePadding = Input { Value = 0.65, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 22.1904, 18.7942 } },
+					UserControls = ordered() { TextPadding = { INP_MaxAllowed = 0.5, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Text Padding", }, SidePadding = { INP_MaxAllowed = 1000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 100, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", INP_SplineType = "Default", LINKS_Name = "Side Padding", } }
+				},
+				StrokeV1_1 = GroupOperator {
+					CtrlWShown = false,
+					NameSet = true,
+					CustomData = { SxSFilename = "C:\\Users\\ADMIN\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Macros\\StrokeV1.setting", Path = { Map = { ["Setting:"] = "Macros:\\" } }, },
+					Inputs = ordered() {
+						TextThickness = InstanceInput { SourceOp = "DropShadow2_2_1_1_1", Source = "FontValue", Name = "Thickness", },
+						MainInput1 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Source",
+						},
+						Input1 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowStrength",
+							Default = 1,
+						},
+						Input2 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowAngle",
+							Default = 20,
+						},
+						Input3 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "ShadowDistance",
+							Expression = "FontValue*LeftText.Size/0.1",
+							MaxScale = 0.2000000029802,
+							Default = 0.007,
+						},
+						Input4 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowBlur",
+							Default = 0,
+						},
+						Input5 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowColorRed",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input6 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowColorGreen",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input7 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "shadowColorBlue",
+							Name = "Color",
+							ControlGroup = 6,
+							Default = 0,
+						},
+						Input8 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Const1",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input9 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Const2",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input10 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Const3",
+							Page = "Controls",
+							Default = 0,
+						},
+						Input11 = InstanceInput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "FontValue",
+							Page = "Controls",
+							MaxScale = 0.1,
+							Default = 0.007,
+						}
+					},
+					Outputs = {
+						MainOutput1 = InstanceOutput {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = GroupInfo { Pos = { 22.1904, 52.651 } },
+					Tools = ordered() {
+						DropShadow2_2_1_1_1 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+							CtrlWZoom = false,
+							CtrlWShown = false,
+							Inputs = {
+								refreshTrigger = Input {
+									Value = Number {
+										Value = 1
+									},
+								},
+								Source = Input {
+									SourceOp = "LeftText",
+									Source = "Output",
+								},
+								shadowStrength = Input { Value = 1, },
+								shadowAngle = Input { Value = 20, },
+								ShadowDistance = Input {
+									Value = 0.010948935369697,
+									Expression = "FontValue*LeftText.Size/0.1",
+								},
+								shadowBlur = Input { Value = 0, },
+								shadowColorRed = Input { Value = 0, },
+								shadowColorGreen = Input { Value = 0, },
+								shadowColorBlue = Input { Value = 0, },
+								isLegacyComp = Input { Value = 0, },
+								blendGroup = Input { Value = 0, },
+								blendIn = Input { Value = 1, },
+								blend = Input { Value = 0, },
+								ignoreContentShape = Input { Value = 0, },
+								legacyIsProcessRGBOnly = Input { Value = 0, },
+								IsNoTemporalFramesReqd = Input { Value = 0, },
+								srcProcessingAlphaMode = Input { Value = 2, },
+								dstProcessingAlphaMode = Input { Value = 2, },
+								resolvefxVersion = Input { Value = "2.0", },
+								FontValue = Input { Value = 0.008, }
+							},
+							ViewInfo = OperatorInfo { Pos = { 0, 8.75758 } },
+							UserControls = ordered() { Const1 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const1" }, Const2 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const2" }, Const3 = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "Const3" }, FontValue = { INP_MaxAllowed = 100, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 10, INP_Default = 0, INP_MinScale = 0, INP_MinAllowed = -100, LINKID_DataType = "Number", ICS_ControlPage = "Controls", INP_SplineType = "Default", LINKS_Name = "FontValue" } }
+						}
+					},
+				},
+				Merge3 = Merge {
+					CtrlWZoom = false,
+					CtrlWShown = false,
+					Inputs = {
+						Blend = Input { Expression = "(GC.Visibility<= (GC.TitleTime + GC.GraphTime/2)/GC.TotalTime) and 0 or (GC.Visibility>=1 - GC.GraphTime/GC.TotalTime/4) and 1 or\n(GC.Visibility - (GC.TitleTime + GC.GraphTime/2)/GC.TotalTime)/(GC.GraphTime/GC.TotalTime/4)", },
+						Background = Input {
+							SourceOp = "DropShadow2_1_3",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "DropShadow2_2_1_1_1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 22.3905, 90.6177 } },
+				},
+				DropShadow2_1_3 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWShown = false,
+					Inputs = {
+						refreshTrigger = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						Source = Input {
+							SourceOp = "Color",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input {
+							Value = 0.0168203636363636,
+							Expression = "GC.Height*0.06",
+						},
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { -103.52, 94.0568 } },
+				},
+				Color = Background {
+					CtrlWShown = false,
+					NameSet = true,
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "YLine",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftRed = Input { Value = 0.0745098039216, },
+						TopLeftGreen = Input { Value = 0.1450980392157, },
+						TopLeftBlue = Input { Value = 0.6392156862745, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -103.4, 58.5461 } },
+				}
+			},
+		}
+	},
+	ActiveTool = "H_BarGraphPicText"
+}

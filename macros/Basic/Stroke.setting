@@ -1,0 +1,102 @@
+{
+	Tools = ordered() {
+		Stroke = GroupOperator {
+			CtrlWZoom = false,
+			NameSet = true,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "Source",
+					Name = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "Thickness",
+					Name = "Thickness",
+					Page = "Controls",
+					Default = 0.007,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "TextSize",
+					Name = "Text Size (link to Text+ Size)",
+					Page = "Controls",
+					Default = 0.1,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "shadowColorRed",
+					Name = "Color",
+					ControlGroup = 3,
+					Page = "Controls",
+					Default = 0,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "shadowColorGreen",
+					ControlGroup = 3,
+					Page = "Controls",
+					Default = 0,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "shadowColorBlue",
+					ControlGroup = 3,
+					Page = "Controls",
+					Default = 0,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Stroke_Shadow",
+					Source = "shadowAngle",
+					Name = "Angle",
+					Page = "Controls",
+					Default = 20,
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Stroke_Shadow",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				Stroke_Shadow = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWZoom = false,
+					NameSet = true,
+					Inputs = {
+						refreshTrigger = Input { Value = 1, },
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 20, },
+						ShadowDistance = Input {
+							Value = 0.007,
+							Expression = "Thickness*TextSize/0.1",
+						},
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", },
+						Thickness = Input { Value = 0.007, },
+						TextSize = Input { Value = 0.1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 8.75758 } },
+					UserControls = ordered() {
+						Thickness = { INP_MaxAllowed = 1, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.05, INP_Default = 0.007, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Thickness" },
+						TextSize = { INP_MaxAllowed = 10, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 0.5, INP_Default = 0.1, INP_MinScale = 0, INP_MinAllowed = 0.001, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Text Size (link to Text+ Size)" }
+					}
+				}
+			},
+		}
+	},
+	ActiveTool = "Stroke"
+}

@@ -80,9 +80,9 @@ Macro tool: `V_BarGraph`
 | Style | Border Color (colour) | #E1E1E1 (225, 225, 225) | `Bar_BorderColor` |
 | Style | **▸ Label** (section) | | |
 | Style | Auto Value (count up) | 1 | `Bar_Label.AutoValue` |
-| Style | Text (Auto off) | - | `Bar_Label.ManualText` |
-| Style | Font | - | `Bar_Label.Font` |
-| Style | Weight | - | `Bar_Label.Style` |
+| Style | Text (Auto off) | "Hello" | `Bar_Label.ManualText` |
+| Style | Font | "Open Sans" | `Bar_Label.Font` |
+| Style | Weight | "Bold" | `Bar_Label.Style` |
 | Style | Size | 0.55 | `Bar_GC.LabelScale` |
 | Style | Stroke Thickness | 0.008 | `Bar_LabelStroke.FontValue` |
 | Style | Gap Above Bar | 0.015 | `Bar_GC.LabelGap` |

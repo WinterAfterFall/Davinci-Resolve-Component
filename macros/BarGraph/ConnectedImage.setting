@@ -1,0 +1,208 @@
+{
+	Tools = ordered() {
+		ConnectedImage = GroupOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "MS",
+					Source = "Input",
+					Name = "Input1",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "MS2",
+					Source = "Input",
+					Name = "Input2",
+				},
+				MainInput3 = InstanceInput {
+					SourceOp = "MS3",
+					Source = "Input",
+					Name = "Input3",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "CT",
+					Source = "Size",
+					Page = "Color",
+					Default = 425,
+				},
+				MainInput4 = InstanceInput {
+					SourceOp = "MS3_2",
+					Source = "Input",
+					Name = "Input4",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "DropShadow2",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				MS = BrightnessContrast {
+					NameSet = true,
+					ViewInfo = OperatorInfo { Pos = { -559.963, -171.103 } },
+				},
+				TF = Transform {
+					NameSet = true,
+					Inputs = {
+						Size = Input { Expression = "CT.Size/MS.Output.Height", },
+						Input = Input {
+							SourceOp = "MS",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { -558.508, -106.791 } },
+				},
+				MS2 = BrightnessContrast {
+					NameSet = true,
+					ViewInfo = OperatorInfo { Pos = { -446.843, -160.39 } },
+				},
+				TF2 = Transform {
+					NameSet = true,
+					Inputs = {
+						Center = Input { Expression = "Point(TF.Center.X-CT.Size/MS2.Output.Height, 0.5)", },
+						Size = Input { Expression = "CT.Size/MS2.Output.Height", },
+						Input = Input {
+							SourceOp = "MS2",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { -444.844, -126.962 } },
+				},
+				TF2_1 = Transform {
+					NameSet = true,
+					Inputs = {
+						Center = Input { Expression = "Point(TF.Center.X-2*CT.Size/MS3.Output.Height, 0.5)", },
+						Size = Input { Expression = "CT.Size/MS3.Output.Height", },
+						Input = Input {
+							SourceOp = "MS3",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { -307.22, -121.785 } },
+				},
+				MS3 = BrightnessContrast {
+					NameSet = true,
+					ViewInfo = OperatorInfo { Pos = { -308.38, -158.119 } },
+				},
+				Merge6 = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "Merge9_1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TF2_1",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -301.419, -65.6497 } },
+				},
+				CT = Background {
+					NameSet = true,
+					CustomData = { MEDIA_ID = "14a64b14-7d51-429c-a97d-094a2f441be5", MediaProps = { MEDIA_NUM_LAYERS = 0, MEDIA_FORMAT_TYPE = "PNG", MEDIA_PAR = 1, MEDIA_LAYER_DESC = {
+							}, MEDIA_NAME = "Bronya.png", MEDIA_PATH = "C:\\Users\\ADMIN\\Pictures\\hsr\\Character\\CharProfile\\Bronya.png", MEDIA_START_FRAME = 0, MEDIA_IS_SOURCE_RES = true, MEDIA_SRC_FRAME_RATE = 60, MEDIA_MARK_OUT = 0, MEDIA_WIDTH = 205, MEDIA_NUM_FRAMES = 1, MEDIA_MARK_IN = 0, MEDIA_HEIGHT = 205 }, },
+					Inputs = {
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+						TopLeftAlpha = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -706.747, -61.5903 } },
+					UserControls = ordered() { Size = { INP_MaxAllowed = 10000000, INP_Integer = false, INPID_InputControl = "SliderControl", INP_MaxScale = 3840, INP_Default = 425, INP_MinScale = 0, INP_MinAllowed = 0, LINKID_DataType = "Number", ICS_ControlPage = "Color", INP_SplineType = "Default", LINKS_Name = "Size" } }
+				},
+				Merge9 = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "CT",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TF",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -561.394, -64.3642 } },
+				},
+				Merge9_1 = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "Merge9",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TF2",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -438.683, -60.9621 } },
+				},
+				Merge6_3 = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "Merge6",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TF2_1_2",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { -187.221, -65.0104 } },
+				},
+				TF2_1_2 = Transform {
+					NameSet = true,
+					Inputs = {
+						Center = Input { Expression = "Point(TF.Center.X-3*CT.Size/MS3_2.Output.Height, 0.5)", },
+						Size = Input { Expression = "CT.Size/MS3_2.Output.Height", },
+						Input = Input {
+							SourceOp = "MS3_2",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { -191.643, -119.078 } },
+				},
+				MS3_2 = BrightnessContrast {
+					NameSet = true,
+					ViewInfo = OperatorInfo { Pos = { -192.136, -156.018 } },
+				},
+				DropShadow2 = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					CtrlWZoom = false,
+					Inputs = {
+						Source = Input {
+							SourceOp = "Merge6_3",
+							Source = "Output",
+						},
+						shadowStrength = Input { Value = 1, },
+						shadowAngle = Input { Value = 45, },
+						ShadowDistance = Input {
+							Value = 0.0236111111111111,
+							Expression = "CT.Size/comp:GetPrefs(\"Comp.FrameFormat.Height\")*0.06",
+						},
+						shadowBlur = Input { Value = 0, },
+						shadowColorRed = Input { Value = 0, },
+						shadowColorGreen = Input { Value = 0, },
+						shadowColorBlue = Input { Value = 0, },
+						isLegacyComp = Input { Value = 0, },
+						blendGroup = Input { Value = 0, },
+						blendIn = Input { Value = 1, },
+						blend = Input { Value = 0, },
+						ignoreContentShape = Input { Value = 0, },
+						legacyIsProcessRGBOnly = Input { Value = 0, },
+						IsNoTemporalFramesReqd = Input { Value = 0, },
+						refreshTrigger = Input { Value = 1, },
+						srcProcessingAlphaMode = Input { Value = 2, },
+						dstProcessingAlphaMode = Input { Value = 2, },
+						resolvefxVersion = Input { Value = "2.0", }
+					},
+					ViewInfo = OperatorInfo { Pos = { -76.554, -63.8537 } },
+				}
+			},
+		}
+	},
+	ActiveTool = "ConnectedImage"
+}

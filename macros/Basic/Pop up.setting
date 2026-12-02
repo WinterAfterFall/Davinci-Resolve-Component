@@ -1,0 +1,68 @@
+{
+	Tools = ordered() {
+		Popup = GroupOperator {
+			CtrlWZoom = false,
+			NameSet = true,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "Popup_Transform",
+					Source = "Input",
+					Name = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "Popup_Transform",
+					Source = "Pop",
+					Name = "Pop",
+					Page = "Controls",
+					Default = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "Popup_Transform",
+					Source = "Pivot",
+					Name = "Pivot (pop from here)",
+					Page = "Controls",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Popup_Transform",
+					Source = "Center",
+					Name = "Center (move, 0.5 = none)",
+					Page = "Controls",
+				}
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Popup_Transform",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				Popup_Transform = Transform {
+					CtrlWZoom = false,
+					NameSet = true,
+					Inputs = {
+						Size = Input { Expression = "Pop < 0 and 0\nor Pop <= 0.5 and (Pop / 0.5) * 1.2\nor Pop <= 0.75 and 1.2 - ((Pop - 0.5) / 0.25) * 0.3\nor Pop <= 1 and 0.9 + ((Pop - 0.75) / 0.25) * 0.1\nor 1", },
+						Pop = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+					UserControls = ordered() {
+						Pop = {
+							LINKS_Name = "Pop",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1,
+							INP_Integer = false,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_MinAllowed = -10,
+							INP_MaxAllowed = 10,
+							INP_SplineType = "Default",
+							ICS_ControlPage = "Controls"
+						}
+					}
+				}
+			},
+		}
+	},
+	ActiveTool = "Popup"
+}
