@@ -73,6 +73,9 @@ pin = smooth(clamp(f"(time-{IN_AT})/{SLIDE}"))
 pout = smooth(clamp(f"(time-{OUT_AT})/{SLIDE}"))
 w = f"({pin}-{pout})"
 speed = "+".join(f"{c}*(1-{c})" for c in (clamp(f"(time-{IN_AT})/{SLIDE}"), clamp(f"(time-{OUT_AT})/{SLIDE}")))
+show_all = globals().get("NO_SLIDE")   # optional: graph simply sits there, no board-style slide
+if show_all:
+    w, speed = "1", "0"
 new_tools = f"""		RP_Canvas = Background {{
 			NameSet = true,
 			Inputs = {{
@@ -108,7 +111,7 @@ new_tools = f"""		RP_Canvas = Background {{
 				Background = Input {{ SourceOp = "MediaIn1", Source = "Output", }},
 				Foreground = Input {{ SourceOp = "RP_MoBlur", Source = "Output", }},
 				PerformDepthMerge = Input {{ Value = 0, }},
-				Blend = Input {{ Value = 0, Expression = "(time >= {IN_AT} and time <= {OUT_AT + SLIDE + 2}) and 1 or 0", }},
+				Blend = Input {{ Value = 0, Expression = "{'1' if show_all else f'(time >= {IN_AT} and time <= {OUT_AT + SLIDE + 2}) and 1 or 0'}", }},
 			}},
 			ViewInfo = OperatorInfo {{ Pos = {{ 220, 300 }} }},
 		}},
@@ -232,6 +235,8 @@ for grp, gc, lt, ld, rel, pla in BARS:
 edit("CharName_4_1", lambda x: x.replace('StyledText = Input { Value = "Light Cone", }',
                                           f'StyledText = Input {{ Value = "{TITLES[0]}", Expression = "time < {SWAP} and \\"{TITLES[0]}\\" or \\"{TITLES[1]}\\"", }}', 1))
 
+if globals().get("TITLE_SIZE"):   # optional: long titles
+    edit("CharName_4_1", lambda x: re.sub(r"\bSize = Input \{ Value = [\d.]+, \}", f"Size = Input {{ Value = {TITLE_SIZE}, }}", x, count=1))
 # optional: page-2 title pushed right so a long title clears the Nihilux portrait (user: "SW 999 + Huohuo")
 if globals().get("TITLE2_DX") or globals().get("TITLE1_DX"):
     _old = 'Point(0.5+((1-NoteArea.Width)/2-CharName_4_1.Center.X)*NoteArea.Switch, 0.5)'

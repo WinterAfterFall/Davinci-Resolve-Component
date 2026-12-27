@@ -222,7 +222,7 @@ def build():
                               controls={n: slider(n, 0, 0, 640, page="Calc", amin=-1e6, amax=1e6) for n in k})
     once = ("PC_Ctrl", "PC_Calc")
     cost(g.tools, "PC_Calc", once)
-    return g.done(NAME + ".setting", "PieChart_v3", [("PC_Picture", "Foreground", "Picture")], pg, once=once)
+    return g.done(NAME + ".setting", "PieChart_v3", [("PC_Picture", "Foreground", "Picture"), ("PC_Place", "EffectMask", "Mask")], pg, once=once)
 
 
 PIC = os.path.abspath(os.path.join(HERE, "..", "..", "style-research", "pie", "source", "port.png"))

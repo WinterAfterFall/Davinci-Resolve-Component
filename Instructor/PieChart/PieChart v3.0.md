@@ -14,6 +14,7 @@
 
 ## การต่อสาย
 - **Picture** (input): รูปกลางวง ใช้เฉพาะ `Middle` = Picture ไม่ต่อก็ได้
+- **Mask** (input): มาสก์ของทั้งกราฟ รวมเส้น ชื่อ ตัวเลข และรูป ไม่ต่อก็ได้ (ไม่ต่อ = เห็นทั้งหมด) ต่อ Rectangle, Ellipse, Polygon หรือ mask อื่นของ Fusion เห็นเฉพาะส่วนที่อยู่ในมาสก์ ถ้าอยากซ่อนเฉพาะจุดให้ติ๊ก `Invert` ที่ node มาสก์ มาสก์อยู่กับที่บนจอ ไม่เลื่อนตาม `Center`
 - **Output**: ภาพโปร่งใส 1920×1080 ต่อเข้า Foreground ของ Merge ที่วางทับภาพเกม
 - **ใช้คู่กับกล่อง:** ต่อ `Popup Text Box v2.0` เข้า Merge ตัวแรก แล้วต่อพายเข้า Merge ตัวถัดไป ใช้ขนาดกล่องค่าเริ่มต้น (1460 × 678) พายจะอยู่กลางกล่องพอดี เลือก Theme เดียวกันทั้งสองตัว ถ้าเลื่อน `Center` ให้ใส่ค่าเท่ากัน
 
@@ -80,6 +81,7 @@ Macro tool: `PieChart_v3`
 | Node input / output | Connects to (inside) |
 |---|---|
 | in: Picture | `PC_Picture.Foreground` |
+| in: Mask | `PC_Place.EffectMask` |
 | out: MainOutput1 | `PC_Show` |
 
 | Tab | Control | Default | Inside node |

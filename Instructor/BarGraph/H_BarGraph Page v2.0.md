@@ -42,7 +42,7 @@
 - ช่อง `Center` ทุกช่องคุม X กับ Y ในบรรทัดเดียว 0.5, 0.5 = ตำแหน่งที่ออกแบบไว้ X มากขึ้นไปขวา Y มากขึ้นไปบน หน่วยเป็นสัดส่วนของจอ (0.01 = 19 px แนวนอน, 11 px แนวตั้ง) ยกเว้นในแท็บ Pictures ที่เป็นสัดส่วนของช่องรูป
 - **Controls > Look > `Background Blend`**: ความทึบของพื้นหลัง 1 = ทึบ, 0 = โปร่งใส ค่าเริ่มต้น 0.9 (เห็นคลิปข้างล่างจางๆ) คีย์เฟรมได้ (พื้นหลังไม่ขยับตาม Visibility)
 - **Left Panel**: `Show Character Panel` ปิดแผงซ้ายได้ ปิดแล้วกราฟไม่ขยายเอง ให้ลด `Left Margin` ในแท็บ Controls หัวข้อ Layout (เช่น 60)
-  - `Soft Edge (px)`: ตัวละครเห็นเต็มจนถึงขอบนอกของเส้นทอง แล้วค่อยๆ จางหายในระยะนี้ ค่าเริ่มต้น 60, 0 = ตัดคมที่ขอบทอง, มากขึ้น = เห็นผมยาวขึ้น
+  - `Soft Edge (px)`: ตัวละครเห็นเต็มจนถึงขอบในของเส้นทอง (ก่อนถึงเส้น) แล้วค่อยๆ จางหายในระยะนี้ ค่าเริ่มต้น 120, 0 = ตัดคมที่ขอบทอง, มากขึ้น = เห็นผมยาวขึ้น
 - **Info Panel**
   - `Picture Position` > `Bottom Edge`: ขอบล่างของรูป 0 = ไม่เห็นรูปเลย, 1 = รูปเต็มทั้งแผง ค่าเริ่มต้น 0.433 ระหว่างนั้นรูปค่อยๆ จางที่ขอบล่าง ตัวรูปอยู่ที่เดิม มีผลเฉพาะแบบ Full ใกล้ 1 รูปจะอยู่หลังข้อความ อาจอ่านยาก
   - `Heading`: กด Enter ขึ้นบรรทัดใหม่ได้ บรรทัดล่างสุดอยู่เหนือเส้นทองเสมอ บรรทัดที่เพิ่มดันขึ้นข้างบน
@@ -252,7 +252,7 @@ Macro tool: `H_BarGraph_Page_v2`
 | Left Panel | Character Size | 1 | `GC_Ctrl.Zoom` |
 | Left Panel | Character Center | 0.5, 0.5 | `GC_Ctrl.PC` |
 | Left Panel | **▸ Character Edge** (section) | | |
-| Left Panel | Soft Edge (px) | 60 | `GC_Ctrl.Fade` |
+| Left Panel | Soft Edge (px) | 120 | `GC_Ctrl.Fade` |
 | Left Panel | Extra Black Outline (px) | 0 | `GC_Ctrl.Outline` |
 | Left Panel | White Glow | 0.45 | `GC_Ctrl.Glow` |
 | Left Panel | Shadow | 0.45 | `GC_Ctrl.Shade` |

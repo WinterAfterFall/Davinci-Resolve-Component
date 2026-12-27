@@ -9,6 +9,11 @@
 					Source = "Foreground",
 					Name = "Picture",
 				},
+				MainInput2 = InstanceInput {
+					SourceOp = "PC_Place",
+					Source = "EffectMask",
+					Name = "Mask",
+				},
 				Input1 = InstanceInput {
 					SourceOp = "PC_Ctrl",
 					Source = "HdrMain",

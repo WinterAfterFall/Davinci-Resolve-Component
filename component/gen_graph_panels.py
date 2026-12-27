@@ -106,7 +106,7 @@ def character():
     g.control("Zoom", slider("Character Size", 1, 0.2, 3, amin=0.01, amax=20), "Controls")
     g.control("PC", point("Character Center"), "Controls")
     g.control("HdrEdge", header("Character Edge", 4), "Controls")
-    g.control("Fade", slider("Soft Edge (px)", 60, 0, 400, amin=0, amax=2000), "Controls")
+    g.control("Fade", slider("Soft Edge (px)", 120, 0, 400, amin=0, amax=2000), "Controls")
     g.control("Outline", slider("Extra Black Outline (px)", 0, 0, 10), "Controls")
     g.control("Glow", slider("White Glow", 0.45, 0, 1), "Controls")
     g.control("Shade", slider("Shadow", 0.45, 0, 1), "Controls")
@@ -154,11 +154,11 @@ def character():
     a = g.merge("CharM", 9, 5, a, char)
     o = g.empty("Canvas", 1, 8)
     o = g.merge("M1", 2, 8, o, panel, E(f"Point(({T / 2} + {C}PanelX)/{W}, 0.5)", "{ 0.25, 0.5 }"), Blend=E(f"{C}Show", 1))
-    # the character is whole up to the outer side of the gold edge (x 751 at the top, 536 at the bottom) and fades out over the next Fade px,
+    # the character is whole up to the inner side of the gold edge (x 727 at the top, 512 at the bottom) and fades out over the next Fade px (user, 2026-12-27),
     # square to the edge; the mask travels with the panel, not with the character
     soft = raw("Gradient { Colors = { " + ", ".join(f"[{p}] = {{ {v}, {v}, {v}, {v} }}" for p, v in ((0, 1), (.25, .844), (.5, .5), (.75, .156), (1, 0))) + " } }")
-    m = g.bg("CharMask", 8, 7, W, H, Type=fuid("Gradient"), Gradient=soft, Start=E(f"Point((643.5 + {C}PanelX)/{W}, 0.5)", PT(643.5 / W, .5)),
-             End=E(f"Point((643.5 + {C}PanelX + math.max(1, {C}Fade)*0.98075)/{W}, 0.5 - math.max(1, {C}Fade)*0.19525/{H})", PT(702.3 / W, .4892)))
+    m = g.bg("CharMask", 8, 7, W, H, Type=fuid("Gradient"), Gradient=soft, Start=E(f"Point((619.5 + {C}PanelX)/{W}, 0.5)", PT(619.5 / W, .5)),
+             End=E(f"Point((619.5 + {C}PanelX + math.max(1, {C}Fade)*0.98075)/{W}, 0.5 - math.max(1, {C}Fade)*0.19525/{H})", PT(737.2 / W, .4783)))
     g.tools[m]["Colour"] = True
     o = g.merge("M2", 9, 8, o, a, E(f"Point(({T / 2} + {C}CharX)/{W}, 0.5 - 140/{H}*(1 - {C}CharIn*{C}CharIn*(3 - 2*{C}CharIn)))", "{ 0.25, 0.5 }"), Blend=E(f"{C}Show*{C}CharSee*{C}CharSee*(3 - 2*{C}CharSee)", 1), EffectMask=L(m))
     return g.done("Graph_CharacterPanel.setting", "Graph_CharacterPanel", [("GC_Slot", "Foreground", "Character")], o)
