@@ -34,6 +34,9 @@ def build():
     g.control("Dec", slider("Decimals", 1, 0, 2, integer=True), "Controls")
     g.control("Center", point("Center"), "Controls")
     g.font("Controls", -6, 2)
+    g.control("HdrSize", header("Text Size", 2), "Controls")
+    g.control("NameZ", slider("Name", 1, .3, 2, amin=.05, amax=10), "Controls")
+    g.control("ValueZ", slider("Value", 1, .3, 2, amin=.05, amax=10), "Controls")
     # one slice at a time: choose it, key Highlight up and down again, change the choice only while Highlight is 0 (user, 2026-12-27)
     g.control("HdrHL", header("Highlight", 2), "Controls")
     g.control("HLN", combo("Highlight Slice", [f"Slice {i}" for i in range(1, N + 1)]), "Controls")
@@ -105,7 +108,6 @@ def build():
         k[f"Dm{i}"] = f"1 - 0.58*Hm*(1 - Hg{i})"
         # round corners need room: thin slices get smaller ones
         k[f"Rq{i}"] = f"math.max(0, math.min(9, 0.6*(((Mode == 0) and 120 or R0)*math.min(1.5, (To{i} - As{i})*0.0087266) - 3.5)))"
-        k[f"Nw{i}"] = f"{WFUN}({C}Name{i}.Value)"
         k[f"Sg{i}"], k[f"Xt{i}"] = f"(Rt{i} == 1) and 1 or (0 - 1)", f"(Rt{i} == 1) and 1630 or 290"
         k[f"Al{i}"] = f"math.rad(An{i} + Th{i}/2)" if i > 1 else "math.rad(180 - Sg1*math.min(58, Th1*0.32))"
         now = f"(As{i} + (Al{i}*57.29578 - An{i})/math.max(0.0001, Th{i})*(To{i} - As{i}))/57.29578"      # the same spot of the slice where the slice is right now
@@ -119,8 +121,10 @@ def build():
         k[f"Ys{i}"] = f"{CY} + Pitch*({tot(lambda j: yes(f'{C}V{j} > 0'), range(1, i))} - (Cnt - 1)/2)"
         # sizes of the name and the number
         f1, f2, gr = (50, 58, .2) if i > 1 else (48, 72, .1)
-        k[f"Fa{i}"] = f"(List > 0) and Rs*math.min(48, 430/math.max(0.1, Rs*Nw{i}))*(1 + 0.13*Hg{i}) or math.min(math.min({f1}, 400/math.max(0.1, Nw{i}))*(1 + {gr}*Hg{i}), 410/math.max(0.1, Nw{i}))"
-        k[f"Fb{i}"] = f"(List > 0) and 54*Rs*(1 + 0.13*Hg{i}) or {f2}*(1 + {gr}*Hg{i})"
+        # the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
+        k[f"Fa{i}"] = f"{C}NameZ*((List > 0) and 48*Rs*(1 + 0.13*Hg{i}) or {f1}*(1 + {gr}*Hg{i}))"
+        k[f"Fb{i}"] = f"{C}ValueZ*((List > 0) and 54*Rs*(1 + 0.13*Hg{i}) or {f2}*(1 + {gr}*Hg{i}))"
+        k[f"Nr{i}"] = f"(List > 0) and 1588 - Fb{i}*{WFUN}(string.format(\"%.\" .. math.floor({C}Dec + 0.5) .. \"f%%\", {C}V{i})) or 0"          # list: the name ends where the number starts
     k["TopIn"] = "Hm*Sw1"                                         # the bright row shows only while a slice is highlighted (user, 2026-12-27)
     k["Yr"] = "({" + ", ".join(f"Ys{i}" for i in ids) + "})[Sel]"
 
@@ -186,7 +190,7 @@ def build():
         t = g.text("Name" + s, 20, r + 1, TW, TH_, "", q("Fa"), x, f"(({K}List > 0) and {q('Ys')} or {q('Yl')} + 2.5 - 0.675*{q('Fa')}) + {q('Ri')} - {OY} + {MID}*{q('Fa')}")
         g.tools[t]["inputs"].update(StyledText=E(f"{C}Name{i}.Value", ""), HorizontalLeftCenterRight=E(f"2*{right} - 1"))
         # the name comes out of its line: nothing of it shows under the line on the way up; tails of letters (J, sara u) may at the very end (user, 2026-12-27)
-        clip = rect("NameClip" + s, 19, r + 1, f"({K}List > 0) and {922 + TW} or {OX + TW/2:g}", f"({K}List > 0) and {OY + TH_/2:g} or {q('Yl')} - 100 + 24*math.max(0, 5*{q('Si')} - 4)", str(2*TW), f"({K}List > 0) and {2*TH_} or 200")
+        clip = rect("NameClip" + s, 19, r + 1, f"({K}List > 0) and (922 + {q('Nr')})/2 or {q('Xt')} - {q('Sg')}*196", f"({K}List > 0) and {OY + TH_/2:g} or {q('Yl')} - 100 + 24*math.max(0, 5*{q('Si')} - 4)", f"({K}List > 0) and math.max(0, {q('Nr')} - 922) or 432", f"({K}List > 0) and {2*TH_} or 200")
         g.tools[t]["inputs"]["EffectMask"] = L(clip, "Mask")
         o = g.merge("NameM" + s, 21, r + 1, o, t, Blend=E(f"{q('Dm')}*{q('Si')}"))
         x = f"((({K}List > 0) and 1604 - 45*(1 - {q('Si')})^2 or {q('Xt')}) - {OX})"
@@ -278,7 +282,7 @@ if __name__ == "__main__":
         if "themes" in sys.argv:
             sets = [dict(sets[0], Theme=t, Labels=t % 2, Centre=1, **eight) for t in range(9)]
         if "few" in sys.argv:
-            sets = [sets[i] for i in (1, 7, 17, 20, 23)]
+            sets = [sets[i] for i in (1, 7, 17, 20, 23)] + [z(Name1="ชื่อยาวมากๆ ที่เกินพื้นที่แน่นอน", Name2="ชื่อยาวมากๆ ที่เกินพื้นที่แน่นอน", Labels=l) for l in (0, 1)] + [z(NameZ=1.4, ValueZ=.7), z(NameZ=.7, ValueZ=1.3, Labels=1)]
         vals = evaluate(g.tools, "PC_Ctrl", sets, out, pic.size)
         ground = Image.open(GAME).convert("RGB").resize((W, H))
         with ProcessPoolExecutor(6) as ex:

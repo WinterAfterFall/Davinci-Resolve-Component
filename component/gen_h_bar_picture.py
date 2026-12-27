@@ -94,11 +94,10 @@ def title_controls(g):
 
 
 def title_calc(g, k):
-    """size that still fits between the margins; entrance 0 to 1 in the first part of Visibility"""
+    """size; entrance 0 to 1 in the first part of Visibility"""
     C = g.p + "Ctrl."
     for q, late in (("Title", "*3 - 0.5"), ("Sub", "*4 - 1")):
-        k[q + "P"] = (f"(function() local m = 0.1 for s in string.gmatch({C}{q}Text.Value, \"[^\" .. string.char(10) .. \"]+\") do m = math.max(m, {WFUN}(s)) end "
-                      f"return math.max(1, math.min({C}{q}Px, ({W} - {C}LeftMargin - {C}RightMargin - 65)/m)) end)()")
+        k[q + "P"] = f"{C}{q}Px"          # the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
         k[q + "E"] = f"(function() local p = math.min(1, math.max(0, {C}Visibility{late})) return p*p*(3 - 2*p) end)()"
 
 
@@ -239,19 +238,18 @@ def build(packed=False):
                 f"local all = {W} - {C}RightMargin - {C}LeftMargin local len = all if {C}Pics > 1.5 then len = len - 18 - math.min(1.1, z)*(1 + {C}HLText)*{C}ValuePx*{WFUN}({num(0, 'hi')}) end "       # several pictures: every value stands right of its bar
                 f"local f = math.max(70*z, len*math.min(1, math.max(0, (v[{i}] - {C}MinValue)/math.max(0.0001, top - {C}MinValue)))) ")
         k[f"W{i}"] = fn(BAR + VAL + eye + full, f"math.min(f, {PW}*z) + (f - math.min(f, {PW}*z))*e")
-        # text: value inside the bar, the name shrinks a little if needed; when that is not enough the value stands outside, right of the bar
+        # text: value inside the bar; when the name does not leave enough room the value stands outside, right of the bar. the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
         k[f"Tk{i}"] = fn(BAR + lit, f"math.min(1.1, bh/{BH})*(1 + {C}HLText*h)")
         k[f"Vw{i}"] = f"{C}ValuePx*{WFUN}({num(i, f'{C}Value{i}')})"                     # width at text scale 1
-        # the widest line of the name; two lines or more also have to fit the height of the bar
+        # the widest line of the name
         k[f"Nw{i}"] = f"(function() local m = 0.1 for s in string.gmatch({C}Name{i}.Value, \"[^\" .. string.char(10) .. \"]+\") do m = math.max(m, {WFUN}(s)) end return m end)()"
-        k[f"Nc{i}"] = f"(function() local _, c = string.gsub({C}Name{i}.Value, string.char(10), \"\") return (c > 0) and math.min({C}NamePx, 92/({LINE * NAMEGAP:.4f}*c + 1)) or {C}NamePx end)()"
-        room = BAR + VAL + full + f"local vw, nw, nx, np = Vw{i}, Nw{i}, {NX}, Nc{i} local t = math.min(1.1, z) local inside = {C}Pics < 1.5 and f - 50 - (nx + vw)*t*(1 + {C}HLText) >= 0.75*t*np*nw "       # same answer lit or not, so nothing jumps
+        room = BAR + VAL + full + f"local vw, nw, nx, np = Vw{i}, Nw{i}, {NX}, {C}NamePx local t = math.min(1.1, z) local inside = {C}Pics < 1.5 and f - 50 >= ((nx + vw)*(1 + {C}HLText) + np*nw)*t "       # same answer lit or not, so nothing jumps
         k[f"In{i}"] = fn(room, "inside and 1 or 0")
-        k[f"Np{i}"] = fn(room + lit + f"t = t*(1 + {C}HLText*h) ", "math.max(1, math.min(t*np, ((inside and f or all) - 50 - (nx + vw)*t)/nw))")
-        k[f"Vx{i}"] = fn(room + lit + eye + f"local w = math.min(f, {PW}*z) + (f - math.min(f, {PW}*z))*e t = t*(1 + {C}HLText*h) np = math.max(1, math.min(t*np, ((inside and f or all) - 50 - (nx + vw)*t)/nw)) "
+        k[f"Np{i}"] = fn(room + lit + f"local g = 1 + {C}HLText*h np = math.max(1, t*np*math.max(1, math.min(g, ((inside and f or all) - 50 - (nx + vw)*t*g)/(t*np*nw)))) t = t*g ", "np")          # a lit name grows as far as there is room, it never gets smaller than the size that is set
+        k[f"Vx{i}"] = fn(room + lit + eye + f"local w = math.min(f, {PW}*z) + (f - math.min(f, {PW}*z))*e local g = 1 + {C}HLText*h np = math.max(1, t*np*math.max(1, math.min(g, ((inside and f or all) - 50 - (nx + vw)*t*g)/(t*np*nw)))) t = t*g "
                                            f"vw = t*vw local a = ({C}Name{i}.Value == \"\") and 0 or nx*t + np*nw + 24 if inside then return math.max(w - 26, a + vw) end ",
-                         "math.max(a + vw, math.min(all, math.max(w + 18, a) + vw))")
-        for n, idle in (("P", 0), ("Gr", 0), ("S", 0), ("T", 0), ("Z", 1), ("Y", 540), ("W", 100), ("Tk", 1), ("Vw", 1), ("Nw", 1), ("Nc", 43), ("In", 1), ("Np", 1), ("Vx", 100)):
+                         "math.max(nx*t + vw, math.min(all, math.max(w + 18, a) + vw))")          # a name that is too long is cut, the number stays on the page
+        for n, idle in (("P", 0), ("Gr", 0), ("S", 0), ("T", 0), ("Z", 1), ("Y", 540), ("W", 100), ("Tk", 1), ("Vw", 1), ("Nw", 1), ("In", 1), ("Np", 1), ("Vx", 100)):
             k[n + str(i)] = f"({C}Bars < {i} - 0.5) and {idle} or {k[n + str(i)]}"
     if packed:
         title_calc(g, k)
@@ -310,7 +308,11 @@ def build(packed=False):
         g.tools["HP_PicM" + s]["inputs"]["Blend"] = E(f"({C}ShowPic > 0.5) and {named} or 0", 1)          # the picture fades in together with the name
         t = g.text("Name" + s, x + 1, 10, TW, TH, "", q("Np"), f"{X0} + {NX}*{q('Tk')}", f"{TH / 2:g} + {MID}*{q('Np')}")
         g.tools[t]["inputs"].update(Width=tw, StyledText=E(f"{C}Name{i}.Value", ""), LineSpacing=V(NAMEGAP))
-        o = g.merge("NameM" + s, x + 2, 10, o, t, Blend=E(named, 1))
+        # the name is cut off at the bar's height and where the number starts
+        edge = f"({q('Vx')} - {q('Tk')}*{q('Vw')} - 12)"
+        cut = g.mask("NameClip" + s, "Rectangle", x, 10, TW, TH, Center=E(f"Point(({X0} + {edge}/2)/{TW}, 0.5)", "{ 0.5, 0.5 }"), Width=E(f"math.max(0, {edge})/{TW}", 1), Height=E(f"{BH}*{q('Z')}/{TH}", .57))
+        g.tools[cut]["inputs"]["MaskWidth"] = tw
+        o = g.merge("NameM" + s, x + 2, 10, o, t, Blend=E(named, 1), EffectMask=L(cut, "Mask"))
         px = f"{q('Tk')}*{C}ValuePx"
         t = g.text("Value" + s, x + 1, 12, TW, TH, "", px, f"{X0} + {q('Vx')}", f"{TH / 2:g} + {MID}*{px}")
         g.tools[t]["inputs"].update(Width=tw, HorizontalLeftCenterRight=V(1), StyledText=E(num(i, f"{C}Value{i}*{q('Gr')}"), ""),

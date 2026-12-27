@@ -399,6 +399,8 @@ def render(tools, vals, output, pictures):
             return np.broadcast_to(a, (h, w, 4)).astype("float32") * mask(h, w)
         if ty == "Crop":
             return src("Input")
+        if ty == "Transform":           # only the left-right flip is drawn
+            return src("Input")[:, ::-1] if num("FlipHoriz") > .5 else src("Input")
         if ty == "Dissolve":
             f = src("Foreground")
             if "expr" in I["Mix"] and num("Mix") < .5:

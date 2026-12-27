@@ -3,12 +3,11 @@ The Group needs the controls Theme, Visibility, BoxW, BoxH, Back, ShowT, Title, 
 """
 from group_lib import E, L, PT, V, fuid, ok, raw
 from gen_graph_panels import H, RGB, W
-from gen_ability_page import MID, WFUN
+from gen_ability_page import MID
 
 CX, PH = 960, 120                    # middle of the box, height of the plate
 clamp = lambda e: f"math.min(1, math.max(0, {e}))"
 smooth = lambda e: f"(function(u) return u*u*(3 - 2*u) end)({clamp(e)})"
-longest = lambda C, s: f"(function() local m = 0.1 for s in string.gmatch({C}{s}.Value, \"[^\" .. string.char(10) .. \"]+\") do m = math.max(m, {WFUN}(s)) end return m end)()"
 
 
 def grad(stops):
@@ -115,11 +114,9 @@ def frame(g, split=False):
     p = g.merge("PlateEdgeM", X, 16, p, metal, EffectMask=L(ps))
     s = g.bg("PlateCol", X - 5, 18, W, H, "Pl")
     p = g.merge("PlateM", X, 18, p, s, EffectMask=L(plate))
-    ts = f"math.min({C}TitlePx, ({PW} - 80)/{longest(C, 'Title')})"
-    g.calc("TitleS", ts)
-    t = g.text("Title", X - 1, 20, W, H, "", f"{C}TitleS", str(CX), f"{top} - 2 + {MID}*{C}TitleS", "Qt", left=False)
+    t = g.text("Title", X - 1, 20, W, H, "", f"{C}TitlePx", str(CX), f"{top} - 2 + {MID}*{C}TitlePx", "Qt", left=False)
     g.tools[t]["inputs"]["StyledText"] = E(f"{C}Title.Value", "")
-    p = g.merge("TitleM", X, 20, p, t, Blend=E(f"{C}Ti", 1), EffectMask=L(plate))      # a long title stays inside while the plate opens
+    p = g.merge("TitleM", X, 20, p, t, Blend=E(f"{C}Ti", 1), EffectMask=L(plate))      # the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
     plate = g.tool("PlateOn", "Dissolve", X, 21, Background=L(g.empty("NoPlate", X - 1, 21)), Foreground=L(p), Mix=E(f"({pw} > 0) and 1 or 0", 1))      # no title: not computed
     o = g.merge("PlateOnM", X, 22, o, plate)
     return o

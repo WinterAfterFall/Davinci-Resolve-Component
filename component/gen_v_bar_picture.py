@@ -86,9 +86,8 @@ def build(packed=False):
     k = {}
     k["X"] = f"{C}LeftMargin - 640*(1 - (1 - math.min(1, {C}Side*1.48))^4)"
     k["BW"] = fn(PITCH, "bw")
-    # one text size for all bars: the widest one still fits its column
-    k["NP"] = fn(PITCH + f"local m, t = 0.1, {LS('Name', chr(34)*2, '.Value')} for j = 1, n do for s in string.gmatch(t[j], \"[^{NL}]+\") do m = math.max(m, {WFUN}(s)) end end ", f"math.max(1, math.min({C}NamePx, 0.95*(bw + {C}BarGap)/m))")
-    k["VS"] = fn(PITCH + f"local m, t = 0.1, {LS('Value')} for j = 1, n do m = math.max(m, {WFUN}({num('t[j]')})) end m = m + {UNIT}*{WFUN}({C}Unit.Value) ", f"math.max(1, math.min({C}ValuePx, 0.95*(bw + {C}BarGap)/m))")
+    # one text size for all bars; the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
+    k["NP"], k["VS"] = f"math.max(1, {C}NamePx)", f"math.max(1, {C}ValuePx)"
     # the foot of the bars leaves room for the name with the most lines; no names = no room
     k["BY"] = fn(NN + f"local m, t = 0, {LS('Name', chr(34)*2, '.Value')} for j = 1, n do if t[j] ~= \"\" then local _, c = string.gsub(t[j], string.char(10), \"\") m = math.max(m, c + 1) end end ",
                  f"{H} - {C}BottomMargin - ((m > 0) and {DOWN} + VP_Calc.NP*(0.75 + {LINE * NAMEGAP:.4f}*(m - 1)) or 0)")
@@ -137,12 +136,14 @@ def build(packed=False):
         m = g.bg("FadeMask" + s, x, 4, tw, 160, Type=fuid("Vertical"), TopLeftAlpha=V(0), BottomLeftAlpha=V(FADE))
         f = g.bg("Fade" + s, x + 1, 4, tw, 160, EffectMask=L(m), **colour)
         o = g.merge("FadeM" + s, x + 2, 4, o, f, E(f"Point(0.5, ({foot} + 80)/{H})", "{ 0.5, 0.183333 }"), Operator=fuid("Atop"))
+        cut = g.mask("TextClip" + s, "Rectangle", x, 8, TW, H, Width=E(f"({q('Wp')} + {C}BarGap)/{TW}", 1), Height=V(2))          # name and number stay inside the bar's own column
+        g.tools[cut]["inputs"]["MaskWidth"] = tw
         # name: first line below the bar, more lines go down
         px = f"{K}NP*{q('Tk')}"
         rows = f"string.len(string.gsub({C}Name{i}.Value, \"[^{NL}]\", \"\"))"
         t = g.text("Name" + s, x + 1, 8, TW, H, "", px, f"{TW / 2:g}", f"{K}BY + {DOWN} + {px}*({.714 - BASE:.4f} + {LINE * NAMEGAP / 2:.4f}*{rows})", left=False)
         g.tools[t]["inputs"].update(Width=tw, StyledText=E(f"{C}Name{i}.Value", ""), LineSpacing=V(NAMEGAP))
-        o = g.merge("NameM" + s, x + 2, 8, o, t, Blend=E(named, 1))
+        o = g.merge("NameM" + s, x + 2, 8, o, t, Blend=E(named, 1), EffectMask=L(cut, "Mask"))
         # value: number and unit are two texts because the unit is smaller, centred as one
         px, now = f"{K}VS*{q('Tk')}", num(f"{C}Value{i}*{q('Gr')}")
         gold = {n + "1": E(f"1 + ({C}Au{b} - 1)*{q('S')}", 1) for n, b in RGB}
@@ -151,7 +152,7 @@ def build(packed=False):
         for r, n, z, txt, at in ((10, "Value", px, now, "0 - (a + b)/2"), (12, "Unit", f"{UNIT}*{px}", f"{C}Unit.Value", "(a - b)/2")):
             t = g.text(n + s, x + 1, r, TW, H, "", z, f"{TW / 2:g} + {px}*{fn(wide, at)}", f"{K}BY - {q('Hp')} - {UP} - {BASE}*{z}")
             g.tools[t]["inputs"].update(Width=tw, StyledText=E(txt, ""), **gold)
-            o = g.merge(n + "M" + s, x + 2, r, o, t, Blend=late)
+            o = g.merge(n + "M" + s, x + 2, r, o, t, Blend=late, EffectMask=L(cut, "Mask"))
         # hard shadow as on the horizontal bars, never larger than there; the finished bar moves up and left on it, M{i} moves the column back
         drop = f"{SHADOW:.5f}*math.min(108, {q('Wp')})"
         sh = g.bg("Shadow" + s, x + 1, 14, tw, H, EffectMask=L(shape, "Mask"))

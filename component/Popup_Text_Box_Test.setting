@@ -363,7 +363,6 @@
 						Ti = Input { Value = 0, Expression = "TitleIn*(function(u) return u*u*(3 - 2*u) end)(math.min(1, math.max(0, (Visibility - 0.3)/0.4)))", },
 						Ci = Input { Value = 0, Expression = "Content*(function(u) return u*u*(3 - 2*u) end)(math.min(1, math.max(0, (Visibility - 0.6667)/0.3333)))", },
 						LCi = Input { Value = 0, Expression = "LContent*(function(u) return u*u*(3 - 2*u) end)(math.min(1, math.max(0, (Visibility - 0.6667)/0.3333)))", },
-						TitleS = Input { Value = 0, Expression = "math.min(PB_Ctrl.TitlePx, (PB_Ctrl.PlateW - 80)/(function() local m = 0.1 for s in string.gmatch(PB_Ctrl.Title.Value, \"[^\" .. string.char(10) .. \"]+\") do m = math.max(m, (function(s) local W, w, i = \"8:IWQk_8>>OQ:=:DQQQQQQQQQQ::QQQIkZYV^PO]`==XPndcUcXOQ_WpXUQ=D=QD@SVLVRBPX;;U;rXUVVGKFXQgQQJCOCQ[VW]^[VTYVWxw]]T]}x]^[]V[[[aaff][ZQ[Y]S]]YZaZZU@#OO#######PPPPX;P>>>OW########T^_ha]][n_]l~\", 0, 1 while i <= string.len(s) do local a = string.byte(s, i) local k = 0 if a < 128 then k = a - 31 i = i + 1 elseif a < 224 then i = i + 2 else k = (string.byte(s, i + 1) - 184)*64 + string.byte(s, i + 2) - 33 i = i + 3 end w = w + ((string.byte(W, k) or 80) - 35)/80 end return w*1.02 end)(s)) end return m end)())", },
 					},
 					ViewInfo = OperatorInfo { Pos = { -660, 0 } },
 					UserControls = ordered() {
@@ -424,7 +423,6 @@
 						Ti = { LINKS_Name = "Ti", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = -1000000, INP_MaxAllowed = 1000000, INP_Integer = false, ICS_ControlPage = "Calc" },
 						Ci = { LINKS_Name = "Ci", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = -1000000, INP_MaxAllowed = 1000000, INP_Integer = false, ICS_ControlPage = "Calc" },
 						LCi = { LINKS_Name = "LCi", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = -1000000, INP_MaxAllowed = 1000000, INP_Integer = false, ICS_ControlPage = "Calc" },
-						TitleS = { LINKS_Name = "TitleS", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = -1000000, INP_MaxAllowed = 1000000, INP_Integer = false, ICS_ControlPage = "Calc" },
 					}
 				},
 				PB_Ground = Background {
@@ -946,9 +944,9 @@
 						StyledText = Input { Value = "", Expression = "PB_Ctrl.Title.Value", },
 						Font = Input { Value = "Open Sans Sukhumvit", },
 						Style = Input { Value = "Bold", },
-						Size = Input { Value = 0.1, Expression = "(PB_Ctrl.TitleS)*1.747/1920", },
+						Size = Input { Value = 0.1, Expression = "(PB_Ctrl.TitlePx)*1.747/1920", },
 						HorizontalLeftCenterRight = Input { Value = 0, },
-						Center = Input { Value = { 0.5, 0.5 }, Expression = "Point((960)/1920, (1080 - (PB_Ctrl.Cy - PB_Ctrl.Bh/2 - 2 + 0.052439453125000035*PB_Ctrl.TitleS))/1080)", },
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "Point((960)/1920, (1080 - (PB_Ctrl.Cy - PB_Ctrl.Bh/2 - 2 + 0.052439453125000035*PB_Ctrl.TitlePx))/1080)", },
 						Red1 = Input { Value = 0, Expression = "PB_Ctrl.QtR", },
 						Green1 = Input { Value = 0, Expression = "PB_Ctrl.QtG", },
 						Blue1 = Input { Value = 0, Expression = "PB_Ctrl.QtB", },

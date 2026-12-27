@@ -1,4 +1,4 @@
-"""Generate Ability_Page.setting: explain one skill beside the game (approved: reference/info-box, design A). Names AP_*.
+"""Generate macros/TextBox/Side Note v1.0.setting: a short extra explanation beside the game (first called Ability Page; approved: reference/info-box, design A). Names AP_*.
 The game springs into a small frame, then the icon circle, the arrow bar and the skill name come in; then the paper, then its text (one block).
   python -X utf8 component/gen_ability_page.py [test DIR]      needs assets/ability_decor.png (python ... decor  draws it again)
 """
@@ -7,12 +7,14 @@ import os
 import sys
 
 from fontTools.ttLib import TTFont
-from group_lib import BASE, E, L, V, combo, checkbox, evaluate, fuid, header, ok, over, raw, render, slider
+from group_lib import BASE, E, L, THEMES, V, combo, checkbox, cost, evaluate, fuid, header, ok, over, raw, render, slider, textbox
 from gen_graph_panels import DX, DY, H, HERE, RGB, W, Group, px
 
-C, TW, TH_, LINES = "AP_Ctrl.", 640, 580, 8       # text tile: x 1280-1920, y 326-906
+C, TW, TH_, LINES = "AP_Ctrl.", 1240, 580, 8       # text tile: 1240 px at the page's edge, y 326-906
+NAME = "../macros/TextBox/Side Note v1.0"
 DECOR = os.path.join(HERE, "assets", "ability_decor.png")
 DEMO = ("", "ท่าไม้ตาย", "กางอาณาเขต [4 เทิร์น]\nลดตอนเริ่มเทิร์น Astra\n\nศัตรูเปราะบาง [+32%]")
+BLANK = ("", "Title", "Text 1\n[Text 2]")          # what the macro starts with
 
 tt = TTFont(os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Windows\Fonts\OpenSansSukhumvit-Bold.ttf"))
 _c, _m, _u, _o = tt.getBestCmap(), tt["hmtx"], tt["head"].unitsPerEm, tt["OS/2"]
@@ -42,21 +44,36 @@ def poly(points, w, h):
 
 def build():
     g = Group("AP_")
-    who, title, body = DEMO
-    g.control("HdrMain", header("Ability Page", 3), "Controls")
-    from group_lib import THEMES
+    who, title, body = BLANK
+    g.control("HdrMain", header("Side Note", 5), "Controls")
     g.control("Theme", combo("Theme", [t[0] for t in THEMES]), "Controls")
+    g.control("Side", combo("Panel Side", ["Right", "Left"]), "Controls")
     g.control("Open", slider("Open (key 0 > 1)", 1, 0, 1), "Controls")
-    g.control("Body", slider("Content (key 0 > 1)", 1, 0, 1), "Controls")
+    g.control("Body", slider("Content (key only to delay)", 1, 0, 1), "Controls")
+    g.font("Controls", -6, 2)
     g.control("HdrBack", header("Game", 1), "Controls")
     g.control("Shrink", checkbox("Shrink Game into Frame", 1), "Controls")
     g.control("HdrIcon", header("Icon", 2), "Controls")
     g.control("Icon", checkbox("Show Icon", 1), "Controls")
     g.control("IconZoom", slider("Icon Size", 1, .3, 2, amin=.01, amax=20), "Controls")
-    g.control("HdrHead", header("Skill", 2), "Text")
-    g.pub += [("AP_InWho", "StyledText", "Text", "Character (empty = no tag)", None), ("AP_InTitle", "StyledText", "Text", "Skill Name", None)]
+    g.control("HdrTag", header("Arrow and Circle (pixels)", 5), "Controls")
+    # Auto Size (user, 2026-12-27): the logo sets the arrow's height and the title's size, the title sets the arrow's length; the sliders by hand are hidden meanwhile
+    hid = lambda s: dict(s, IC_Visible=False)
+    g.control("Auto", checkbox("Auto Size", 1), "Controls")
+    g.control("LogoPx", slider("Logo Size", 105, 40, 250, amin=11, amax=310), "Controls")
+    g.control("ArrowL", hid(slider("Arrow Length", 348, 150, 900, amin=60, amax=990)), "Controls")
+    g.control("ArrowH", hid(slider("Arrow Height", 84, 40, 200, amin=10, amax=300)), "Controls")
+    g.control("CircPx", hid(slider("Circle Size", 105, 30, 250, amin=11, amax=310)), "Controls")
+    g.control("HdrLen", header("Length (pixels)", 2), "Controls")
+    g.control("PaperL", slider("Content Box Length", 630, 300, 1200, amin=200, amax=1200), "Controls")
+    g.control("TabL", hid(slider("White Tag Length", 316, 100, 900, amin=60, amax=990)), "Controls")
+    g.control("HdrHead", header("Title", 4), "Text")
+    g.control("Who", textbox("Character (empty = no tag)", who, 1), "Text")
+    g.control("WhoPx", slider("Character Size", 36, 10, 100, amin=1, amax=500), "Text")
+    g.control("Title", textbox("Title", title, 1), "Text")
+    g.control("TitlePx", hid(slider("Title Size", 43, 10, 120, amin=1, amax=500)), "Text")
     g.control("HdrBody", header("Content ( [ ] = colour )", 1), "Text")
-    g.pub.append(("AP_InBody", "StyledText", "Text", "Content", None))
+    g.control("Text", textbox("Content", body, 8), "Text")
     gold = lambda a, b: lambda h, c, l, n: a if n == "Gold" else b(h, c, l)
     g.theme(Pp=lambda h, c, l, n: (.955, .014, h), Dk=lambda h, c, l, n: (.24, min(c * .7, .07), h), Nm=gold((.51, .105, 72), lambda h, c, l: (.47, c * 1.25, h)),
             Dp=lambda h, c, l, n: (.42, c * 1.12, h), Ol=gold((.87, .085, 86), lambda h, c, l: (1, 0, 0)),
@@ -66,40 +83,53 @@ def build():
     def smooth(name, e):
         g.calc(name + "u", clamp(e))
         g.calc(name, f"{name}u*{name}u*(3 - 2*{name}u)")
-    cub = lambda e: f"1 - (1 - {clamp(e)})^3"
-    back = lambda u: f"1 + 2.2*({u} - 1)^3 + 1.2*({u} - 1)^2"          # goes about 6% too far, then settles
-    cub = lambda e: f"1 - (1 - {clamp(e)})^3"
-    # Open 0 > 1, in frames of 75: game 0-32, circle with the right piece of the bar 30-46, arrow 43-61, skill name 49-63 (starts when the arrow is 70% of the way in)
-    g.calc("Qu", clamp("Open*75/32"))
-    g.calc("Q", f"({back('Qu')})*Shrink")
-    g.calc("Cu", clamp("(Open*75 - 30)/16"))
-    g.calc("Circ", back("Cu"))
-    # Content 0 > 1, in frames of 50: paper 0-28, text 9-33 (starts when the paper is 70% of the way in).  When only Open goes back to 0 the paper leaves first
-    g.calc("BodyE", "math.min(Body, " + clamp("(Open - 0.7)/0.3") + "*0.68)")     # 0.68: the text is complete there
-    g.calc("Wide", cub("BodyE*50/28"))
-    smooth("TextIn", "(BodyE*50 - 9.3)/24")
+    # every move eases in and out, nothing goes too far and springs back (user, 2026-12-27)
+    # Open 0 > 1 brings in everything, in frames of 75, 45 for each part (user, 2026-12-27): game 0-45, heading 12-57 (circle with the right piece of the bar 12-30, arrow 26-46, title 38-57), late enough for the arrow not to meet the game and the content 30-75
+    smooth("Zoom", "Open*75/45")
+    g.calc("Q", "Zoom*Shrink")
+    smooth("Circ", "(Open*75 - 12)/18")
+    # Content stays 1, or is keyed 0 > 1 to bring the paper in later, in frames of 45: paper 0-33, text 21-45 (starts when the paper is 70% of the way in).  When Open goes back to 0 the paper leaves first
+    g.calc("BodyE", "math.min(Body, " + clamp("(Open*75 - 30)/45") + ")")
+    smooth("Wide", "BodyE*45/33")
+    smooth("TextIn", "(BodyE*45 - 21)/24")
+    # Panel Side: everything but the letters and the icon is mirrored; Dir = 1 when things come in from the right, -1 from the left
+    g.calc("Lf", "(Side > 0.5) and 1 or 0")
+    g.calc("Dir", "1 - 2*Lf")
+    flip = lambda name, col, row, src: g.tool(name, "Transform", col, row, Input=L(src), FlipHoriz=E(f"{C}Lf", 0))
+    side = lambda right, left: f"({right} + {left - right}*{C}Lf)"          # a place on the page for either side
     # AP_Ctrl reads no text, AP_Size reads the typed texts, AP_Measure the drawn lines: this order keeps the expressions free of loops
     M, Z = "AP_Measure.", "AP_Size."
-    g.calc("PX0", "630*(1 - Wide)")
+    g.calc("PX0", "PaperL*(1 - Wide)")
 
-    # ---- texts as typed (not drawn); everything else reads them
-    for j, (n, s) in enumerate([("InWho", who), ("InTitle", title), ("InBody", body)]):
-        g.tool(n, "TextPlus", -6, 2 + j, Width=V(64), Height=V(64), UseFrameFormatSettings=V(0), StyledText=V(s), Font=V("Open Sans Sukhumvit"), Style=V("Bold"))
-    s = "AP_InBody.StyledText.Value"
+    s = C + "Text.Value"
     meas, sizes = {}, {}
-    # paper height: 1 line = 140, 62 per line; empty lines at the end do not count
+    # title and name tag keep the size the user sets, what does not fit is cut off; only the content is made smaller to fit its box (user, 2026-12-27)
+    TS, X0 = M + "TS", M + "X0"
+    # box height: 1 line = 140, 62 per line; empty lines at the end do not count
     sizes["N"] = E(f'math.min({LINES}, 1 + string.len((string.gsub(string.gsub({s}, "%s+$", ""), "[^%c]", ""))))', 1)
     sizes["PH"] = E("78 + 62*N", 326)
-    fs = lambda n, size, room: f"math.min({size}, {room}/math.max(0.1, {n}))"
-    meas["TitleW"] = E(f"{WFUN}(AP_InTitle.StyledText.Value)", 4)
-    meas["WhoW"] = E(f"{WFUN}(AP_InWho.StyledText.Value)", 4)
-    meas["WhoOn"] = E("(string.len(AP_InWho.StyledText.Value) > 0) and 1 or 0")
-    meas["IconOn"] = E(f"({C}Icon > 0.5 and TitleW*43 <= 216) and 1 or 0", 1)     # a long name takes the icon's place
+    meas["WhoOn"] = E(f"(string.len({C}Who.Value) > 0) and 1 or 0")
+    meas["IconOn"] = E(f"({C}Icon > 0.5) and 1 or 0", 1)
+    # sizes in use. Auto: arrow 0.8 x the logo, title 0.512 x the arrow, the circle a little smaller than the arrow under a white tag; Cr = its centre, from the edge of the page
+    auto = f"({C}Auto > 0.5)"
+    meas["Cd"] = E(f"{auto} and {C}LogoPx*(1 - 0.238*WhoOn) or {C}CircPx", 105)
+    meas["AH"] = E(f"{auto} and 0.8*{C}LogoPx or {C}ArrowH", 84)
+    meas["TP"] = E(f"{auto} and {43 / 84:.6f}*AH or {C}TitlePx", 43)
+    meas["Cr"] = E("math.max(58, 5.5 + Cd/2)", 58)
+    meas["Left"] = E("(IconOn > 0) and Cr + Cd/2 or 0", 110.5)          # what is left of the arrow for the title starts here, from the edge
+    meas["AL"] = E(f"{auto} and math.min(990, Left + TP*{WFUN}({C}Title.Value) + 0.588*AH) or {C}ArrowL", 348)          # room beside the letters as in the design
+    # white tag: its height follows its letters, in Auto its length too
+    meas["WH"] = E(f"{50 / 36:.6f}*{C}WhoPx", 50)
+    meas["WL"] = E(f"{auto} and math.min(990, {C}WhoPx*({WFUN}({C}Who.Value) + 1.7222)) or {C}TabL", 100)
     # when there is no circle, the bar and the name do not wait for it
     meas["Late"] = E("(IconOn > 0) and 0 or 14")
-    meas["BarIn"] = E(cub(f"({C}Open*75 - 43 + Late)/18"), 1)
-    meas["NameU"] = E(clamp(f"({C}Open*75 - 49 + Late)/14"), 1)
+    meas["BarU"] = E(clamp(f"({C}Open*75 - 26 + Late)/20"), 1)
+    meas["BarIn"] = E("BarU*BarU*(3 - 2*BarU)", 1)
+    meas["NameU"] = E(clamp(f"({C}Open*75 - 38 + Late)/19"), 1)
     meas["NameIn"] = E("NameU*NameU*(3 - 2*NameU)", 1)
+    # letters: 43 px, smaller only when the longest line would run out of the box; they start beside the faded end, on the left side 48 px from the page's edge
+    meas["TS"] = E(f'math.min(43, ({C}PaperL - 160)/(function() local m = 0.1 for q in string.gmatch((string.gsub({s}, "[%[%]]", "")), "[^" .. string.char(10) .. "]+") do m = math.max(m, {WFUN}(q)) end return m end)())', 43)
+    meas["X0"] = E(f"({C}Lf > 0) and 48 or {TW + 134} - {C}PaperL", 744)
     for k in "L":
         for i in range(LINES):
             line = f"AP_{k}{i + 1}Raw.StyledText.Value"
@@ -119,24 +149,29 @@ def build():
     a = g.merge("StripeLowM", 2, 2, a, g.bg("StripeLow", 1, 2, W, H, "Gc", EffectMask=L(m3, "Mask")), Blend=V(.4))
     d = g.tool("Decor", "Loader", 1, 3)
     g.tools[d]["file"] = DECOR
-    ground = g.merge("DecorM", 2, 3, a, d)
+    none = g.empty("Nothing", 1, 5)
+    gate = lambda name, col, row, on, cond, off=none: g.tool(name, "Dissolve", col, row, Background=L(off), Foreground=L(on), Mix=E(f"({cond}) and 1 or 0", 1))
+    ground = gate("GroundOn", 2, 5, flip("GroundFlip", 2, 4, g.merge("DecorM", 2, 3, a, d)), f"{C}Q > 0")          # full screen game: nothing of the page behind it
     # ================= game in its frame: full screen -> x 48, y 118, 1500 wide
     q = C + "Q"
-    gx, gy, gw = f"(48*{q})", f"(118*{q})", f"(1920 - 420*{q})"
+    gx, gy, gw = f"({side(48, 372)}*{q})", f"(118*{q})", f"(1920 - 420*{q})"
     def box(name, col, row, grow, dx=0, dy=0, r=20):
         return g.mask(name, "Rectangle", col, row, W, H, Center=E(f"Point(({gx} + {gw}/2 + {dx}*{q})/{W}, 1 - ({gy} + {gw}*0.28125 + {dy}*{q})/{H})", "{ 0.5, 0.5 }"),
                       Width=E(f"({gw} + {2 * grow}*{q})/{W}", 1), Height=E(f"({gw}*0.5625 + {2 * grow}*{q})/{H}", 1), CornerRadius=E(f"{2 * (r + grow)}*{q}/({gw}*0.5625 + {2 * grow})"))
     a = g.empty("FrameCanvas", 6, 0)
-    a = g.merge("FrameShadeM", 6, 1, a, g.bg("FrameShade", 5, 1, W, H, "Sh", EffectMask=L(box("FrameShadeMask", 4, 1, 0, 12, 14), "Mask")), Blend=E(f"({q} > 0) and 1 or 0", 1))
-    a = g.merge("BorderM", 6, 2, a, g.bg("Border", 5, 2, W, H, "Ol", EffectMask=L(box("BorderMask", 4, 2, 5), "Mask")), Blend=E(f"({q} > 0) and 1 or 0", 1))
+    a = g.merge("FrameShadeM", 6, 1, a, g.bg("FrameShade", 5, 1, W, H, "Sh", EffectMask=L(box("FrameShadeMask", 4, 1, 0, 12, 14), "Mask")))
+    a = g.merge("BorderM", 6, 2, a, g.bg("Border", 5, 2, W, H, "Ol", EffectMask=L(box("BorderMask", 4, 2, 5), "Mask")))
+    a = gate("FrameOn", 6, 3, a, f"{q} > 0", "AP_FrameCanvas")
     slot = g.tool("Game", "Dissolve", 5, 4, Background=L(g.empty("NoGame", 4, 4)), Mix=V(1))
     frame = g.merge("GameM", 6, 4, a, slot, E(f"Point(({gx} + {gw}/2)/{W}, 1 - ({gy} + {gw}*0.28125)/{H})", "{ 0.5, 0.5 }"),
                     Size=E(f"{gw}/Foreground.Width", 1), EffectMask=L(box("GameMask", 5, 3, 0), "Mask"))
     # ================= paper: comes out of the right edge, its left side fades
-    ph = E(f"{Z}PH", 320)
-    fade = g.bg("PaperFade", 8, 10, 630, ph, Type=fuid("Gradient"), Start=V("{ 0, 0.5 }"), End=V("{ 1, 0.5 }"),
-                Gradient=raw("Gradient { Colors = { [0] = { 0, 0, 0, 0 }, [0.1746] = { 1, 1, 1, 0.98 }, [1] = { 1, 1, 1, 1 } } }"))
-    paper = g.bg("Paper", 9, 10, 630, ph, "Pp", EffectMask=L(fade))
+    ph = E(f"{Z}PH + {M}AH/4", 347)          # its top edge lies a quarter of the arrow's height behind the arrow (user, 2026-12-27)
+    pl = E(f"{C}PaperL", 630)
+    fade = g.bg("PaperFade", 8, 10, pl, ph, Type=fuid("Gradient"), Start=V("{ 0, 0.5 }"), End=E(f"Point(110/{C}PaperL, 0.5)", "{ 0.1746, 0.5 }"),
+                Gradient=raw("Gradient { Colors = { [0] = { 0, 0, 0, 0 }, [1] = { 1, 1, 1, 1 } } }"))
+    g.tools[fade]["Colour"] = True
+    paper = g.bg("Paper", 9, 10, pl, ph, "Pp", EffectMask=L(fade))
     # ================= text: one block, one node per line (keeps the Thai line spacing and the coloured words exact)
     t = g.empty("LineTile", 12, 0, TW, TH_)
     marks = None
@@ -144,35 +179,41 @@ def build():
         k = f"L{i + 1}"
         pat = "^" + "[^%c]*%c" * i + "([^%c]*)%c"
         g.tool(k + "Raw", "TextPlus", -5, 2 + i, Width=V(64), Height=V(64), UseFrameFormatSettings=V(0),
-               StyledText=E(f'string.match(AP_InBody.StyledText.Value .. string.char(10), "{pat}") or ""', ""), Font=V("Open Sans Sukhumvit"), Style=V("Bold"))
-        n = g.text(k, 11, 1 + i, TW, TH_, "", "43", "144", f"{42 + 62 * i + 31 + MID * 43:.3f}")
+               StyledText=E(f'string.match({C}Text.Value .. string.char(10), "{pat}") or ""', ""), Font=E("AP_Font.Font", "Open Sans Sukhumvit"), Style=E("AP_Font.Style", "Bold"))
+        n = g.text(k, 11, 1 + i, TW, TH_, "", TS, X0, f"{42 + 62 * i + 31} + {MID:.6f}*{TS}")
         g.tools[n]["inputs"]["StyledText"] = E(f'(string.gsub(AP_{k}Raw.StyledText.Value, "[%[%]]", ""))', "")
         t = g.merge(k + "M", 12, 1 + i, t, n)
-        hw = f"({M}{k}W*43 + 10)"
+        hw = f"({M}{k}W*{TS} + 10)"
         marks = g.mask(k + "Mark", "Rectangle", 11, 9 + i, TW, TH_, Width=E(f"({M}{k}W > 0) and {hw}/{TW} or 0"), Height=V(62 / TH_),
-                       Center=E(f"Point(({M}{k}W > 0) and (139 + {M}{k}X*43 + {hw}/2)/{TW} or -2, {1 - (42 + 62 * i + 31) / TH_:.7f})", "{ 0.5, 0.5 }"),
+                       Center=E(f"Point(({M}{k}W > 0) and ({X0} - 5 + {M}{k}X*{TS} + {hw}/2)/{TW} or -2, {1 - (42 + 62 * i + 31) / TH_:.7f})", "{ 0.5, 0.5 }"),
                        **(dict(EffectMask=L(marks, "Mask")) if marks else {}))
     # ink: the dark colour with the marked parts in the theme colour, cut out by the letters
     ink = g.merge("InkM", 13, 16, g.bg("Ink", 12, 15, TW, TH_, "Dk"), g.bg("InkColour", 12, 16, TW, TH_, "Nm", EffectMask=L(marks, "Mask")))
     text = g.merge("TextM", 14, 16, g.empty("TextTile", 14, 15, TW, TH_), ink, EffectMask=L(t))
-    # ================= skill tag; tile x 1280-1920, y 120-480
-    T, B = 640, 360
-    sh = lambda p: [(x - 1280, y - 120) for x, y in p]
-    bar = lambda o: sh([(1602 - .464 * o, 242 - o), (1925, 242 - o), (1925, 326 + o), (1602 - .464 * o, 326 + o), (1572 - 1.225 * o, 284)])
+    # ================= title tag; tile: 1000 x 560 at the page's edge, its bottom at y 480. Distances "from the edge" are mirrored by Dir
+    T, B, low = 1000, 560, 406                                  # low: the arrow stands on the paper's top edge
+    at = lambda d: f"({T // 2} + {C}Dir*({T // 2} - ({d})))"
+    mid = f"({low} - {M}AH/2)"
+    def arrow(name, col, row, o, dy=0, **kw):
+        """the arrow, o px bigger on every side: the point is the origin, the straight part runs out of the tile"""
+        return pm(name, col, row, [(T / 2, B / 2), (T / 2 + 30, B / 2 - 42), (T / 2 + 2400, B / 2 - 42), (T / 2 + 2400, B / 2 + 42), (T / 2 + 30, B / 2 + 42)], T, B,
+                  Size=E(f"({M}AH + {2 * o})/84", 1), Center=E(f"Point(({T} - {M}AL - {1.2288 * o:.4f})/{T}, 1 - ({mid} + {dy})/{B})", "{ 0.652, 0.35 }"), **kw)
     a = g.empty("BarTile", 18, 0, T, B)
-    # name tag: only when a character is typed; it reaches the right edge, so the icon circle then shrinks to stay inside the bar
+    # name tag: only when a character is typed; it reaches the edge of the page
     named = E(f"{M}WhoOn")
-    a = g.merge("TabM", 18, 1, a, g.bg("Tab", 17, 1, T, B, TopLeftRed=V(1), TopLeftGreen=V(1), TopLeftBlue=V(1), EffectMask=L(pm("TabMask", 16, 1, sh([(1624, 192), (1925, 192), (1925, 242), (1624, 242), (1604, 217)]), T, B), "Mask")), Blend=named)
-    a = g.merge("BarShadeM", 18, 2, a, g.bg("BarShade", 17, 2, T, B, EffectMask=L(pm("BarShadeMask", 16, 2, [(x, y + 8) for x, y in bar(0)], T, B, SoftEdge=V(13 / T)), "Mask")), Blend=V(.5))
-    a = g.merge("BarLineM", 18, 3, a, g.bg("BarLine", 17, 3, T, B, "Ol", EffectMask=L(pm("BarLineMask", 16, 3, bar(2.5), T, B), "Mask")))
-    a = g.merge("BarM", 18, 4, a, g.bg("Bar", 17, 4, T, B, "Dp", EffectMask=L(pm("BarMask", 16, 4, bar(-2.5), T, B), "Mask")))
-    bar_tile = a
+    tab = pm("TabMask", 16, 1, [(T / 2, B / 2), (T / 2 + 20, B / 2 - 25), (T / 2 + 2400, B / 2 - 25), (T / 2 + 2400, B / 2 + 25), (T / 2 + 20, B / 2 + 25)], T, B, Size=E(f"{M}WH/50", 1),
+             Center=E(f"Point(({T} - {M}WL)/{T}, 1 - ({low} - {M}AH - {M}WH/2)/{B})", "{ 0.684, 0.47 }"))
+    a = g.merge("TabM", 18, 1, a, g.bg("Tab", 17, 1, T, B, TopLeftRed=V(1), TopLeftGreen=V(1), TopLeftBlue=V(1), EffectMask=L(tab, "Mask")), Blend=named)
+    a = g.merge("BarShadeM", 18, 2, a, g.bg("BarShade", 17, 2, T, B, EffectMask=L(arrow("BarShadeMask", 16, 2, 0, 8, SoftEdge=V(13 / T)), "Mask")), Blend=V(.5))
+    a = g.merge("BarLineM", 18, 3, a, g.bg("BarLine", 17, 3, T, B, "Ol", EffectMask=L(arrow("BarLineMask", 16, 3, 2.5), "Mask")))
+    a = g.merge("BarM", 18, 4, a, g.bg("Bar", 17, 4, T, B, "Dp", EffectMask=L(arrow("BarMask", 16, 4, -2.5), "Mask")))
+    bar_tile = flip("BarFlip", 19, 4, a)
     # the icon circle on its own tile, so it can come in alone
-    K = 128
-    ring = lambda name, r, d, small: g.mask(name, "Ellipse", 19, r, K, K, Width=E(f"({d} - {d - small}*{M}WhoOn)/{K}", d / K), Height=E(f"({d} - {d - small}*{M}WhoOn)/{K}", d / K))
+    K = 320
+    ring = lambda name, r, less: g.mask(name, "Ellipse", 19, r, K, K, Width=E(f"({M}Cd - {less})/{K}", .3), Height=E(f"({M}Cd - {less})/{K}", .3))
     a = g.empty("CircleTile", 21, 5, K, K)
-    a = g.merge("RingM", 21, 6, a, g.bg("Ring", 20, 6, K, K, "Ol", EffectMask=L(ring("RingMask", 6, 105, 80), "Mask")))
-    a = g.merge("DiscM", 21, 7, a, g.bg("Disc", 20, 7, K, K, "Dp", EffectMask=L(ring("DiscMask", 7, 95, 71), "Mask")))
+    a = g.merge("RingM", 21, 6, a, g.bg("Ring", 20, 6, K, K, "Ol", EffectMask=L(ring("RingMask", 6, 0), "Mask")))
+    a = g.merge("DiscM", 21, 7, a, g.bg("Disc", 20, 7, K, K, "Dp", EffectMask=L(ring("DiscMask", 7, 10), "Mask")))
     star = []                                                   # four points, curved sides
     corner = [(0, -1), (1, 0), (0, 1), (-1, 0)]
     for i in range(4):
@@ -180,47 +221,63 @@ def build():
         star += [(128 + 126 * ((1 - t) ** 2 * x0 + t * t * x1), 128 + 126 * ((1 - t) ** 2 * y0 + t * t * y1)) for t in [j / 12 for j in range(12)]]
     s = g.bg("Star", 19, 9, 256, 256, "Ol", EffectMask=L(pm("StarMask", 18, 9, star, 256, 256), "Mask"))
     icon = g.tool("Icon", "Dissolve", 20, 9, Background=L(s), Mix=V(1))
-    circle = g.merge("IconM", 21, 9, a, icon, .5, .5, Size=E(f"(63 - 16*{M}WhoOn)*{C}IconZoom/Foreground.Width", .246))
-    # the circle comes in with the bar piece to its right, then the arrow end grows out to the left, then the letters
-    # 285: the arrow's point is hidden behind the circle (230: around the small circle); without a circle the whole bar slides in
-    shift = f"(400 - {M}IconOn*(115 + 55*{M}WhoOn))*(1 - {M}BarIn) + 130*{M}IconOn*(1 - {C}Circ)"
-    ride = E(f"Point(0.5 + ({shift})/{T}, 0.5)", "{ 0.5, 0.5 }")        # the letters travel with the bar, behind the circle
+    circle = g.merge("IconM", 21, 9, a, icon, .5, .5, Size=E(f"0.6*{M}Cd*{C}IconZoom/Foreground.Width", .246), EffectMask=L("AP_DiscMask", "Mask"))       # never outside the ring
+    # the circle comes in with the bar piece beside it, then the arrow end grows out of it, then the letters
+    # at first the arrow's point is hidden behind the circle, or stands round it when the circle is not higher than the arrow; without a circle the whole bar slides in
+    away = f"{M}Cr + {M}Cd/2 + 19.5"                             # how far the circle travels
+    shift = f"(({M}IconOn > 0) and {M}AL - {M}Cr - 5 - (({M}Cd < 1.1*{M}AH) and 55 or 0) or {M}AL + 52)*(1 - {M}BarIn) + ({away})*{M}IconOn*(1 - {C}Circ)"
+    ride = E(f"Point(0.5 + {C}Dir*({shift})/{T}, 0.5)", "{ 0.5, 0.5 }")        # the letters travel with the bar, behind the circle
+    # letters are cut off where the arrow or the tag ends; the cut travels with them
+    clip = lambda name, col, row, a, b: g.mask(name, "Rectangle", col, row, T, B, Center=E(f"Point({at(f'(({a}) + ({b}))/2 - ({shift})')}/{T}, 0.5)", "{ 0.5, 0.5 }"), Width=E(f"math.max(0, ({b}) - ({a}))/{T}", 1), Height=V(2))
     a = g.empty("HeadTile", 23, 0, T, B)
-    a = g.merge("BarsM", 23, 4, a, bar_tile, ride, Blend=E(f"({M}BarIn > 0 or ({M}IconOn > 0 and {C}Cu > 0)) and 1 or 0", 1))
-    room = f"(({M}IconOn > 0) and 216 or 300)"
-    t = g.text("Title", 22, 5, T, B, "", fs(M + "TitleW", 43, room), f"(({M}IconOn > 0) and 420 or 472)", f"162 + {MID}*{fs(M + 'TitleW', 43, room)}", left=False)
-    g.tools[t]["inputs"]["StyledText"] = E("AP_InTitle.StyledText.Value", "")
-    a = g.merge("TitleM", 23, 5, a, t, ride, Blend=E(f"{M}NameIn", 1))
-    t = g.text("Who", 22, 6, T, B, "", fs(M + "WhoW", 36, "270"), "482", f"96 + {MID}*{fs(M + 'WhoW', 36, '270')}", "Dk", left=False)
-    g.tools[t]["inputs"]["StyledText"] = E("AP_InWho.StyledText.Value", "")
-    a = g.merge("WhoM", 23, 6, a, t, ride, Blend=E(f"{M}WhoOn*{M}NameIn"))
-    head = g.merge("CircleM", 23, 9, a, circle, E(f"Point(({582} + 130*(1 - {C}Circ))/{T}, {1 - 164 / B:.7f})", f"{{ {582 / T:.6f}, {1 - 164 / B:.6f} }}"), Blend=E(f"({C}Cu > 0) and {M}IconOn or 0", 1))
+    a = g.merge("BarsM", 23, 4, a, bar_tile, ride, Blend=E(f"({M}BarIn > 0 or ({M}IconOn > 0 and {C}Circu > 0)) and 1 or 0", 1))
+    t = g.text("Title", 22, 5, T, B, "", M + "TP", at(f"({M}AL - 0.2*{M}AH + {M}Left)/2"), f"{mid} - 2 + {MID}*{M}TP", left=False)
+    g.tools[t]["inputs"]["StyledText"] = E(f"{C}Title.Value", "")
+    a = g.merge("TitleM", 23, 5, a, t, ride, Blend=E(f"{M}NameIn", 1), EffectMask=L(clip("TitleClip", 22, 4, f"{M}Left", f"{M}AL - 0.2*{M}AH"), "Mask"))
+    t = g.text("Who", 22, 7, T, B, "", C + "WhoPx", at(f"{M}WL/2 - 0.08*{C}WhoPx"), f"{low} - {M}AH - {M}WH/2 - 1 + {MID}*{C}WhoPx", "Dk", left=False)
+    g.tools[t]["inputs"]["StyledText"] = E(f"{C}Who.Value", "")
+    a = g.merge("WhoM", 23, 7, a, t, ride, Blend=E(f"{M}WhoOn*{M}NameIn"), EffectMask=L(clip("WhoClip", 22, 6, "0", f"{M}WL - 0.28*{M}WH"), "Mask"))
+    head = g.merge("CircleM", 23, 9, a, circle, E(f"Point({at(f'{M}Cr - ({away})*(1 - {C}Circ)')}/{T}, 1 - {mid}/{B})", "{ 0.942, 0.35 }"), Blend=E(f"({C}Circu > 0) and {M}IconOn or 0", 1))
     # ================= main line
     R = 18
     o = g.merge("M1", 6, R, ground, frame)
-    o = g.merge("M2", 9, R, o, paper, E(f"Point(({1920 - 315} + {C}PX0)/{W}, 1 - (326 + {Z}PH/2)/{H})", "{ 0.8359375, 0.55 }"), Blend=E(f"({C}Wide > 0) and 1 or 0", 1))
-    o = g.merge("M3", 14, R, o, text, E(f"Point((1600 + {C}PX0)/{W}, {1 - (326 + TH_ / 2) / H:.7f})", f"{{ {1600 / W:.7f}, {1 - (326 + TH_ / 2) / H:.7f} }}"), Blend=E(f"{C}TextIn", 1))
-    o = g.merge("M4", 23, R, o, head, 1600 / W, 1 - 300 / H)
+    paper = gate("PaperOn", 9, 12, flip("PaperFlip", 9, 11, paper), f"{C}Wide > 0")
+    text = gate("TextOn", 14, 17, text, f"{C}TextIn > 0")
+    head = gate("HeadOn", 23, 11, head, f"{M}BarIn > 0 or {C}Circu > 0")
+    o = g.merge("M2", 9, R, o, paper, E(f"Point(({W // 2} + {C}Dir*({W // 2} - {C}PaperL/2 + {C}PX0))/{W}, 1 - (326 + {Z}PH/2 - {M}AH/8)/{H})", "{ 0.8359375, 0.55 }"))
+    o = g.merge("M3", 14, R, o, text, E(f"Point(({side(W - TW // 2, TW // 2)} + {C}Dir*{C}PX0)/{W}, {1 - (326 + TH_ / 2) / H:.7f})", f"{{ {1 - TW / 2 / W:.7f}, {1 - (326 + TH_ / 2) / H:.7f} }}"), Blend=E(f"{C}TextIn", 1))
+    o = g.merge("M4", 23, R, o, head, E(f"Point({side(W - T // 2, T // 2)}/{W}, {1 - 200 / H:.7f})", f"{{ {1 - T / 2 / W:.7f}, {1 - 200 / H:.7f} }}"))
     from group_lib import slider as sl
     for n, row, d in (("AP_Size", 0, sizes), ("AP_Measure", 2, meas)):
         g.tools[n] = dict(type="RectangleMask", pos=(-4 * DX, row * DY), inputs=dict(MaskWidth=V(64), MaskHeight=V(64), PixelAspect=raw("{ 1, 1 }"), UseFrameFormatSettings=V(0), **d),
                           controls={k: sl(k, 0, 0, 640, page="Calc", amin=-1e6, amax=1e6) for k in d})
-    return g.done("Ability_Page.setting", "Ability_Page", [("AP_Game", "Foreground", "Game"), ("AP_Icon", "Foreground", "Icon")], o)
+    # hide and show the sliders when Auto Size is clicked; it has to be set on the Group's own inputs, numbered in the order of g.pub (see show_picture in gen_h_bar_picture)
+    at_ = {c: k for k, (_, c, *_) in enumerate(g.pub, 1)}
+    g.ctl["Auto"]["INPS_ExecuteOnChange"] = (f"local g = tool.ParentTool if g then local a = tool.Auto[comp.CurrentTime] > 0.5 g.Input{at_['LogoPx']}:SetAttrs({{INPB_IC_Visible = a}}) "
+                                             f"for _, k in ipairs({{{', '.join(str(at_[c]) for c in ('ArrowL', 'ArrowH', 'CircPx', 'TabL', 'TitlePx'))}}}) do g['Input' .. k]:SetAttrs({{INPB_IC_Visible = not a}}) end end")
+    once = ("AP_Ctrl", "AP_Size", "AP_Measure")
+    cost(g.tools, "AP_Ctrl", once)
+    return g.done(NAME + ".setting", "Side_Note_v1", [("AP_Game", "Foreground", "Game"), ("AP_Icon", "Foreground", "Icon")], o, once=once)
 
 
 GAME = os.path.abspath(os.path.join(HERE, "..", "..", "style-research", "info-box", "final-A", "source", "gf", "g95.png"))
-KEYS = {"Open": [(0, 0), (75, 1), (255, 1), (299, 0)], "Body": [(0, 0), (75, 0), (125, 1)]}
+KEYS = {"Open": [(0, 0), (75, 1), (244, 1), (299, 0)]}
 
 
 def page(g):
     """the Group with a still of a game, a demo animation at 60 fps (300 frames)"""
     import re
     from group_lib import loader_text
-    s = open(os.path.join(HERE, "Ability_Page.setting"), encoding="utf-8").read()
-    s = s[s.index("\t\tAbility_Page = GroupOperator"):s.rindex("\n\t},")].rstrip()
+    s = open(os.path.join(HERE, NAME + ".setting"), encoding="utf-8").read()
+    s = s[s.index("\t\tSide_Note_v1 = GroupOperator"):s.rindex("\n\t},")].rstrip()
     a = "\t\t\t\tAP_Game = Dissolve {\n\t\t\t\t\tCtrlWZoom = false,\n\t\t\t\t\tNameSet = true,\n\t\t\t\t\tInputs = {\n"
     assert s.count(a) == 1
     s = s.replace(a, a + '\t\t\t\t\t\tForeground = Input { SourceOp = "Pic_Game", Source = "Output", },\n')
+    import json
+    for key, v in zip(("Who", "Title", "Text"), DEMO):
+        i = s.index("\t\t\t\tAP_Ctrl = ")
+        q, k = re.subn(rf'(\t\t\t\t\t\t{key} = Input \{{ Value = )"(?:[^"\\]|\\.)*"', lambda m: m[1] + json.dumps(v, ensure_ascii=False), s[i:], count=1); assert k == 1, key
+        s = s[:i] + q
     for key, ks in KEYS.items():
         s, k = re.subn(rf"(\t\t\t\t\t\t{key} = Input \{{) Value = [-\d.]+, \}}", rf'\g<1> SourceOp = "AP_{key}Keys", Source = "Value", }}', s, count=1)
         assert k == 1, key
@@ -234,11 +291,11 @@ def page(g):
             o.append(f"\t\t\t\t\t\t[{t}] = {{ {v}, {h}Flags = {{ Linear = true }} }}")
         s = s.replace("\t\t\tTools = ordered() {\n", f"\t\t\tTools = ordered() {{\n\t\t\t\tAP_{key}Keys = BezierSpline {{\n\t\t\t\t\tSplineColor = {{ Red = 232, Green = 208, Blue = 142 }},\n\t\t\t\t\tKeyFrames = {{\n"
                       + ",\n".join(o) + "\n\t\t\t\t\t}\n\t\t\t\t},\n", 1)
-    s = "{\n\tTools = ordered() {\n" + "\n".join(loader_text("Pic_Game", dict(file=GAME, pos=(-110, 0)))) + "\n" + s + "\n\t},\n\tActiveTool = \"Ability_Page\"\n}\n"
+    s = "{\n\tTools = ordered() {\n" + "\n".join(loader_text("Pic_Game", dict(file=GAME, pos=(-110, 0)))) + "\n" + s + "\n\t},\n\tActiveTool = \"Side_Note_v1\"\n}\n"
     bare = re.sub(r'"(?:[^"\\]|\\.)*"', '""', s)
     assert bare.count("{") == bare.count("}")
-    open(os.path.join(HERE, "Ability_Page_Test.setting"), "w", encoding="utf-8", newline="\n").write(s)
-    print("wrote Ability_Page_Test.setting")
+    open(os.path.join(HERE, "Side_Note_Test.setting"), "w", encoding="utf-8", newline="\n").write(s)
+    print("wrote Side_Note_Test.setting")
 
 
 def decor():
@@ -270,15 +327,25 @@ if __name__ == "__main__":
         out = sys.argv[sys.argv.index("test") + 1]
         game = Image.open(GAME).convert("RGBA")
         P = {("AP_Game", "Foreground"): game, ("AP_Decor", "Clip"): Image.open(DECOR).convert("RGBA")}
-        long = {"AP_InTitle.StyledText": "โจมตีเสริมพลัง", "AP_InBody.StyledText": "ดาเมจ [320%] ของ ATK\nเมื่อทีมโจมตีปกติ\nดาเมจเสริม [40%]"}
-        full = {"AP_InBody.StyledText": DEMO[2] + "\n\nดาเมจ [320%] ของ ATK\nเมื่อทีมโจมตีปกติ\nดาเมจเสริม [40%]\n"}
-        at = lambda f, **k: dict({"Open": min(1, f / 75), "Body": min(1, max(0, (f - 75) / 50))}, **k)
+        long = {"Title": "โจมตีเสริมพลัง", "Text": "ดาเมจ [320%] ของ ATK\nเมื่อทีมโจมตีปกติ\nดาเมจเสริม [40%]"}
+        full = {"Text": DEMO[2] + "\n\nดาเมจ [320%] ของ ATK\nเมื่อทีมโจมตีปกติ\nดาเมจเสริม [40%]\n"}
+        at = lambda f, **k: dict({"Open": min(1, f / 75)}, **k)
         if "film" in sys.argv:
-            sets = [at(f) for f in range(0, 140, 2)] + [dict(Open=1 - f / 44, Body=1) for f in range(0, 45, 2)]
+            sets = [at(f) for f in range(0, 76, 2)] + [dict(Open=1 - f / 55) for f in range(0, 56, 2)]
         else:
-            sets = [{}, *[at(f) for f in (0, 10, 20, 32, 38, 48, 54, 61, 67, 75, 85, 105, 112, 125)], dict(Open=.85), dict(long, Theme=5), at(47, **long), full,
-                    {"Shrink": 0}, {"AP_InWho.StyledText": "Astra Yao", "AP_IconM.Size": 47 / 256}, at(54, **{"AP_InWho.StyledText": "Astra Yao", "AP_IconM.Size": 47 / 256}), {"Icon": 0}, {"Theme": 2}]
-        sets = [dict({"AP_IconM.Size": 63 / 256}, **x) for x in sets]        # the test knows only the game's size
+            sets = [{}, *[at(f) for f in (0, 8, 14, 20, 26, 30, 34, 38, 42, 47, 52, 58, 66, 75)], dict(Open=.85), dict(long, Theme=5), at(26, **long), full,
+                    {"Shrink": 0}, {"Who": "Astra Yao", "AP_IconM.Size": 47 / 256}, at(31, **{"Who": "Astra Yao", "AP_IconM.Size": 47 / 256}), {"Icon": 0}, {"Theme": 2}]
+        if "sizes" in sys.argv:
+            z = lambda d, **k: dict(k, **{"AP_IconM.Size": .6 * d / 256})
+            a, m = (lambda d, **k: z(d, LogoPx=d, **k)), (lambda d, **k: z(d, Auto=0, CircPx=d, **k))
+            sets = [a(105), a(105, Title="โจมตีเสริมพลังขั้นสูง"), a(105, Title="สกิล"), a(170), a(60), a(105, Title="โจมตีเสริมพลัง", Icon=0), z(105 * .762, LogoPx=105, Who="Astra Yao", Title="โจมตีเสริมพลัง"), z(140 * .762, LogoPx=140, Title="E6", Who="Ruan Mei", WhoPx=54),
+                    dict(at(27), **a(170)), dict(at(33), **a(105, Title="โจมตีเสริมพลังขั้นสูง")), m(105), m(105, ArrowL=480, ArrowH=110, TitlePx=30, Who="Astra", TabL=400)]
+            sets += [dict(s, Side=1) for s in sets[:12]]
+        if "left" in sys.argv:
+            sets = [dict(s, Side=1) for s in [{}, *[at(f) for f in (12, 24, 34, 42, 54, 66)], dict(long, Theme=5), full, {"Who": "Astra Yao", "AP_IconM.Size": 47 / 256}, {"Shrink": 0}, {"Theme": 2}]]
+        if "themes" in sys.argv:
+            sets = [{"Theme": k} for k in range(9)] + [{"Text": "บรรทัดนี้ยาวมากจนเกินขอบขวา [+32%]\nบรรทัดสอง"}, {"Open": 0}, dict(zip(("Who", "Title", "Text"), BLANK))]
+        sets = [dict({"AP_IconM.Size": 63 / 256}, **dict(zip(("Who", "Title", "Text"), DEMO)), **{}) | x for x in sets]        # the test knows only the game's size
         vals = evaluate(g.tools, "AP_Ctrl", sets, out, game.size)
         print({k[1]: v for k, v in vals[0].items() if k[0] in ("AP_Measure", "AP_Size") and not k[1].startswith(("Mask", "Use"))})
         ground = Image.new("RGB", (W, H))
@@ -289,7 +356,7 @@ if __name__ == "__main__":
             f = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "tpad=start_duration=0.6:start_mode=clone:stop_duration=0.6:stop_mode=clone",
                                   "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", os.path.join(out, "ability_motion.mp4")], stdin=subprocess.PIPE)
             for i, im in enumerate(ims):
-                for _ in range(40 if i == 69 else 1):
+                for _ in range(40 if i == 37 else 1):
                     f.stdin.write(im.convert("RGB").tobytes())
             f.stdin.close(); sys.exit(f.wait())
         ims[0].save(os.path.join(out, "ab_still.png"))

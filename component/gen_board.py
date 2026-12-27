@@ -11,7 +11,7 @@ import sys
 from group_lib import E, L, PT, THEMES, V, combo, cost, evaluate, fuid, header, ok, over, point, raw, render, slider, textbox
 from gen_graph_panels import H, HERE, RGB, W, Group
 from gen_ability_page import MID, poly
-from popup_frame import COLOURS, accent, calm, gate, grad, longest, smooth
+from popup_frame import COLOURS, accent, calm, gate, grad, smooth
 
 NAME = "../macros/TextBox/Board v1.0"
 C = "BD_Ctrl."
@@ -133,10 +133,10 @@ def build():
     u = g.bg("UnderFade", M - 2, 12, W, H, Type=fuid("Gradient"), Start=V(f"{{ {.5 - LONG / 2 / W:.6f}, 0.5 }}"), End=V(f"{{ {.5 + LONG / 2 / W:.6f}, 0.5 }}"), Gradient=grad([(0, (0,) * 4), (.22, (1,) * 4), (.78, (1,) * 4), (1, (0,) * 4)]), EffectMask=L(u, "Mask"))
     g.tools[u]["Colour"] = True
     o = g.merge("UnderM", M, 12, o, g.bg("Under", M - 1, 12, W, H, "Ln", EffectMask=L(u)))
-    g.calc("TitleS", f"math.min({C}TitlePx, {PW - 60}/{longest(C, 'Title')})")
-    t = g.text("Title", M - 1, 16, W, H, "", f"{C}TitleS", str(W // 2), f"{TY} + {MID}*{C}TitleS", left=False)
+    t = g.text("Title", M - 1, 16, W, H, "", f"{C}TitlePx", str(W // 2), f"{TY} + {MID}*{C}TitlePx", left=False)
     g.tools[t]["inputs"]["StyledText"] = E(f"{C}Title.Value", "")
-    o = g.merge("TitleM", M, 16, o, t, Blend=E(f"{C}TitleIn", 1))
+    cut = g.mask("TitleClip", "Rectangle", M - 1, 15, W, H, Width=V(round((PW - 40) / W, 6)), Height=V(2))          # the size is the user's: never made smaller to fit, what does not fit is cut off (user, 2026-12-27)
+    o = g.merge("TitleM", M, 16, o, t, Blend=E(f"{C}TitleIn", 1), EffectMask=L(cut, "Mask"))
     # ---------------- the user's content, faded where it meets the frame or the title
     x0, y0, x1, y1 = FL + 27, FT + 27, FR - 27, FB - 27
     soft = g.mask("Soft", "Rectangle", M - 2, 18, W, H, Center=V(f"{{ {(x0 + x1) / 2 / W:.6f}, {1 - (y0 + y1) / 2 / H:.6f} }}"), Width=V((x1 - x0) / W), Height=V((y1 - y0) / H), CornerRadius=V(.08), SoftEdge=V(SOFT / W))
