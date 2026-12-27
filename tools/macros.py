@@ -85,6 +85,9 @@ def current_value(txt, op, src, depth=0):
     v = re.search(r'\b%s = Input \{\s*Value = ("(?:[^"\\]|\\.)*"|[-0-9.e]+)' % re.escape(src), body)
     if v:
         return v.group(1)
+    v = re.search(r'\b%s = Input \{\s*Value = \{ ([-0-9.e]+, [-0-9.e]+) \}' % re.escape(src), body)      # a Center: X, Y
+    if v:
+        return v.group(1)
     d = re.search(r'\b%s = \{[^}]*?INP_Default = ([-0-9.e]+|"[^"]*")' % re.escape(src), body)
     if d:
         return d.group(1)
