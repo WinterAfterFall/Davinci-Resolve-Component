@@ -26,6 +26,8 @@
   `ConnectedImage` คือแถวรูปรุ่นเก่าที่แยกเป็นไฟล์เดี่ยว (รุ่นที่ปรับปรุงแล้วอยู่ข้างใน H_BarGraph)
 - **TextBox**: กล่องกลางจอตัวล่าสุดคือ `Popup Text Box v2.0` (มี/ไม่มีหัวข้อได้ในตัวเดียว สร้างจาก `component/gen_popup.py`)
   `Popup Text Box` และ `Popup Text Box With Title` คือตัวเดิม อยู่ในโฟลเดอร์ Fusion เท่านั้น ยังใช้ในงานเก่า
+  กระดานเต็มจอคือ `Board v1.0` (สร้างจาก `component/gen_board.py`) ไม่มีช่องพิมพ์เนื้อหา ให้ต่อเนื้อหาเข้าช่อง Content
+  ใช้สีจาก `component/popup_frame.py` ร่วมกับ Popup แก้สีแล้วต้องออกใหม่ด้วย
 - **PieChart**: ตัวล่าสุดคือ `PieChart v3.0` (สูงสุด 8 ส่วน สร้างจาก `component/gen_pie_chart.py`)
   เป็นกราฟเปล่า ไม่มีกล่องและป้ายหัวข้อ ถ้าต้องการกล่องให้วางทับ `Popup Text Box v2.0`
   สีและสูตรช่วยใน `component/popup_frame.py` ใช้ร่วมกับ `Popup Text Box v2.0` แก้แล้วต้องออกใหม่ทั้งสองตัว
