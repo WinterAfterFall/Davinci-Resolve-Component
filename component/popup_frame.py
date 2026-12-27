@@ -1,4 +1,4 @@
-"""The gold framed popup box with its title plate, shared by Popup Text Box (gen_popup.py) and PieChart (gen_pie_chart.py).
+"""The gold framed popup box with its title plate, for Popup Text Box (gen_popup.py). PieChart (gen_pie_chart.py) uses only the helpers and colours.
 The Group needs the controls Theme, Visibility, BoxW, BoxH, Back, ShowT, Title, TitlePx, PlateW (and Split), the colours COLOURS and the values of motion() and Ti.
 """
 from group_lib import E, L, PT, V, fuid, ok, raw

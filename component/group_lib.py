@@ -433,7 +433,7 @@ def render(tools, vals, output, pictures):
                         one = one.transform((w, h), Image.AFFINE, (1, -k, k * base, 0, 1, 0), Image.BICUBIC)
                     im.paste(255, (0, 0), one)
             c = np.array([num("Red1", 1), num("Green1", 1), num("Blue1", 1), 1], "float32")
-            return np.asarray(im, "float32")[..., None] / 255 * c
+            return np.asarray(im, "float32")[..., None] / 255 * c * mask(h, w)
         if ty == "Merge":
             bg, fg, bl = src("Background"), src("Foreground"), num("Blend", 1)
             if fg is None or bl == 0:
